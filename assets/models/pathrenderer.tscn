@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b4048jdhr4c1d"]
+
+[ext_resource type="Script" uid="uid://bbdwbfa2363jf" path="res://scripts/pathrenderer.gd" id="1_troxw"]
+[ext_resource type="PackedScene" uid="uid://1gltyr1ouhcc" path="res://assets/models/lightningbolt.tscn" id="2_pcvd4"]
+
+[sub_resource type="Curve3D" id="Curve3D_qucli"]
+bake_interval = 0.38314176
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2.14, 0, 0, 0, 0, 2.29, 0.59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="Curve3D_troxw"]
+bake_interval = 0.38314176
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.065, 0, 0, 0, 0, 0, 0, 0, 0, -0.325, 0, 0.905),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Pathrenderer" type="Node3D" unique_id=1631510829 node_paths=PackedStringArray("childHolder")]
+script = ExtResource("1_troxw")
+childHolder = NodePath("Elements")
+pollrate = 0.1
+factor = 2.61
+
+[node name="Node3D" parent="." unique_id=1784367693 instance=ExtResource("2_pcvd4")]
+
+[node name="trololol" type="Node3D" parent="." unique_id=2130380226]
+
+[node name="Path3D" type="Path3D" parent="trololol" unique_id=88400298]
+curve = SubResource("Curve3D_qucli")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=54828412]
+curve = SubResource("Curve3D_troxw")
+
+[node name="Elements" type="Node3D" parent="." unique_id=443526192]
