@@ -104,10 +104,8 @@ func is_sprinting() -> bool:
 func take_damage(dmg: float) -> void:
 	update_health(-dmg)
 	if is_downed():
-		print("Player %s down" % playerId)
-		player_model.animation_tree.active = false
-		rotate_z(deg_to_rad(90))
-		rotate_x(deg_to_rad(-90))
+		print("Player %s is crumbeling" % player_number)
+		player_model.crumble_under_the_pressure()
 		
 func update_health(val: float) -> void:
 	health = clamp(0, health + val, base_health)

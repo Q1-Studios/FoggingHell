@@ -14,9 +14,20 @@ func _ready() -> void:
 	animation_tree.active = true
 	animation_tree["parameters/Idle2Walk/blend_amount"] = 0.0
 	
+	# Add high gravity, so that on crumbeling, the pieces do not fly of
+	for child in get_children():
+		if not child is RigidBody3D:
+			continue
+		var pieces: RigidBody3D = child as RigidBody3D
+		pieces.gravity_scale = 2.0
+	
 func start_attacking() -> void:
 	animation_tree["parameters/OneShot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 	
 func set_movement_speed(val: float) -> void:
 	animation_tree["parameters/Idle2Walk/blend_amount"] = clamp(0, val, 1) * MOVEMENT_SPEED_MULTIPLIER
+	
+func crumble_under_the_pressure() -> void:
+	animation_tree.active = false
+	
 	
