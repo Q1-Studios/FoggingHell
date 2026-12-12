@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://kgnip53jj18u"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jgi2l"]
+
+[node name="Testmarker" type="MeshInstance3D" unique_id=1766804997]
+mesh = SubResource("BoxMesh_jgi2l")

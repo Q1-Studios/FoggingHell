@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://1103saqwtwm"]
+
+[resource]
+resource_name = "Coal"
+cull_mode = 2
+albedo_color = Color(0.17088217, 0.08911228, 0.1401824, 1)
+roughness = 0.5
