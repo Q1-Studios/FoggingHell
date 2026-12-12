@@ -78,9 +78,6 @@ func move_player(delta: float) -> void:
 		player_model.set_movement_speed(0)
 
 	# Rotation
-	#if horizontal_velocity > 0:
-		#player_model.rotation.y = rotate_toward(player_model.rotation.y, movement_direction.angle(), rotation_speed * delta)
-	#rotation.y = rotate_toward(rotation.y, atan2(-direction.x, -direction.z), rotation_speed * delta)
 	if horizontal_velocity > 0:
 		rotation_body.rotation.y = rotate_toward(
 			rotation_body.rotation.y, 
