@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5i8gfc7ool2f" path="res://scripts/mapGenerator.gd" id="1_8d08q"]
 [ext_resource type="Script" uid="uid://pxhg12arw6bf" path="res://scripts/randomPathGenerator.gd" id="3_n1lny"]
-[ext_resource type="MeshLibrary" uid="uid://c4gmbr4o2ffdk" path="res://temp/MeshLibrary.tres" id="3_pkt4v"]
+[ext_resource type="MeshLibrary" uid="uid://cv1eh5qdeevvq" path="res://assets/tiles/Tiles.tres" id="3_pkt4v"]
 
 [node name="MapGeneration" type="Node3D" unique_id=459850394]
 script = ExtResource("1_8d08q")
