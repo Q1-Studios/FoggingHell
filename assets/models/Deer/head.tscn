@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://d3wuy5qkdlav6"]
+
+[ext_resource type="PackedScene" uid="uid://bhk6mr0kuy0dn" path="res://assets/models/Deer/Head.fbx" id="1_j2u7k"]
+
+[node name="Head" unique_id=1013711881 instance=ExtResource("1_j2u7k")]

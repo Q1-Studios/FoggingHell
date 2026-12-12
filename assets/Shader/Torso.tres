@@ -9,5 +9,3 @@ shader = ExtResource("1_r4vak")
 shader_parameter/Texture = ExtResource("2_r4vak")
 shader_parameter/pixel_count = 64.0
 shader_parameter/tint = Color(1, 1, 1, 1)
-shader_parameter/tint2 = Color(0.85638684, 0, 0.20186836, 1)
-shader_parameter/replacement = Color(0.17990151, 0.020640353, 0, 1)

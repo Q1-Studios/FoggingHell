@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dou0wgp6an6r4"]
+
+[ext_resource type="PackedScene" uid="uid://wkdw5v3ji7ax" path="res://assets/models/Wolf/Wolf_Torso.fbx" id="1_4bsdo"]
+
+[node name="Wolf_Torso" unique_id=672332989 instance=ExtResource("1_4bsdo")]

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2wcr4brei58c"]
+
+[resource]
+resource_name = "DarkBlue"
+cull_mode = 2
+albedo_color = Color(0.27045068, 0.27800217, 0.32276726, 1)
+roughness = 0.5
