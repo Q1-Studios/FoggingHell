@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ba6iaa3cj0sns"
-path="res://.godot/imported/Wolf_Tail.fbx-2d04f08e502507101a1a2fc581eb39bf.scn"
+path="res://.godot/imported/Wolf_Leg.fbx-7b8136125d2881d895b18ba700c36a99.scn"
 
 [deps]
 
-source_file="res://assets/models/Wolf/Wolf_Tail.fbx"
-dest_files=["res://.godot/imported/Wolf_Tail.fbx-2d04f08e502507101a1a2fc581eb39bf.scn"]
+source_file="res://assets/models/Wolf/Wolf_Leg.fbx"
+dest_files=["res://.godot/imported/Wolf_Leg.fbx-7b8136125d2881d895b18ba700c36a99.scn"]
 
 [params]
 
