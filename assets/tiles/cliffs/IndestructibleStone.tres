@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dm4mur32dghib"]
+
+[resource]
+resource_name = "IndestructibleStone"
+cull_mode = 2
+albedo_color = Color(0.41187188, 0.39762416, 0.43670827, 1)
+roughness = 0.5
