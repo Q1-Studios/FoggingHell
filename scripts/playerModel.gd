@@ -3,7 +3,7 @@ class_name PlayerModel extends Node3D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var backpack: Node3D = $Backpack
-
+@onready var head: RigidBody3D = $Head
 const MOVEMENT_SPEED_MULTIPLIER: float = 3.0
 
 # Called when the node enters the scene tree for the first time.
@@ -28,6 +28,10 @@ func set_movement_speed(val: float) -> void:
 	animation_tree["parameters/Idle2Walk/blend_amount"] = clamp(0, val, 1) * MOVEMENT_SPEED_MULTIPLIER
 	
 func crumble_under_the_pressure() -> void:
+	head.gravity_scale = 20.0
 	animation_tree.active = false
 	
-	
+func _on_head_picked_up() -> void:
+	print("Player Header picked up")
+	await get_tree().create_timer(0.1).timeout
+	queue_free()

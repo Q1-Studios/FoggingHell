@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://c4tyjhn84iask" path="res://assets/Shader/Arm.tres" id="3_qwgns"]
 [ext_resource type="Script" uid="uid://jcctltul6h33" path="res://scripts/backpack.gd" id="4_3re2q"]
 [ext_resource type="Material" uid="uid://ddcp1dfjh6ai0" path="res://assets/Shader/Head.tres" id="5_8i2et"]
+[ext_resource type="Script" uid="uid://ccvne8h6vxgl3" path="res://scripts/head.gd" id="5_ffv42"]
 [ext_resource type="Material" uid="uid://b4efxr56xcdr0" path="res://assets/models/Material.003.tres" id="6_gqpl7"]
 [ext_resource type="Material" uid="uid://dwrnat3u2lw8i" path="res://assets/Shader/Torso.tres" id="7_noo1q"]
 
@@ -900,8 +901,9 @@ shape = SubResource("ConvexPolygonShape3D_qwgns")
 
 [node name="Head" type="RigidBody3D" parent="." unique_id=982126915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09890938)
-collision_layer = 4
+collision_layer = 6
 gravity_scale = 50.0
+script = ExtResource("5_ffv42")
 
 [node name="Head" type="MeshInstance3D" parent="Head" unique_id=1161423513]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0.029848397, -0.7272375, -0.006845653)
@@ -963,3 +965,5 @@ parameters/OneShot/internal_active = false
 parameters/OneShot/request = 0
 parameters/OneShot/observer = null
 parameters/Idle2Walk/blend_amount = 0.0
+
+[connection signal="picked_up" from="Head" to="." method="_on_head_picked_up"]

@@ -27,8 +27,9 @@ signal pleaseSpawnCraftedItem(itemVetor: Vector2)
 @onready var childRayCast = $Rotation/PlayerRaycast
 @onready var regain_endurance_timer: Timer = $RegainEnduranceTimer
 @onready var player_model: PlayerModel = $Rotation/PlayerChar
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
-@onready var inventory_array = [Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 3.0)]
+@onready var inventory_array = []#[Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 3.0)]
 
 var playerParent = get_parent()
 
@@ -111,9 +112,13 @@ func is_sprinting() -> bool:
 func take_damage(dmg: float) -> void:
 	update_health(-dmg)
 	if is_downed():
-		print("Player %s is crumbeling" % player_number)
-		player_model.crumble_under_the_pressure()
+		crumble_under_the_pressure()
 		
+func crumble_under_the_pressure() -> void:
+	print("Player %s is crumbeling" % player_number)
+	player_model.crumble_under_the_pressure()
+	collision_shape.disabled = true
+
 func update_health(val: float) -> void:
 	health = clamp(0, health + val, base_health)
 	health_update.emit(health)
@@ -130,7 +135,7 @@ func get_input_Interaction() -> void:
 
 func print_inventory() -> void:
 	# please add player 2/ general multiplayer support
-	if Input.is_action_pressed("inventory"):
+	if Input.is_action_just_pressed("inventory"):
 		print_inventory_helper()
 
 func print_inventory_helper() -> void:

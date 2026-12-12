@@ -7,7 +7,6 @@ var currentInvSize: int
 var playerInv: Array
 
 var DAMAGE_AMOUNT: int = 10
-signal damageResource(DAMAGE_AMOUNT, enumType)
 
 @onready var parentPlayer = $"../.."
 
@@ -18,14 +17,13 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if is_colliding():
 		collision_logic()
 
 func collision_logic() -> void:
 	# print(get_collider(), get_collision_point())
 	var collider = get_collider()
-	var collisionPoint = get_collision_point()
 	
 	print(collider)
 	
@@ -49,32 +47,49 @@ func collision_logic() -> void:
 				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.BERRY)
 				(collider as BerryBush).damage_self(DAMAGE_AMOUNT)
 
-
-
-	if is_instance_of(collider, Pickup):
+	if collider is PlayerHead:
+		# pick up player head
+		print("Collected a crumbled friend")
+		var success: bool = pickupMultipleItems([
+			InventoryEnums.ITEMS.PLAYER_HEAD,
+			InventoryEnums.ITEMS.PLAYER_TORSO,
+			InventoryEnums.ITEMS.PLAYER_LEGS
+		])
+		if success: 
+			(collider as PlayerHead).pickup()
+	elif is_instance_of(collider, Pickup):
 		match collider.name:
 			"Plank":
 				print("collected plank")
-				pickupItem(InventoryEnums.ITEMS.WOOD)
-				collider.queue_free()
+				if pickupItem(InventoryEnums.ITEMS.WOOD):
+					collider.queue_free()
 				
 			"Cobble":
 				print("collected cobble")
-				pickupItem(InventoryEnums.ITEMS.STONE)
-				collider.queue_free()
+				if pickupItem(InventoryEnums.ITEMS.STONE):
+					collider.queue_free()
 				
 			"Berry":
 				print("collected berry")
-				pickupItem(InventoryEnums.ITEMS.BERRY)
-				collider.queue_free()
+				if pickupItem(InventoryEnums.ITEMS.BERRY):
+					collider.queue_free()
 
+func pickupMultipleItems(pickupEnums: Array[InventoryEnums.ITEMS]) -> bool:
+	if (playerInv.size() + pickupEnums.size()) > INVENTORY_MAX_SIZE:
+		print("Could not pickup %s items, since inventory is already too full" % str(playerInv.size()))
+		return false
+		
+	for pickupEnum in pickupEnums:
+		pickupItem(pickupEnum)
+	
+	return true
 
-func pickupItem(pickupEnum):
+func pickupItem(pickupEnum) -> bool:
 	playerInv = parentPlayer.inventory_array
 	currentInvSize = playerInv.size()
 	print("current inv size = ", currentInvSize)
 	if currentInvSize >= INVENTORY_MAX_SIZE:
-		return
+		return false
 
 	var itemTuple = Vector2(pickupEnum, 1)
 	var itemTuplePos: int = 0
@@ -88,3 +103,4 @@ func pickupItem(pickupEnum):
 		itemTuplePos = itemTuplePos + 1
 	playerInv.remove_at(itemTuplePos)
 	playerInv.append(itemTuple)
+	return true
