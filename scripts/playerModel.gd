@@ -2,6 +2,7 @@ class_name PlayerModel extends Node3D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
+@onready var backpack: Node3D = $Backpack
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -7,6 +7,7 @@ signal endurance_update(endurance: float)
 @export_category("Misc")
 @export var player_number: int = 1;
 @export var active_hand: InventoryEnums.ITEMS
+@export var color: Color;
 
 @export_category("Movement")
 @export var movement_speed: float = 8.0
@@ -33,6 +34,7 @@ var health: float
 var endurance: float
 
 func _ready() -> void:
+	(player_model.backpack as Backpack).set_color(color)
 	playerId = str("player", player_number)
 	active_hand = InventoryEnums.ITEMS.AXE
 	health = base_health
