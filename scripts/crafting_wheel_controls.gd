@@ -1,0 +1,94 @@
+extends Control
+
+var active: bool = true
+var currentWheelPos: int = 90
+var WHEEL_NAV_AMOUNT: int = 9
+
+var torchSelect: Node
+var bridgeSelect: Node
+var reviveSelect: Node
+var healSelect: Node
+var hasteSelect: Node
+var weaponWoodSelect: Node
+var weaponIronSelect: Node
+var fishingRodSelect: Node
+var hammerSelect: Node
+
+var selectArray = []
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	torchSelect = $TextureRect/TorchSlate/TorchSelect
+	bridgeSelect = $TextureRect/BridgeSlate/BridgeSelect
+	reviveSelect = $TextureRect/ReviveSlate/ReviveSelect
+	healSelect = $TextureRect/HealSlate/HealSelect
+	hasteSelect = $TextureRect/HasteSlate/HasteSelect
+	weaponWoodSelect = $TextureRect/WeaponWoodSlate/WeaponWoodSelect
+	weaponIronSelect = $TextureRect/WeaponIronSlate/WeaponIronSelect
+	fishingRodSelect = $TextureRect/FishingRodSlate/FishingRodSelect
+	hammerSelect = $TextureRect/HammerSlate/HammerSelect
+	
+	selectArray.append(torchSelect)
+	selectArray.append(bridgeSelect)
+	selectArray.append(reviveSelect)
+	selectArray.append(healSelect)
+	selectArray.append(hasteSelect)
+	selectArray.append(weaponWoodSelect)
+	selectArray.append(weaponIronSelect)
+	selectArray.append(fishingRodSelect)
+	selectArray.append(hammerSelect)
+	
+	iterateDisableVis()
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	toggleWheelVis()
+	handleWheelNav()
+
+func toggleWheelVis() -> void:
+	if Input.is_action_just_pressed("openCraftingWheel") and active == false:
+		visible = true
+		active = true
+	elif Input.is_action_just_pressed("openCraftingWheel") and active == true:
+		visible = false
+		active = false
+		
+func handleWheelNav() -> void:
+	if Input.is_action_just_pressed("increaseWheelNav") and active == true:
+		iterateDisableVis()
+		currentWheelPos += 1
+		#print(currentWheelPos % WHEEL_NAV_AMOUNT)
+		toggleSlateWheelVis(currentWheelPos)
+	if Input.is_action_just_pressed("decreaseWheelNav") and active == true:
+		iterateDisableVis()
+		currentWheelPos -= 1
+		#print(currentWheelPos % WHEEL_NAV_AMOUNT)
+		toggleSlateWheelVis(currentWheelPos)
+	
+func toggleSlateWheelVis(currentWheelPos) -> void:
+	print(currentWheelPos % WHEEL_NAV_AMOUNT)
+	match currentWheelPos % WHEEL_NAV_AMOUNT:
+		0:
+			torchSelect.visible = true
+		1:
+			bridgeSelect.visible = true
+		2:
+			reviveSelect.visible = true
+		3:
+			healSelect.visible = true
+		4:
+			hasteSelect.visible = true
+		5:
+			weaponWoodSelect.visible = true
+		6:
+			weaponIronSelect.visible = true
+		7:
+			fishingRodSelect.visible = true
+		8:
+			hammerSelect.visible = true
+
+
+func iterateDisableVis() -> void:
+	for item in selectArray:
+		item.visible = false

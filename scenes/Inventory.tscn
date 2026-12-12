@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c73qkjwnajpdy"]
+
+[ext_resource type="Script" uid="uid://dygpa5m2ybkyi" path="res://scripts/inventory_controls.gd" id="1_brmsw"]
+[ext_resource type="Texture2D" uid="uid://1u1iimb7qyks" path="res://assets/textures/CraftingUI/tile.png" id="2_njucy"]
+[ext_resource type="Texture2D" uid="uid://tg0gonphe5kj" path="res://assets/textures/CraftingUI/selected.png" id="3_7uqmy"]
+
+[node name="Inventory" type="Control" unique_id=848452251]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_brmsw")
+
+[node name="InvSlotOne" type="TextureRect" parent="." unique_id=1838648725]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_njucy")
+
+[node name="InvSlotOneSelect" type="TextureRect" parent="InvSlotOne" unique_id=245150993]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_7uqmy")
+
+[node name="InvSlotTwo" type="TextureRect" parent="." unique_id=1885365168]
+layout_mode = 0
+offset_left = 41.0
+offset_right = 105.0
+offset_bottom = 64.0
+texture = ExtResource("2_njucy")
+
+[node name="InvSlotTwoSelect" type="TextureRect" parent="InvSlotTwo" unique_id=1465628524]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_7uqmy")
+
+[node name="InvSlotThird" type="TextureRect" parent="." unique_id=1310737727]
+layout_mode = 0
+offset_left = 82.0
+offset_right = 146.0
+offset_bottom = 64.0
+texture = ExtResource("2_njucy")
+
+[node name="InvSlotThreeSelect" type="TextureRect" parent="InvSlotThird" unique_id=1388314686]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_7uqmy")
