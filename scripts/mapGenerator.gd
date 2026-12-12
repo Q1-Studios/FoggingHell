@@ -8,7 +8,7 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export var map_seed: int = 0 # 0 -> random seed
 @export var difficulty: float = 1
 @export var hut_size: float = 5
-@export var auto_generate = true
+@export var auto_generate = false
 @export var replace = false # debug regenerate map
 @export var debug_print = false 
 
@@ -83,6 +83,12 @@ var coal_tiles: Array[Vector3i]
 var iron_tiles: Array[Vector3i]
 var hut_tiles: Array[Vector3i]
 
+# the first overlap_rows rows of this map are the last rows of the previous map
+var overlap_rows: int = 0
+var _overlap_grid = PackedInt32Array()
+var _overlap_safe = PackedByteArray()
+var _overlap_start: Vector3i
+
 @onready var grid_map: GridMap = $GridMap
 
 
@@ -97,11 +103,39 @@ func _process(_delta: float) -> void:
 		regenerate()
 
 
-func new_level(new_difficulty: float, new_seed: int = 0) -> Array:
+func new_level(new_difficulty: float, new_seed: int = 0, previous: Node = null, overlap: int = 0) -> Array:
 	difficulty = new_difficulty
 	map_seed = new_seed
+	_setOverlap(previous, overlap)
 	regenerate()
 	return [current_seed, start_position, hut_position, difficulty]
+
+
+func _setOverlap(previous: Node, overlap: int) -> void:
+	overlap_rows = 0
+	_overlap_grid.clear()
+	_overlap_safe.clear()
+	if previous == null or overlap <= 0:
+		return
+	
+	overlap_rows = overlap
+	var from: int = previous.length - overlap_rows # previous row -> now row 0
+	_overlap_grid = previous.grid.slice(from * width, previous.length * width)
+	_overlap_safe = previous.safe.slice(from * width, previous.length * width)
+	
+	_overlap_start = Vector3i(previous.hut_position.x, 1, previous.hut_position.z - from)
+
+
+func release_tail(rows: int) -> void:
+	for z in range(maxi(length - rows, 0), length):
+		for x in width:
+			grid_map.set_cell_item(Vector3i(x, 0, z), GridMap.INVALID_CELL_ITEM)
+			grid_map.set_cell_item(Vector3i(x, 1, z), GridMap.INVALID_CELL_ITEM)
+
+
+
+func cell_to_world(cell: Vector3i) -> Vector3:
+	return grid_map.to_global(grid_map.map_to_local(cell))
 
 
 func regenerate() -> void:
@@ -123,13 +157,18 @@ func generate_world(difficulty_modifier: float) -> void:
 	safe.resize(n)
 	safe.fill(0)
 
-	start_position = Vector3i(rng.randi_range(1, width - 2), 1, rng.randi_range(2, 5))
+	# still roll above so the rng sequence stays the same per seed
+	start_position = Vector3i(rng.randi_range(1 + hut_size/2, width - 2 - hut_size/2), 1, rng.randi_range(2 + hut_size/2, 5 + hut_size/2))
+	if overlap_rows > 0: 
+		start_position = _overlap_start
+	
 	_generateSafePath()
 	_generateWater()
 	_generateMountains(difficulty_modifier)
 	_generateClusters()
 	_generateRareResources()
 	_clearSpawnArea()
+	_applyOverlap()
 	_ensureResources()
 	_mergeTileLists()
 
@@ -178,7 +217,7 @@ func _isNearSpawn(x: int, z: int, radius: int) -> bool:
 
 
 func _generateSafePath() -> void:
-	hut_position = Vector3i(rng.randi_range(1, width - 2), 1, rng.randi_range(length - 5, length - 2))
+	hut_position = Vector3i(rng.randi_range(1 + hut_size/2, width - 2 - hut_size/2), 1, rng.randi_range(length - 5 - + hut_size/2, length - 2 - hut_size/2))
 	safe_path = $PathGenerator.generate_path(
 		Vector2i(length, width),
 		Vector2i(start_position.z, start_position.x),
@@ -372,6 +411,19 @@ func _clearSpawnArea() -> void:
 				grid[_getid(x, z)] = Tile.FLOOR
 
 
+func _applyOverlap() -> void:
+	for i in _overlap_grid.size():
+		var t: int = _overlap_grid[i]
+		if safe[i] and t == Tile.INDESTRUCTIBLE:
+			t = Tile.STONE 
+		grid[i] = t
+		safe[i] = safe[i] | _overlap_safe[i] # I love bitmaps suddently you are fixing bits in interpreted languages xd
+
+
+func _isOverlap(i: int) -> bool:
+	return i < overlap_rows * width
+
+
 func _ensureResources() -> void:
 	var crossings: Array = []
 	var current: Array[int] = []
@@ -482,7 +534,7 @@ func _growResource(region: PackedByteArray, tile: Tile, amount: int) -> void:
 	var preferedLocation: Array[int] = []
 	var free: Array[int] = []
 	for i in width * length:
-		if not region[i] or grid[i] != Tile.FLOOR or _isNearSpawn(i % width, i / width, hut_size/2+1):
+		if not region[i] or grid[i] != Tile.FLOOR or _isOverlap(i) or _isNearSpawn(i % width, i / width, hut_size/2+1):
 			continue
 		free.append(i)
 		for d in NEIGHBORS:
@@ -510,7 +562,7 @@ func _growResource(region: PackedByteArray, tile: Tile, amount: int) -> void:
 			var z = i / width + d.y
 			if _inBounds(x, z):
 				var j = _getid(x, z)
-				if region[j] and grid[j] == Tile.FLOOR and not _isNearSpawn(x, z, hut_size/2+1):
+				if region[j] and grid[j] == Tile.FLOOR and not _isOverlap(j) and not _isNearSpawn(x, z, hut_size/2+1):
 					preferedLocation.append(j)
 
 func _mergeTileLists() -> void:
