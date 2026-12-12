@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://gnfkgua7nocs"]
 
 [ext_resource type="PackedScene" uid="uid://cp6iaq7whacdy" path="res://assets/models/Deer/Leg_Front.fbx" id="1_0ntdw"]
+[ext_resource type="Material" uid="uid://db2sx68yw45ud" path="res://assets/Shader/Leg.tres" id="2_tsfta"]
 
 [node name="Leg_Front" unique_id=1510084071 instance=ExtResource("1_0ntdw")]
 
-[node name="LegFront" parent="." index="0" unique_id=2028067462]
+[node name="LegFront" parent="." index="0" unique_id=544659914]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, -1, 0)
+material_override = ExtResource("2_tsfta")

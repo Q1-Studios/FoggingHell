@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://cc3ma02il6fp1"]
 
 [ext_resource type="PackedScene" uid="uid://cluj82rou1x2s" path="res://assets/models/Deer/Ear.fbx" id="1_4m8w2"]
+[ext_resource type="Material" uid="uid://db2sx68yw45ud" path="res://assets/Shader/Leg.tres" id="2_u2ha4"]
 
 [node name="Ear" unique_id=1609115256 instance=ExtResource("1_4m8w2")]
+
+[node name="Ear" parent="." index="0" unique_id=922719906]
+material_override = ExtResource("2_u2ha4")
