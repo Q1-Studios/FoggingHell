@@ -1,6 +1,5 @@
 extends RayCast3D
 
-var parentPlayer
 var heldItem
 
 var INVENTORY_MAX_SIZE: int = 3
@@ -10,10 +9,11 @@ var playerInv: Array
 var DAMAGE_AMOUNT: int = 10
 signal damageResource(DAMAGE_AMOUNT, enumType)
 
+@onready var parentPlayer = $"../.."
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	parentPlayer = get_parent()
-	
+
 	pass # Replace with function body.
 
 
