@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bknqu6afprmgx"]
+
+[resource]
+resource_name = "TreeBark"
+cull_mode = 2
+albedo_color = Color(0.41772625, 0.24441643, 0.08645254, 1)
+roughness = 0.5
