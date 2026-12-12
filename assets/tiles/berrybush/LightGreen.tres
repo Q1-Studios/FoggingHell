@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://g2wh3ssii8m0"]
+
+[resource]
+resource_name = "LightGreen"
+cull_mode = 2
+albedo_color = Color(0.22229865, 0.6265821, 0.23101485, 1)
+roughness = 0.5
