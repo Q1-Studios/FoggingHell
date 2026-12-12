@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://djfuxldsp6jrk" path="res://assets/Shader/arm.tscn" id="2_vpsu0"]
 [ext_resource type="Script" uid="uid://jcctltul6h33" path="res://scripts/backpack.gd" id="4_3re2q"]
 [ext_resource type="PackedScene" uid="uid://bsk4axwnm4n2" path="res://assets/Shader/torso.tscn" id="5_cmuxd"]
-[ext_resource type="Script" uid="uid://ium0ea0qxe5x" path="res://scenes/animation_player.gd" id="6_vpsu0"]
 
 [sub_resource type="Shader" id="Shader_5gcru"]
 resource_local_to_scene = true
@@ -644,38 +643,35 @@ _data = {
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3re2q"]
 animation = &"Attack"
 
-[sub_resource type="GDScript" id="GDScript_gdjh5"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ffv42"]
+animation = &"Walk"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qwgns"]
 animation = &"Idle"
-script = SubResource("GDScript_gdjh5")
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8i2et"]
-animation = &"Walk"
-
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_gqpl7"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_qwgns")
-blend_point_0/pos = 0.0
-blend_point_0/name = &"Idle"
-blend_point_1/node = SubResource("AnimationNodeAnimation_8i2et")
-blend_point_1/pos = 1.0
-blend_point_1/name = &"Walk"
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_8i2et"]
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_noo1q"]
 mix_mode = 1
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gqpl7"]
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_d5coj"]
 graph_offset = Vector2(-216.2616, 49.124756)
 nodes/output/position = Vector2(1340, 260)
-nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_gqpl7")
-nodes/BlendSpace1D/position = Vector2(220, 230)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gqpl7")
+nodes/TimeScale/position = Vector2(-40, 230)
 nodes/OneShot/node = SubResource("AnimationNodeOneShot_noo1q")
 nodes/OneShot/position = Vector2(950, 250)
 "nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_3re2q")
 "nodes/Animation 2/position" = Vector2(489.31046, 426.7157)
-node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"BlendSpace1D", &"OneShot", 1, &"Animation 2"]
-
-[sub_resource type="AnimationNodeObserverBlendSpace" id="AnimationNodeObserverBlendSpace_l606k"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_qwgns")
+nodes/Animation/position = Vector2(-320, 170)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_ffv42")
+"nodes/Animation 3/position" = Vector2(-190, 490)
+nodes/Idle2Walk/node = SubResource("AnimationNodeBlend2_8i2et")
+nodes/Idle2Walk/position = Vector2(190, 270)
+node_connections = [&"output", 0, &"OneShot", &"TimeScale", 0, &"Animation", &"OneShot", 0, &"Idle2Walk", &"OneShot", 1, &"Animation 2", &"Idle2Walk", 0, &"TimeScale", &"Idle2Walk", 1, &"Animation 3"]
 
 [node name="PlayerChar" type="Node3D" unique_id=1768890670]
 script = ExtResource("1_3re2q")
@@ -709,14 +705,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014682531, -3.6199102, -0.3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1547123066]
 libraries/ = SubResource("AnimationLibrary_vpsu0")
-script = ExtResource("6_vpsu0")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1155598465]
 tree_root = SubResource("AnimationNodeBlendTree_d5coj")
 anim_player = NodePath("../AnimationPlayer")
-parameters/BlendSpace1D/blend_position = 0.0
-parameters/BlendSpace1D/observer = SubResource("AnimationNodeObserverBlendSpace_l606k")
+parameters/TimeScale/scale = 0.29999999999999716
 parameters/OneShot/active = false
 parameters/OneShot/internal_active = false
 parameters/OneShot/request = 0
 parameters/OneShot/observer = null
+parameters/Idle2Walk/blend_amount = 1.5

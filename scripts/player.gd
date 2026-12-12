@@ -75,7 +75,7 @@ func move_player(delta: float) -> void:
 	var movement_direction = Vector2(velocity.x, velocity.z)
 	var horizontal_velocity: float = movement_direction.length()
 	if not is_downed():
-		var relative_velocity: float = horizontal_velocity / (movement_speed * sprint_multiplier)
+		var relative_velocity: float = (horizontal_velocity / (movement_speed * sprint_multiplier))
 		player_model.set_movement_speed(relative_velocity)
 	else:
 		player_model.set_movement_speed(0)
