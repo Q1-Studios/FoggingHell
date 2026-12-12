@@ -15,16 +15,11 @@ var berryThreshhold = 1
 var torchThreshhold = 3
 var fishThreshhold = 4
 var ironThreshhold = 5
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	generateLevel(3.0, 0)
-	generateLevel(30.0, 0)
 	
 func generateLevel(difficulty: float, seed: int = 0) :
-	var map := _nextMap()
-	var previous: Node3D = maps.back() if not maps.is_empty() else null
-	var level: Array = map.new_level(difficulty, seed, previous, overlap_rows if previous else 0)
+	var map = _nextMap()
+	var previous = maps.back() if not maps.is_empty() else null
+	var level = map.new_level(difficulty, seed, previous, overlap_rows if previous else 0)
 	if previous:
 		previous.release_tail(overlap_rows) 
 	maps.append(map)
@@ -36,6 +31,18 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	var start_pos = level[1]
 	var hut_pos = level[2]
 	difficulty = level[3]
+	var gridMap: GridMap = level[4]
+	
+	gridMap.set_cell_item(
+		start_pos, 
+		gridMap.mesh_library.find_item_by_name("Cabin3")
+	)
+	
+	gridMap.set_cell_item(
+		hut_pos, 
+		gridMap.mesh_library.find_item_by_name("Cabin1")
+	)
+	
 	
 	var rng = RandomNumberGenerator.new()
 	rng.seed = seed
@@ -68,7 +75,7 @@ func generateLevel(difficulty: float, seed: int = 0) :
 		Vector2(InventoryEnums.ITEMS.IRON, irongoal),
 	]
 	
-	# empty grass blobs in world space: [{ "tiles": [Vector3], "center": Vector3 }, ...]
+	# empty grass blobs: [{ "tiles": list of vector3 positions, "center": pos }, ...]
 	var blobs: Array = []
 	for blob in map.find_empty_blobs(min_blob_size):
 		blobs.append({

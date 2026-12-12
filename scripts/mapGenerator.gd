@@ -108,7 +108,7 @@ func new_level(new_difficulty: float, new_seed: int = 0, previous: Node = null, 
 	map_seed = new_seed
 	_setOverlap(previous, overlap)
 	regenerate()
-	return [current_seed, start_position, hut_position, difficulty]
+	return [current_seed, start_position, hut_position, difficulty, grid_map]
 
 
 func _setOverlap(previous: Node, overlap: int) -> void:
@@ -647,7 +647,7 @@ func placeTiles() -> void:
 		Tile.HEALING: lib.find_item_by_name("HealPlant"),
 		Tile.COAL: lib.find_item_by_name("CoalOre"),
 		Tile.IRON: lib.find_item_by_name("IronOre"),
-		Tile.HUT: lib.find_item_by_name("skinnylane")
+		Tile.HUT: lib.find_item_by_name("Cabin1")
 	}
 	for z in length:
 		for x in width:
