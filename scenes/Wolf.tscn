@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cxblkljvm3rws"]
 
 [ext_resource type="PackedScene" uid="uid://b6qn875a8wej" path="res://assets/models/Wolf/wolf_tail.tscn" id="1_73j1g"]
-[ext_resource type="PackedScene" uid="uid://ba6iaa3cj0sns" path="res://assets/models/Wolf/Wolf_Leg.fbx" id="2_73j1g"]
+[ext_resource type="Script" uid="uid://bwptkpgi1piua" path="res://scripts/wolphi_model.gd" id="1_j7ab6"]
+[ext_resource type="PackedScene" uid="uid://7r76tucqscdb" path="res://assets/models/Wolf/Wolf_Leg.fbx" id="2_73j1g"]
 [ext_resource type="PackedScene" uid="uid://vcwxuq7bo0bd" path="res://assets/models/Wolf/wolf_head.tscn" id="2_77ind"]
 [ext_resource type="PackedScene" uid="uid://dou0wgp6an6r4" path="res://assets/models/Wolf/wolf_torso.tscn" id="3_73j1g"]
 
@@ -527,7 +528,42 @@ _data = {
 &"attack": SubResource("Animation_05oaj")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j7ab6"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dohk3"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l2cn6"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_05oaj"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_mg4q7"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_pd7gv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_j7ab6"]
+graph_offset = Vector2(-580.7214, -62.27533)
+nodes/output/position = Vector2(450, 170)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_05oaj")
+nodes/Animation/position = Vector2(-490, 10)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_j7ab6")
+"nodes/Animation 2/position" = Vector2(-490, 200)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_dohk3")
+"nodes/Animation 3/position" = Vector2(-490, 390)
+nodes/Idle2Walk2Run/node = SubResource("AnimationNodeBlend3_pd7gv")
+nodes/Idle2Walk2Run/position = Vector2(-110, 110)
+nodes/Attack/node = SubResource("AnimationNodeOneShot_mg4q7")
+nodes/Attack/position = Vector2(130, 200)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_l2cn6")
+"nodes/Animation 4/position" = Vector2(-190, 470)
+node_connections = [&"output", 0, &"Attack", &"Idle2Walk2Run", 0, &"Animation", &"Idle2Walk2Run", 1, &"Animation 2", &"Idle2Walk2Run", 2, &"Animation 3", &"Attack", 0, &"Idle2Walk2Run", &"Attack", 1, &"Animation 4"]
+
 [node name="Wolf" type="Node3D" unique_id=351359260]
+script = ExtResource("1_j7ab6")
 
 [node name="Wolf_tail" parent="." unique_id=897137357 instance=ExtResource("1_73j1g")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, 0, 0.25425863, -2.9401622)
@@ -551,3 +587,12 @@ transform = Transform3D(1, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, -0.658576, -0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1405190219]
 libraries/ = SubResource("AnimationLibrary_dohk3")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=378236270]
+tree_root = SubResource("AnimationNodeBlendTree_j7ab6")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Idle2Walk2Run/blend_amount = 1.0
+parameters/Attack/active = false
+parameters/Attack/internal_active = false
+parameters/Attack/request = 0
+parameters/Attack/observer = null

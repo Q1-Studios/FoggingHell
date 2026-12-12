@@ -1,46 +1,30 @@
 [gd_scene format=3 uid="uid://dgo4dfuxthtdb"]
 
 [ext_resource type="Script" uid="uid://1caop5duijju" path="res://scripts/wolphi.gd" id="1_74e6u"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y3w5i"]
-albedo_color = Color(0.32, 0.32, 0.32, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_74e6u"]
-material = SubResource("StandardMaterial3D_y3w5i")
+[ext_resource type="PackedScene" uid="uid://cxblkljvm3rws" path="res://scenes/Wolf.tscn" id="2_qfk62"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glpe5"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gdjh5"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_08uda"]
-material = SubResource("StandardMaterial3D_gdjh5")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_755td"]
 size = Vector3(10, 1, 15)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y3w5i"]
-radius = 0.83740234
-height = 2.4666443
+radius = 1.0185547
+height = 3.5226345
 
 [node name="Wolphi" type="CharacterBody3D" unique_id=467078727]
 collision_layer = 15
 collision_mask = 15
 script = ExtResource("1_74e6u")
 
-[node name="Body" type="MeshInstance3D" parent="." unique_id=758222175]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 0, 0)
-mesh = SubResource("CapsuleMesh_74e6u")
+[node name="Wolf" parent="." unique_id=351359260 instance=ExtResource("2_qfk62")]
+transform = Transform3D(-0.5, 0, 7.54979e-08, 0, 0.5, 0, -7.54979e-08, 0, -0.5, 0, 0.90726423, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1173313332]
 transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_glpe5")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=131574243]
-
-[node name="FrontIndicator" type="MeshInstance3D" parent="." unique_id=843848507]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, -0.98903596)
-mesh = SubResource("SphereMesh_08uda")
 
 [node name="PlayerDetectionCast" type="ShapeCast3D" parent="." unique_id=1732139219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0351454, -7.2087727)
@@ -50,7 +34,7 @@ shape = SubResource("BoxShape3D_755td")
 collision_mask = 15
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionDetectionArea" unique_id=358830390]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.9780811e-09, -0.06813049)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.67555493, 0.30490243)
 shape = SubResource("CapsuleShape3D_y3w5i")
 
 [node name="AttackCooldown" type="Timer" parent="." unique_id=2053106531]

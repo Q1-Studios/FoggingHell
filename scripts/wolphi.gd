@@ -3,7 +3,7 @@ class_name Wolphi
 
 @export_category("Movement")
 @export var PATROL_SPEED: float = 2.0
-@export var CHASE_SPEED: float = 4.0
+@export var CHASE_SPEED: float = 6.0
 @export var ROTATION_SPEED: float = 8.0
 
 @export_category("Attack")
@@ -17,6 +17,7 @@ class_name Wolphi
 @onready var navgiation_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var player_detection_cast: ShapeCast3D = $PlayerDetectionCast
 @onready var attack_cooldown_timer: Timer = $AttackCooldown
+@onready var wolphi_model: WolphiModel = $Wolf
 
 enum { PATROLLING, CHASING, ATTACKING }
 
@@ -54,13 +55,19 @@ func _physics_process(delta: float) -> void:
 	
 	match current_state:
 		PATROLLING:
+			wolphi_model.stop_attacking()
 			patrol(delta)
 		CHASING:
+			wolphi_model.stop_attacking()
 			chase_player(delta)
 		ATTACKING:
 			attack_player(delta)
-
 	
+	# set speed for animation
+	var movement_direction = Vector2(velocity.x, velocity.z)
+	var horizontal_velocity: float = movement_direction.length()
+	wolphi_model.set_movement_speed(horizontal_velocity / CHASE_SPEED)
+
 	
 func patrol(delta: float) -> void:
 	if is_target_player_visible():
@@ -102,6 +109,7 @@ func attack_player(_delta: float) -> void:
 		return
 	
 	print("Attacking player for %s damage" % str(DAMAGE))
+	wolphi_model.start_attacking()
 	target_player.take_damage(DAMAGE)
 	attack_cooldown_timer.start(ATTACK_COOLDOWN_SEC)
 		
