@@ -12,8 +12,6 @@ const INITIAL_ROTATION: Vector3 = Vector3(
 	deg_to_rad(0.0)
 )
 
-const INITIAL_POSITION: Vector3 = Vector3(0, 6, 0)
-
 var players: Array[Player] = []
 
 # Called when the node enters the scene tree for the first time.
@@ -22,7 +20,6 @@ func _ready() -> void:
 		players.append(player as Player)
 	
 	rotation = INITIAL_ROTATION
-	position = INITIAL_POSITION
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:

@@ -882,5 +882,5 @@ data = {
 }
 
 [node name="MainCamera" parent="." unique_id=877952760 instance=ExtResource("5_473ch")]
-transform = Transform3D(-4.371138e-08, 0.7660444, -0.64278764, 0, 0.6427876, 0.76604444, 0.9999998, 3.3484863e-08, -2.809714e-08, 0, 6, 0)
-camera_offset = Vector3(5, 0, -3)
+transform = Transform3D(-4.371138e-08, -0.7660444, 0.64278764, 0, 0.6427876, 0.76604444, -0.9999998, 3.3484863e-08, -2.809714e-08, 0, 6, 0)
+camera_offset = Vector3(9, 0, 56)

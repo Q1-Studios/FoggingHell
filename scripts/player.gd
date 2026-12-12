@@ -20,9 +20,10 @@ signal endurance_update(endurance: float)
 @export var endurance_increase: float = 5.0
 @export var regain_endurance_cooldown_sec: float = 1.0
 
-@onready var childRayCast = $PlayerRaycast
+@onready var rotation_body = $Rotation
+@onready var childRayCast = $Rotation/PlayerRaycast
 @onready var regain_endurance_timer: Timer = $RegainEnduranceTimer
-@onready var player_model: PlayerModel = $PlayerChar
+@onready var player_model: PlayerModel = $Rotation/PlayerChar
 
 @onready var inventory_array = [Vector2(1.0, 1.0)]
 
@@ -51,7 +52,7 @@ func move_player(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
-	var input_dir := get_input_dir()
+	var input_dir: Vector2 = get_input_dir()
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * movement_speed
@@ -68,7 +69,7 @@ func move_player(delta: float) -> void:
 	elif regain_endurance_timer.is_stopped():
 		regain_endurance_timer.start(regain_endurance_cooldown_sec)
 	
-	var movement_direction = Vector2(velocity.x, -velocity.z)
+	var movement_direction = Vector2(velocity.x, velocity.z)
 	var horizontal_velocity: float = movement_direction.length()
 	if not is_downed():
 		var relative_velocity: float = horizontal_velocity / (movement_speed * sprint_multiplier)
@@ -77,8 +78,15 @@ func move_player(delta: float) -> void:
 		player_model.set_movement_speed(0)
 
 	# Rotation
+	#if horizontal_velocity > 0:
+		#player_model.rotation.y = rotate_toward(player_model.rotation.y, movement_direction.angle(), rotation_speed * delta)
+	#rotation.y = rotate_toward(rotation.y, atan2(-direction.x, -direction.z), rotation_speed * delta)
 	if horizontal_velocity > 0:
-		player_model.rotation.y = rotate_toward(player_model.rotation.y, movement_direction.angle(), rotation_speed * delta)
+		rotation_body.rotation.y = rotate_toward(
+			rotation_body.rotation.y, 
+			Vector2(direction.x, -direction.z).angle(), 
+			rotation_speed * delta
+		)
 		
 	move_and_slide()
 	
