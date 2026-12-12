@@ -1127,4 +1127,3 @@ item/13/name = "WaterBlock"
 item/13/mesh = SubResource("ArrayMesh_wq54p")
 item/13/shapes = [SubResource("BoxShape3D_0dcdm"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1833769, 0)]
 item/13/preview = SubResource("ImageTexture_q02gl")
-
