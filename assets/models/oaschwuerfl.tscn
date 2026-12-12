@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ds0lvsxi28oj8"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_aq56y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5moh"]
+albedo_color = Color(0, 1, 0.0042738914, 1)
+
+[node name="Testmarker" type="MeshInstance3D" unique_id=1766804997]
+mesh = SubResource("TorusMesh_aq56y")
+surface_material_override/0 = SubResource("StandardMaterial3D_d5moh")

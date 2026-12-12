@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bn0rsf1whbtv3"]
+
+[ext_resource type="Script" uid="uid://cmm2u7vuvqnv4" path="res://scripts/boltgen.gd" id="1_vjump"]
+[ext_resource type="PackedScene" uid="uid://kgnip53jj18u" path="res://assets/models/testmarker.tscn" id="2_akhqq"]
+[ext_resource type="PackedScene" uid="uid://ds0lvsxi28oj8" path="res://assets/models/oaschwuerfl.tscn" id="3_cvcxf"]
+
+[sub_resource type="Curve3D" id="Curve3D_oo336"]
+
+[node name="Node3D" type="Path3D" unique_id=1784367693 node_paths=PackedStringArray("strikeTarget")]
+curve = SubResource("Curve3D_oo336")
+script = ExtResource("1_vjump")
+strikeTarget = NodePath("")
+lightningSegments = 10
+rate = 5.0
+subLightningProbability = 0.0
+testlocationroot = ExtResource("2_akhqq")
+testlocationthing = ExtResource("3_cvcxf")
+kys = true
