@@ -42,7 +42,6 @@ var endurance: float
 func _ready() -> void:
 	(player_model.backpack as Backpack).set_color(color)
 	playerId = str("player", player_number)
-	active_hand = InventoryEnums.ITEMS.AXE
 	health = base_health
 	endurance = base_endurance
 	regain_endurance_timer.timeout.connect(_on_regain_endurance_timer_timeout)
