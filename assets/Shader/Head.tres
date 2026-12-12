@@ -9,5 +9,3 @@ shader = ExtResource("1_7ho1o")
 shader_parameter/Texture = ExtResource("2_7ho1o")
 shader_parameter/pixel_count = 64.0
 shader_parameter/tint = Color(1, 1, 1, 1)
-shader_parameter/tint2 = Color(1, 0, 0, 1)
-shader_parameter/replacement = Color(1, 0, 0, 1)

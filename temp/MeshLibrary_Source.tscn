@@ -10,6 +10,11 @@
 [ext_resource type="PackedScene" uid="uid://b8gk0pj5jxf6t" path="res://assets/tiles/mossstumps/MossStumps.glb" id="8_38l1y"]
 [ext_resource type="PackedScene" uid="uid://64rocygaeten" path="res://assets/tiles/stoneore/StoneOre.glb" id="9_mkxcv"]
 [ext_resource type="PackedScene" uid="uid://cag1e140u3esf" path="res://assets/tiles/treemodel/TreeModel.glb" id="10_omts8"]
+[ext_resource type="PackedScene" uid="uid://du31y7tc0gqio" path="res://assets/tiles/cabin1/Cabin1.glb" id="11_70cax"]
+[ext_resource type="PackedScene" uid="uid://cc64i8df1lpts" path="res://assets/tiles/cabin2/Cabin2.glb" id="12_38l1y"]
+[ext_resource type="PackedScene" uid="uid://tr4amahyrna2" path="res://assets/tiles/cabin3/Cabin3.glb" id="13_mkxcv"]
+[ext_resource type="PackedScene" uid="uid://bfgplv6biasmu" path="res://assets/tiles/grassblock/GrassBlock.glb" id="14_omts8"]
+[ext_resource type="PackedScene" uid="uid://edjtbo8ottoe" path="res://assets/tiles/waterblock/WaterBlock.glb" id="15_mf7vr"]
 
 [sub_resource type="ConcavePolygonShape3D" id="1"]
 data = PackedVector3Array(0.7998, 0, 0.7998, 0.7998, 0, -0.7998, 1, 0, -0.7998, -1, 0, 0.7998, -1, 0, -0.7998, -0.7998, 0, -0.7998, 1, 0.3999, -0.7998, 0.7998, 0.3999, -0.7998, 0.7998, 0.3999, -1, 0.7998, 0, -0.7998, 0.7998, 0, -1, 0.7998, 0.3999, -1, 1, 0, -0.7998, 0.7998, 0, -0.7998, 0.7998, 0.3999, -0.7998, -0.7998, 0, -0.7998, 0.7998, 0, -0.7998, 0.7998, 0, 0.7998, -0.7998, 0.3999, -1, -0.7998, 0.3999, -0.7998, -1, 0.3999, -0.7998, -0.7998, 0.3999, -1, -0.7998, 0, -1, -0.7998, 0, -0.7998, -0.7998, 0.3999, -0.7998, -0.7998, 0, -0.7998, -1, 0, -0.7998, -0.7998, 0, -1, 0.7998, 0, -1, 0.7998, 0, -0.7998, 0.7998, 0.3999, 1, 0.7998, 0.3999, 0.7998, 1, 0.3999, 0.7998, 0.7998, 0.3999, 1, 0.7998, 0, 1, 0.7998, 0, 0.7998, 0.7998, 0.3999, 0.7998, 0.7998, 0, 0.7998, 1, 0, 0.7998, -0.7998, 0, 0.7998, 0.7998, 0, 0.7998, 0.7998, 0, 1, -1, 0.3999, 0.7998, -0.7998, 0.3999, 0.7998, -0.7998, 0.3999, 1, -0.7998, 0, 0.7998, -0.7998, 0, 1, -0.7998, 0.3999, 1, -1, 0, 0.7998, -0.7998, 0, 0.7998, -0.7998, 0.3999, 0.7998, 0.7998, 0, 0.7998, 1, 0, -0.7998, 1, 0, 0.7998, -1, 0, 0.7998, -0.7998, 0, -0.7998, -0.7998, 0, 0.7998, 1, 0.3999, -0.7998, 0.7998, 0.3999, -1, 1, 0.3999, -1, 0.7998, 0, -0.7998, 0.7998, 0.3999, -1, 0.7998, 0.3999, -0.7998, 1, 0, -0.7998, 0.7998, 0.3999, -0.7998, 1, 0.3999, -0.7998, -0.7998, 0, -0.7998, 0.7998, 0, 0.7998, -0.7998, 0, 0.7998, -0.7998, 0.3999, -1, -1, 0.3999, -0.7998, -1, 0.3999, -1, -0.7998, 0.3999, -1, -0.7998, 0, -0.7998, -0.7998, 0.3999, -0.7998, -0.7998, 0.3999, -0.7998, -1, 0, -0.7998, -1, 0.3999, -0.7998, -0.7998, 0, -1, 0.7998, 0, -0.7998, -0.7998, 0, -0.7998, 0.7998, 0.3999, 1, 1, 0.3999, 0.7998, 1, 0.3999, 1, 0.7998, 0.3999, 1, 0.7998, 0, 0.7998, 0.7998, 0.3999, 0.7998, 0.7998, 0.3999, 0.7998, 1, 0, 0.7998, 1, 0.3999, 0.7998, -0.7998, 0, 0.7998, 0.7998, 0, 1, -0.7998, 0, 1, -1, 0.3999, 0.7998, -0.7998, 0.3999, 1, -1, 0.3999, 1, -0.7998, 0, 0.7998, -0.7998, 0.3999, 1, -0.7998, 0.3999, 0.7998, -1, 0, 0.7998, -0.7998, 0.3999, 0.7998, -1, 0.3999, 0.7998)
@@ -216,3 +221,13 @@ transform = Transform3D(1.655, 0, 0, 0, 1.655, 0, 0, 0, 1.655, 0, 0, 0)
 
 [node name="TreeModel2" parent="." index="25" unique_id=626565309 instance=ExtResource("10_omts8")]
 transform = Transform3D(1.655, 0, 0, 0, 1.655, 0, 0, 0, 1.655, 0, 0, 0)
+
+[node name="Cabin12" parent="." index="26" unique_id=1961073097 instance=ExtResource("11_70cax")]
+
+[node name="Cabin22" parent="." index="27" unique_id=598594048 instance=ExtResource("12_38l1y")]
+
+[node name="Cabin32" parent="." index="28" unique_id=520853032 instance=ExtResource("13_mkxcv")]
+
+[node name="GrassBlock2" parent="." index="29" unique_id=1868719504 instance=ExtResource("14_omts8")]
+
+[node name="WaterBlock2" parent="." index="30" unique_id=750016588 instance=ExtResource("15_mf7vr")]

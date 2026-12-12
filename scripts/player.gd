@@ -4,6 +4,8 @@ class_name Player
 signal health_update(health: float)
 signal endurance_update(endurance: float)
 
+signal pleaseSpawnCraftedItem(itemVetor: Vector2)
+
 @export_category("Misc")
 @export var player_number: int = 1;
 @export var active_hand: InventoryEnums.ITEMS
@@ -26,12 +28,15 @@ signal endurance_update(endurance: float)
 @onready var regain_endurance_timer: Timer = $RegainEnduranceTimer
 @onready var player_model: PlayerModel = $Rotation/PlayerChar
 
-@onready var inventory_array = [Vector2(1.0, 1.0)]
+@onready var inventory_array = [Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 3.0)]
+
+var playerParent = get_parent()
 
 
 var playerId: String = str("player", player_number);
 var health: float
 var endurance: float
+
 
 func _ready() -> void:
 	(player_model.backpack as Backpack).set_color(color)
@@ -42,13 +47,15 @@ func _ready() -> void:
 	regain_endurance_timer.timeout.connect(_on_regain_endurance_timer_timeout)
 	regain_endurance_timer.start(regain_endurance_cooldown_sec)
 	
+var torch = Vector2(InventoryEnums.ITEMS.TORCH, 1.0)
 
 func _physics_process(delta: float) -> void:
-	
 	if not is_downed():
 		move_player(delta)
 	get_input_Interaction()
 	print_inventory()
+
+	triggerCraft(torch)
 	
 func move_player(delta: float) -> void:
 	# Add the gravity.
@@ -126,11 +133,14 @@ func get_input_Interaction() -> void:
 func print_inventory() -> void:
 	# please add player 2/ general multiplayer support
 	if Input.is_action_pressed("inventory"):
-		print(inventory_array.size())
-		for itemTuple in inventory_array:
-			#print(InventoryEnums.ITEMS.keys()[itemTuple.x])
-			print(InventoryEnums.ITEMS.keys()[itemTuple.x], " count ", itemTuple.y)
+		print_inventory_helper()
 
+func print_inventory_helper() -> void:
+	print(inventory_array.size())
+	for itemTuple in inventory_array:
+		#print(InventoryEnums.ITEMS.keys()[itemTuple.x])
+		print(InventoryEnums.ITEMS.keys()[itemTuple.x], " count ", itemTuple.y)
+			
 func update_endurance(val: float) -> void:
 	endurance = clamp(0, endurance + val, base_endurance)
 	endurance_update.emit(endurance)
@@ -139,14 +149,42 @@ func update_endurance(val: float) -> void:
 func _on_regain_endurance_timer_timeout() -> void:
 	update_endurance(endurance_increase)
 
+func triggerCraft(itemVector) -> void:
+	if Input.is_action_pressed("CraftTemp"):
+		craft(itemVector)
+
 #M Button to craft torch
-#func craft() -> void:
-#	var itemRecipe = RecipeDictionary.recipe["TORCH"]
-#	var itemTypeCheck = false
-#	var itemAmountCheck = false
-#	print(itemRecipe)
-#	if Input.is_action_pressed("CraftTemp"):
-#		for itemTuple in inventory_array:
-#			if itemTuple.x == 
-#			
-#			continue
+func craft(itemVector) -> void:
+	var itemRecipe = RecipeDictionary.recipe["TORCH"]
+	var inventoryDuplicate = inventory_array.duplicate()
+	var itemRecipeDuplicate = itemRecipe.duplicate()
+
+	var positionInArray = 0
+	if Input.is_action_pressed("CraftTemp"):
+		for itemTupleInventory in inventory_array:
+			for itemTupleRecipe in itemRecipe:
+				if itemTupleInventory.x == itemTupleRecipe.x:
+					if itemTupleInventory.y >= itemTupleRecipe.y:
+						if itemTupleInventory.y == itemTupleRecipe.y:
+							positionInArray = removeSpecificVector(inventoryDuplicate, itemTupleInventory) #position of tuple to be removed in duplicate inv array with which we then overwrite our inv with
+							inventoryDuplicate.remove_at(positionInArray)
+							print_inventory_helper()
+						else:
+							var currentTuple = inventoryDuplicate[positionInArray]
+							currentTuple.y = currentTuple.y - itemTupleRecipe.y
+							inventoryDuplicate[positionInArray] = currentTuple
+						
+						itemRecipeDuplicate.remove_at(0)
+			
+	if itemRecipeDuplicate.is_empty():
+		inventory_array = inventoryDuplicate
+		emit_signal("pleaseSpawnCraftedItem", itemVector)
+		print("torch spawned")
+
+func removeSpecificVector(duplicateInv, item) -> int:
+	var positionInArray = 0
+	for itemTuple in duplicateInv:
+		if itemTuple.x == item.x:
+			return positionInArray
+		positionInArray += 1
+	return -1 # Idk how we even got here, should not be the case that i dont find the item ID
