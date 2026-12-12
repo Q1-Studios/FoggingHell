@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bxmcq1mhh281o"]
 
 [ext_resource type="Shader" uid="uid://v31i1amh2mp1" path="res://assets/models/PixelShader.gdshader" id="1_4l8cy"]
-[ext_resource type="Texture2D" uid="uid://37csn2jfxigq" path="res://assets/textures/Deer/leg.png" id="2_4l8cy"]
+[ext_resource type="Texture2D" uid="uid://b34gc32aojc75" path="res://assets/textures/Deer/leg.png" id="2_4l8cy"]
 
 [resource]
 render_priority = 0
