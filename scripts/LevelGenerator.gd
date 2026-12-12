@@ -2,6 +2,10 @@ extends Node3D
 
 const MAP_SCENE: PackedScene = preload("res://scenes/mapGeneration.tscn")
 
+@export var min_blob_size: int = 25 # for entity spawning
+
+var level_count: int = 0
+
 @export var overlap_rows: int = 8 
 @export var maps_kept: int = 2 
 
@@ -64,13 +68,32 @@ func generateLevel(difficulty: float, seed: int = 0) :
 		Vector2(InventoryEnums.ITEMS.IRON, irongoal),
 	]
 	
-	return [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos)]
+	# empty grass blobs in world space: [{ "tiles": [Vector3], "center": Vector3 }, ...]
+	var blobs: Array = []
+	for blob in map.find_empty_blobs(min_blob_size):
+		blobs.append({
+			"tiles": _toWorld(map, blob.tiles),
+			"center": map.cell_to_world(blob.center),
+		})
+
+	return [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
+
+
+func _toWorld(map: Node3D, cells: Array) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for c in cells:
+		out.append(map.cell_to_world(c))
+	return out
 
 
 func _nextMap() -> Node3D:
+	level_count += 1
 	if maps.is_empty():
-		return $MapGenerator
+		var first: Node3D = $MapGenerator
+		first.name = "Level%d" % level_count
+		return first
 	var map: Node3D = MAP_SCENE.instantiate()
+	map.name = "Level%d" % level_count
 	map.auto_generate = false
 	add_child(map)
 	if not maps.is_empty():

@@ -280,10 +280,18 @@ func _generateWater() -> void:
 
 
 func _removeSmallPuddles(tile: Tile, min_size: int) -> void:
+	for blob in _connectedRegions(func(i): return grid[i] == tile):
+		if blob.size() < min_size:
+			for i in blob:
+				grid[i] = Tile.FLOOR
+
+
+func _connectedRegions(belongs: Callable) -> Array:
 	var seen = PackedByteArray()
 	seen.resize(width * length)
+	var regions: Array = []
 	for start in width * length:
-		if grid[start] != tile or seen[start]:
+		if seen[start] or not belongs.call(start):
 			continue
 		var blob: Array[int] = [start]
 		seen[start] = 1
@@ -296,13 +304,38 @@ func _removeSmallPuddles(tile: Tile, min_size: int) -> void:
 			for d in NEIGHBORS:
 				if _inBounds(x + d.x, z + d.y):
 					var j = _getid(x + d.x, z + d.y)
-					if grid[j] == tile and not seen[j]:
+					if not seen[j] and belongs.call(j):
 						seen[j] = 1
 						blob.append(j)
-		if blob.size() < min_size:
-			for i in blob:
-				grid[i] = Tile.FLOOR
+		regions.append(blob)
+	return regions
 
+
+func _isEmptyCell(i: int) -> bool:
+	if grid[i] != Tile.FLOOR or _isOverlap(i): 
+		return false
+	return not _isNearSpawn(i % width, i / width, hut_size/2+1)
+
+
+func find_empty_blobs(min_size: int) -> Array:
+	var blobs: Array = []
+	for region in _connectedRegions(_isEmptyCell):
+		if region.size() < min_size:
+			continue
+		var cells: Array[Vector3i] = []
+		var sum = Vector2.ZERO
+		for i in region:
+			var cell = Vector3i(i % width, 1, i / width)
+			cells.append(cell)
+			sum += Vector2(cell.x, cell.z)
+		var avg = sum / region.size()
+		var center: Vector3i = cells[0]
+		for c in cells:
+			if Vector2(c.x, c.z).distance_squared_to(avg) < Vector2(center.x, center.z).distance_squared_to(avg):
+				center = c
+		blobs.append({"tiles": cells, "center": center})
+	return blobs
+ 
 
 
 func _generateMountains(difficulty_modifier: float) -> void:
@@ -607,13 +640,13 @@ func placeTiles() -> void:
 	var safe_id = lib.find_item_by_name("ziglane")
 	var ids = {
 		Tile.WATER: lib.find_item_by_name("hole1"),
-		Tile.INDESTRUCTIBLE: lib.find_item_by_name("capflat"),
-		Tile.STONE: lib.find_item_by_name("bridgelane"),
-		Tile.TREE: lib.find_item_by_name("pondlane"),
-		Tile.BUSH: lib.find_item_by_name("cap"),
-		Tile.HEALING: lib.find_item_by_name("hole2"),
-		Tile.COAL: lib.find_item_by_name("cornerbevel"),
-		Tile.IRON: lib.find_item_by_name("cornersharp"),
+		Tile.INDESTRUCTIBLE: lib.find_item_by_name("IndestructibleStone"),
+		Tile.STONE: lib.find_item_by_name("StoneOre"),
+		Tile.TREE: lib.find_item_by_name("TreeModel"),
+		Tile.BUSH: lib.find_item_by_name("BerryBUsh"),
+		Tile.HEALING: lib.find_item_by_name("HealPlant"),
+		Tile.COAL: lib.find_item_by_name("CoalOre"),
+		Tile.IRON: lib.find_item_by_name("IronOre"),
 		Tile.HUT: lib.find_item_by_name("skinnylane")
 	}
 	for z in length:
