@@ -568,9 +568,10 @@ blend_point_1/pos = 1.0
 blend_point_1/name = &"Walk"
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_noo1q"]
+mix_mode = 1
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_d5coj"]
-graph_offset = Vector2(2.2042236, 91.98274)
+graph_offset = Vector2(-14.379578, 95.38797)
 nodes/output/position = Vector2(1340, 260)
 nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_gqpl7")
 nodes/BlendSpace1D/position = Vector2(220, 230)
