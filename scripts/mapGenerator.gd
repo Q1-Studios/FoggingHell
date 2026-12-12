@@ -8,57 +8,57 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export var map_seed: int = 0 # 0 -> random seed
 @export var difficulty: float = 1
 @export var hut_size: float = 5
-@export var auto_generate := true
-@export var replace := false # debug regenerate map
-@export var debug_print := false 
+@export var auto_generate = true
+@export var replace = false # debug regenerate map
+@export var debug_print = false 
 
 @export_group("Noise frequencies")
-@export var lake_frequency := 0.05
-@export var mountain_frequency := 0.055
-@export var cluster_frequency := 0.05
-@export var density_frequency := 0.22
-@export var river_frequency := 0.07
+@export var lake_frequency = 0.05
+@export var mountain_frequency = 0.055
+@export var cluster_frequency = 0.05
+@export var density_frequency = 0.22
+@export var river_frequency = 0.07
 
 @export_group("Water")
-@export_range(0.0, 0.3) var lake_coverage_min := 0.03
-@export_range(0.0, 0.3) var lake_coverage_max := 0.08
-@export var min_lake_size := 6
-@export var river_count_min := 1
-@export var river_count_max := 3
-@export var river_width_min := 1
-@export var river_width_max := 3
-@export var river_wobble := 6.0
-@export var river_min_spacing := 25
-@export var water_free_rows := 10 # no water this close to start / goal
+@export_range(0.0, 0.3) var lake_coverage_min = 0.03
+@export_range(0.0, 0.3) var lake_coverage_max = 0.08
+@export var min_lake_size = 6
+@export var river_count_min = 1
+@export var river_count_max = 3
+@export var river_width_min = 1
+@export var river_width_max = 3
+@export var river_wobble = 6.0
+@export var river_min_spacing = 25
+@export var water_free_rows = 10 # no water this close to start / goal
 
 @export_group("Indestructible")
-@export_range(0.0, 1.0) var indestructible_base := 0.05 # land coverage at difficulty 0
-@export_range(0.0, 1.0) var indestructible_per_difficulty := 0.05
-@export_range(0.0, 1.0) var indestructible_max := 0.50
-@export_range(0.0, 0.5) var stone_ring := 0.0 # stone ring around tountain
+@export_range(0.0, 1.0) var indestructible_base = 0.05 # land coverage at difficulty 0
+@export_range(0.0, 1.0) var indestructible_per_difficulty = 0.05
+@export_range(0.0, 1.0) var indestructible_max = 0.50
+@export_range(0.0, 0.5) var stone_ring = 0.0 # stone ring around mountain
 
 @export_group("Clusters")
-@export_range(0.0, 1.0) var zone_split_a := 0.60 # A < split -> tree/bush side, else stone/? 
-@export_range(0.0, 1.0) var zone_split_b := 0.62 # B < split -> tree/stone, else bush/?
-@export_range(0.0, 0.5) var zoneBlendRange := 0.05 # width of the blended border
+@export_range(0.0, 1.0) var zone_split_a = 0.60 # A < split -> tree/bush side, else stone/grassland 
+@export_range(0.0, 1.0) var zone_split_b = 0.62 # B < split -> tree/stone, else bush/grassland
+@export_range(0.0, 0.5) var zoneBlendRange = 0.05 # width of the blended border
 # D threshold, lower = denser
-@export_range(0.0, 1.0) var tree_density := 0.3
-@export_range(0.0, 1.0) var stone_density := 0.5
-@export_range(0.0, 1.0) var bush_density := 0.5
-@export_range(0.0, 1.0) var grassland_density := 0.8
+@export_range(0.0, 1.0) var tree_density = 0.3
+@export_range(0.0, 1.0) var stone_density = 0.5
+@export_range(0.0, 1.0) var bush_density = 0.5
+@export_range(0.0, 1.0) var grassland_density = 0.8
 
 @export_group("Rare resources")
-@export_range(0.0, 1.0) var healing_in_bush_chance := 0.018
-@export_range(0.0, 1.0) var healing_grassland_chance := 0.0005
-@export_range(0.0, 1.0) var coal_chance := 0.25
-@export var coal_min_depth := 1 # min distance from edge
-@export_range(0.0, 1.0) var iron_chance := 0.2
-@export var iron_min_depth := 2
+@export_range(0.0, 1.0) var healing_in_bush_chance = 0.018
+@export_range(0.0, 1.0) var healing_grassland_chance = 0.0005
+@export_range(0.0, 1.0) var coal_chance = 0.25
+@export var coal_min_depth = 1 # min distance from edge
+@export_range(0.0, 1.0) var iron_chance = 0.2
+@export var iron_min_depth = 2
 
 @export_group("Bridges")
-@export var bridge_wood := 2
-@export var bridge_stone := 1
-@export var resource_safety_factor := 1.5 
+@export var bridge_wood = 2
+@export var bridge_stone = 1
+@export var resource_safety_factor = 1.5 
 
 var width: int = 30
 var length: int = 120
@@ -67,9 +67,9 @@ var hut_position: Vector3i
 var start_position: Vector3i
 var current_seed: int
 
-var rng := RandomNumberGenerator.new()
-var grid := PackedInt32Array() # Tile per cell, index = z * width + x
-var safe := PackedByteArray() # 1 = on the safe path
+var rng = RandomNumberGenerator.new()
+var grid = PackedInt32Array() # Tile per cell, index = z * width + x
+var safe = PackedByteArray() # 1 = on the safe path
 
 var safe_path
 var safe_tiles: Array[Vector3i]
@@ -97,10 +97,11 @@ func _process(_delta: float) -> void:
 		regenerate()
 
 
-func new_level(new_difficulty: float, new_seed: int = 0) -> void:
+func new_level(new_difficulty: float, new_seed: int = 0) -> Array:
 	difficulty = new_difficulty
 	map_seed = new_seed
 	regenerate()
+	return [current_seed, start_position, hut_position, difficulty]
 
 
 func regenerate() -> void:
@@ -116,7 +117,7 @@ func generate_world(difficulty_modifier: float) -> void:
 	rng.seed = current_seed
 	seed(current_seed) 
 
-	var n := width * length
+	var n = width * length
 	grid.resize(n)
 	grid.fill(Tile.FLOOR)
 	safe.resize(n)
@@ -143,7 +144,7 @@ func _inBounds(x: int, z: int) -> bool:
 
 
 func _createNoise(seed_offset: int, frequency: float, octaves: int) -> FastNoiseLite:
-	var noise := FastNoiseLite.new()
+	var noise = FastNoiseLite.new()
 	noise.seed = current_seed + seed_offset
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	noise.frequency = frequency
@@ -153,15 +154,15 @@ func _createNoise(seed_offset: int, frequency: float, octaves: int) -> FastNoise
 
 
 func _ranked(noise: Noise) -> PackedFloat32Array:
-	var n := width * length
-	var values := PackedFloat32Array()
+	var n = width * length
+	var values = PackedFloat32Array()
 	values.resize(n)
 	for z in length:
 		for x in width:
 			values[_getid(x, z)] = noise.get_noise_2d(x, z)
-	var order := range(n)
+	var order = range(n)
 	order.sort_custom(func(a, b): return values[a] < values[b])
-	var ranked := PackedFloat32Array()
+	var ranked = PackedFloat32Array()
 	ranked.resize(n)
 	for r in n:
 		ranked[order[r]] = float(r) / (n - 1)
@@ -198,12 +199,12 @@ func _isWaterAllowed(z: int) -> bool:
 
 
 func _generateWater() -> void:
-	var river_count := rng.randi_range(river_count_min, river_count_max)
+	var river_count = rng.randi_range(river_count_min, river_count_max)
 
-	var coverage := rng.randf_range(lake_coverage_min, lake_coverage_max)
+	var coverage = rng.randf_range(lake_coverage_min, lake_coverage_max)
 	if river_count == 0:
 		coverage = maxf(coverage, (lake_coverage_min + lake_coverage_max) * 0.5)
-	var lake_noise := _ranked(_createNoise(100, lake_frequency, 3))
+	var lake_noise = _ranked(_createNoise(100, lake_frequency, 3))
 	var candidates: Array = []
 	for z in length:
 		if _isWaterAllowed(z):
@@ -216,23 +217,23 @@ func _generateWater() -> void:
 
 	# rivers cross full width (force bridge)
 	var centers: Array[int] = []
-	var lo := water_free_rows + 3
-	var hi := length - water_free_rows - 4
+	var lo = water_free_rows + 3
+	var hi = length - water_free_rows - 4
 	for i in river_count:
 		for attempt in 30:
-			var c := rng.randi_range(lo, hi)
+			var c = rng.randi_range(lo, hi)
 			if centers.all(func(o): return absi(o - c) >= river_min_spacing):
 				centers.append(c)
 				break
-	var wobble := _createNoise(500, river_frequency, 2)
+	var wobble = _createNoise(500, river_frequency, 2)
 	for r in centers.size():
-		var w := rng.randi_range(river_width_min, river_width_max)
-		var prev_z0 := -1
+		var w = rng.randi_range(river_width_min, river_width_max)
+		var prev_z0 = -1
 		for x in width:
 			var zc: float = centers[r] + wobble.get_noise_2d(x, r * 1000.0) * river_wobble * 2.0
-			var z0 := roundi(zc - (w - 1) * 0.5)
-			var z_from := z0 if prev_z0 < 0 else mini(z0, prev_z0)
-			var z_to := z0 + w - 1 if prev_z0 < 0 else maxi(z0, prev_z0) + w - 1
+			var z0 = roundi(zc - (w - 1) * 0.5)
+			var z_from = z0 if prev_z0 < 0 else mini(z0, prev_z0)
+			var z_to = z0 + w - 1 if prev_z0 < 0 else maxi(z0, prev_z0) + w - 1
 			for z in range(z_from, z_to + 1):
 				if _inBounds(x, z) and _isWaterAllowed(z):
 					grid[_getid(x, z)] = Tile.WATER
@@ -240,22 +241,22 @@ func _generateWater() -> void:
 
 
 func _removeSmallPuddles(tile: Tile, min_size: int) -> void:
-	var seen := PackedByteArray()
+	var seen = PackedByteArray()
 	seen.resize(width * length)
 	for start in width * length:
 		if grid[start] != tile or seen[start]:
 			continue
 		var blob: Array[int] = [start]
 		seen[start] = 1
-		var head := 0
+		var head = 0
 		while head < blob.size():
-			var i := blob[head]
+			var i = blob[head]
 			head += 1
-			var x := i % width
-			var z := i / width
+			var x = i % width
+			var z = i / width
 			for d in NEIGHBORS:
 				if _inBounds(x + d.x, z + d.y):
-					var j := _getid(x + d.x, z + d.y)
+					var j = _getid(x + d.x, z + d.y)
 					if grid[j] == tile and not seen[j]:
 						seen[j] = 1
 						blob.append(j)
@@ -266,8 +267,8 @@ func _removeSmallPuddles(tile: Tile, min_size: int) -> void:
 
 
 func _generateMountains(difficulty_modifier: float) -> void:
-	var mountain := _ranked(_createNoise(200, mountain_frequency, 3))
-	var coverage := clampf(indestructible_base + indestructible_per_difficulty * difficulty_modifier,
+	var mountain = _ranked(_createNoise(200, mountain_frequency, 3))
+	var coverage = clampf(indestructible_base + indestructible_per_difficulty * difficulty_modifier,
 		0.0, indestructible_max)
 
 	var land_values: Array = []
@@ -281,10 +282,10 @@ func _generateMountains(difficulty_modifier: float) -> void:
 
 	for z in length:
 		for x in width:
-			var i := _getid(x, z)
+			var i = _getid(x, z)
 			if grid[i] == Tile.WATER:
 				continue
-			var m := mountain[i]
+			var m = mountain[i]
 			if m >= threshold:
 				# if on safe path change to stone
 				grid[i] = Tile.STONE if safe[i] or _isNearSpawn(x, z, hut_size/2+3) else Tile.INDESTRUCTIBLE
@@ -293,23 +294,23 @@ func _generateMountains(difficulty_modifier: float) -> void:
 
 
 func _blend(value: float, split: float) -> float:
-	var distFromBorder := absf(value - split)
+	var distFromBorder = absf(value - split)
 	if zoneBlendRange > 0.0 and distFromBorder < zoneBlendRange and rng.randf() < 0.5 * (1.0 - distFromBorder / zoneBlendRange):
 		return 2.0 * split - value # 0.58 <-> 0.62
 	return value
 
 
 func _generateClusters() -> void:
-	var a := _ranked(_createNoise(300, cluster_frequency, 2))
-	var b := _ranked(_createNoise(400, cluster_frequency, 2))
-	var d := _ranked(_createNoise(600, density_frequency, 2))
+	var a = _ranked(_createNoise(300, cluster_frequency, 2))
+	var b = _ranked(_createNoise(400, cluster_frequency, 2))
+	var d = _ranked(_createNoise(600, density_frequency, 2))
 
 	for i in width * length:
 		if grid[i] != Tile.FLOOR:
 			continue
-		var av := _blend(a[i], zone_split_a)
-		var bv := _blend(b[i], zone_split_b)
-		var dv := d[i]
+		var av = _blend(a[i], zone_split_a)
+		var bv = _blend(b[i], zone_split_b)
+		var dv = d[i]
 		if av < zone_split_a and bv < zone_split_b:
 			if dv > tree_density:
 				grid[i] = Tile.TREE
@@ -325,9 +326,9 @@ func _generateClusters() -> void:
 
 
 func _generateRareResources() -> void:
-	var n := width * length
+	var n = width * length
 
-	var depth := PackedInt32Array()
+	var depth = PackedInt32Array()
 	depth.resize(n)
 	depth.fill(-1)
 	var queue: Array[int] = []
@@ -335,15 +336,15 @@ func _generateRareResources() -> void:
 		if grid[i] != Tile.STONE and grid[i] != Tile.INDESTRUCTIBLE:
 			depth[i] = 0
 			queue.append(i)
-	var head := 0
+	var head = 0
 	while head < queue.size():
-		var i := queue[head]
+		var i = queue[head]
 		head += 1
-		var x := i % width
-		var z := i / width
+		var x = i % width
+		var z = i / width
 		for dir in NEIGHBORS:
 			if _inBounds(x + dir.x, z + dir.y):
-				var j := _getid(x + dir.x, z + dir.y)
+				var j = _getid(x + dir.x, z + dir.y)
 				if depth[j] < 0:
 					depth[j] = depth[i] + 1
 					queue.append(j)
@@ -381,21 +382,21 @@ func _ensureResources() -> void:
 			crossings.append(current)
 			current = []
 
-	var bridged := {}
-	var bridges := 0
+	var bridged = {}
+	var bridges = 0
 	for crossing in crossings:
 		bridges += crossing.size()
-		var region := _reachable(bridged)
-		var wood := 0
-		var stone := 0
+		var region = _reachable(bridged)
+		var wood = 0
+		var stone = 0
 		for i in width * length:
 			if region[i]:
 				if grid[i] == Tile.TREE:
 					wood += 1
 				elif grid[i] == Tile.STONE:
 					stone += 1
-		var want_wood := ceili(bridges * bridge_wood * resource_safety_factor)
-		var want_stone := ceili(bridges * bridge_stone * resource_safety_factor)
+		var want_wood = ceili(bridges * bridge_wood * resource_safety_factor)
+		var want_stone = ceili(bridges * bridge_stone * resource_safety_factor)
 		if debug_print:
 			print("crossing of %d tiles: can reach wood %d/%d stone %d/%d" % [crossing.size(), wood, want_wood, stone, want_stone])
 		if wood < want_wood:
@@ -408,15 +409,15 @@ func _ensureResources() -> void:
 
 # BFS from start to hut: land 0, water 1, indestructible -> no
 func _min_bridge_route() -> Array[int]:
-	var n := width * length
-	var cost := PackedInt32Array()
+	var n = width * length
+	var cost = PackedInt32Array()
 	cost.resize(n)
 	cost.fill(n)
-	var parent := PackedInt32Array()
+	var parent = PackedInt32Array()
 	parent.resize(n)
 	parent.fill(-1)
-	var s := _getid(start_position.x, start_position.z)
-	var goal := _getid(hut_position.x, hut_position.z)
+	var s = _getid(start_position.x, start_position.z)
+	var goal = _getid(hut_position.x, hut_position.z)
 	cost[s] = 0
 	var front: Array[int] = [s] # tiles reachable with current bridges
 	var back: Array[int] = [] # tiles that need one more bridge
@@ -426,15 +427,15 @@ func _min_bridge_route() -> Array[int]:
 			front.reverse()
 			back = []
 		var i: int = front.pop_back()
-		var x := i % width
-		var z := i / width
+		var x = i % width
+		var z = i / width
 		for d in NEIGHBORS:
 			if not _inBounds(x + d.x, z + d.y):
 				continue
-			var j := _getid(x + d.x, z + d.y)
+			var j = _getid(x + d.x, z + d.y)
 			if grid[j] == Tile.INDESTRUCTIBLE:
 				continue
-			var step := 1 if grid[j] == Tile.WATER else 0
+			var step = 1 if grid[j] == Tile.WATER else 0
 			if cost[i] + step < cost[j]:
 				cost[j] = cost[i] + step
 				parent[j] = i
@@ -443,7 +444,7 @@ func _min_bridge_route() -> Array[int]:
 				else:
 					back.append(j)
 	var route: Array[int] = []
-	var i := goal
+	var i = goal
 	while i != -1:
 		route.append(i)
 		i = parent[i]
@@ -452,23 +453,23 @@ func _min_bridge_route() -> Array[int]:
 
 
 func _reachable(bridged: Dictionary) -> PackedByteArray:
-	var region := PackedByteArray()
+	var region = PackedByteArray()
 	region.resize(width * length)
-	var s := _getid(start_position.x, start_position.z)
+	var s = _getid(start_position.x, start_position.z)
 	region[s] = 1
 	var queue: Array[int] = [s]
-	var head := 0
+	var head = 0
 	while head < queue.size():
-		var i := queue[head]
+		var i = queue[head]
 		head += 1
-		var x := i % width
-		var z := i / width
+		var x = i % width
+		var z = i / width
 		for d in NEIGHBORS:
 			if _inBounds(x + d.x, z + d.y):
-				var j := _getid(x + d.x, z + d.y)
+				var j = _getid(x + d.x, z + d.y)
 				if region[j]:
 					continue
-				var t := grid[j]
+				var t = grid[j]
 				if t == Tile.INDESTRUCTIBLE or (t == Tile.WATER and not bridged.has(j)):
 					continue
 				region[j] = 1
@@ -485,30 +486,30 @@ func _growResource(region: PackedByteArray, tile: Tile, amount: int) -> void:
 			continue
 		free.append(i)
 		for d in NEIGHBORS:
-			var x := i % width + d.x
-			var z := i / width + d.y
+			var x = i % width + d.x
+			var z = i / width + d.y
 			if _inBounds(x, z) and grid[_getid(x, z)] == tile:
 				preferedLocation.append(i)
 				break
-	var placed := 0
+	var placed = 0
 	while placed < amount:
 		if preferedLocation.is_empty():
 			free = free.filter(func(i): return grid[i] == Tile.FLOOR)
 			if free.is_empty():
 				return
 			preferedLocation.append(free[rng.randi_range(0, free.size() - 1)])
-		var k := rng.randi_range(0, preferedLocation.size() - 1)
-		var i := preferedLocation[k]
+		var k = rng.randi_range(0, preferedLocation.size() - 1)
+		var i = preferedLocation[k]
 		preferedLocation.remove_at(k)
 		if grid[i] != Tile.FLOOR:
 			continue
 		grid[i] = tile
 		placed += 1
 		for d in NEIGHBORS:
-			var x := i % width + d.x
-			var z := i / width + d.y
+			var x = i % width + d.x
+			var z = i / width + d.y
 			if _inBounds(x, z):
-				var j := _getid(x, z)
+				var j = _getid(x, z)
 				if region[j] and grid[j] == Tile.FLOOR and not _isNearSpawn(x, z, hut_size/2+1):
 					preferedLocation.append(j)
 
@@ -525,7 +526,7 @@ func _mergeTileLists() -> void:
 		iron_tiles,
 		]:
 		list.clear()
-	var lists := {
+	var lists = {
 		Tile.INDESTRUCTIBLE: indestructible_tiles, 
 		Tile.TREE: wood_tiles, 
 		Tile.STONE: rock_tiles,
@@ -536,10 +537,10 @@ func _mergeTileLists() -> void:
 	}
 	for z in length:
 		for x in width:
-			var i := _getid(x, z)
+			var i = _getid(x, z)
 			if safe[i]:
 				safe_tiles.append(Vector3i(x, 0, z))
-			var t := grid[i]
+			var t = grid[i]
 			if t == Tile.WATER:
 				water_tiles.append(Vector3i(x, 0, z))
 			elif lists.has(t):
@@ -548,11 +549,11 @@ func _mergeTileLists() -> void:
 
 func placeTiles() -> void:
 	grid_map.clear()
-	var lib := grid_map.mesh_library
+	var lib = grid_map.mesh_library
 	
-	var floor_id := lib.find_item_by_name("4way")
-	var safe_id := lib.find_item_by_name("ziglane")
-	var ids := {
+	var floor_id = lib.find_item_by_name("4way")
+	var safe_id = lib.find_item_by_name("ziglane")
+	var ids = {
 		Tile.WATER: lib.find_item_by_name("hole1"),
 		Tile.INDESTRUCTIBLE: lib.find_item_by_name("capflat"),
 		Tile.STONE: lib.find_item_by_name("bridgelane"),
@@ -565,9 +566,9 @@ func placeTiles() -> void:
 	}
 	for z in length:
 		for x in width:
-			var i := _getid(x, z)
-			var t := grid[i]
-			var cell := Vector3i(x, 0, z)
+			var i = _getid(x, z)
+			var t = grid[i]
+			var cell = Vector3i(x, 0, z)
 			if t == Tile.WATER or t == Tile.HUT:
 				grid_map.set_cell_item(cell, ids[t])
 				continue
@@ -575,12 +576,9 @@ func placeTiles() -> void:
 			if t != Tile.FLOOR:
 				grid_map.set_cell_item(cell + Vector3i.UP, ids[t])
 
-	$Player2.position = grid_map.map_to_local(start_position)
-	$Player.position = grid_map.map_to_local(hut_position)
-
 
 func mapToString() -> String:
-	var chars := {
+	var chars = {
 		Tile.FLOOR: ".", 
 		Tile.WATER: "~", 
 		Tile.INDESTRUCTIBLE: "#", 
@@ -592,11 +590,11 @@ func mapToString() -> String:
 		Tile.IRON: "i",
 		Tile.HUT: "H"
 	}
-	var out := "seed %d\n" % current_seed
+	var out = "seed %d\n" % current_seed
 	for x in width:
-		var row := ""
+		var row = ""
 		for z in length:
-			var i := _getid(x, z)
+			var i = _getid(x, z)
 			if x == start_position.x and z == start_position.z:
 				row += "S"
 			elif x == hut_position.x and z == hut_position.z:
@@ -610,7 +608,7 @@ func mapToString() -> String:
 
 
 func getStats() -> Dictionary:
-	var counts := {}
+	var counts = {}
 	for t in Tile.keys():
 		counts[t] = 0
 	for t in grid:
