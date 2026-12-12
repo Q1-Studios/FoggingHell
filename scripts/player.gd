@@ -39,6 +39,7 @@ func _ready() -> void:
 	endurance = base_endurance
 	regain_endurance_timer.timeout.connect(_on_regain_endurance_timer_timeout)
 	regain_endurance_timer.start(regain_endurance_cooldown_sec)
+	
 
 func _physics_process(delta: float) -> void:
 	
@@ -135,3 +136,15 @@ func update_endurance(val: float) -> void:
 
 func _on_regain_endurance_timer_timeout() -> void:
 	update_endurance(endurance_increase)
+
+#M Button to craft torch
+#func craft() -> void:
+#	var itemRecipe = RecipeDictionary.recipe["TORCH"]
+#	var itemTypeCheck = false
+#	var itemAmountCheck = false
+#	print(itemRecipe)
+#	if Input.is_action_pressed("CraftTemp"):
+#		for itemTuple in inventory_array:
+#			if itemTuple.x == 
+#			
+#			continue
