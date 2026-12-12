@@ -636,10 +636,10 @@ func placeTiles() -> void:
 	grid_map.clear()
 	var lib = grid_map.mesh_library
 	
-	var floor_id = lib.find_item_by_name("4way")
-	var safe_id = lib.find_item_by_name("ziglane")
+	var floor_id = lib.find_item_by_name("GrassBlock")
+	var safe_id = lib.find_item_by_name("GrassBlock")
 	var ids = {
-		Tile.WATER: lib.find_item_by_name("hole1"),
+		Tile.WATER: lib.find_item_by_name("WaterBlock"),
 		Tile.INDESTRUCTIBLE: lib.find_item_by_name("IndestructibleStone"),
 		Tile.STONE: lib.find_item_by_name("StoneOre"),
 		Tile.TREE: lib.find_item_by_name("TreeModel"),
@@ -654,10 +654,13 @@ func placeTiles() -> void:
 			var i = _getid(x, z)
 			var t = grid[i]
 			var cell = Vector3i(x, 0, z)
-			if t == Tile.WATER or t == Tile.HUT:
+			if t == Tile.WATER:
 				grid_map.set_cell_item(cell, ids[t])
 				continue
+				
 			grid_map.set_cell_item(cell, safe_id if safe[i] else floor_id)
+			if t == Tile.HUT:
+				continue
 			if t != Tile.FLOOR:
 				grid_map.set_cell_item(cell + Vector3i.UP, ids[t])
 
