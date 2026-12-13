@@ -63,7 +63,7 @@ func generateLevel(difficulty: float, seed: int = 0) :
 		berriegoal = 0	
 		
 	var fishgoal = rng.randi_range(int(difficulty / 2), int(difficulty))
-	if difficulty < fishThreshhold:
+	if difficulty < fishThreshhold or true: # FIXME, no fishing yet
 		fishgoal = 0
 	
 	var torchgoal = rng.randi_range(0, int(difficulty))

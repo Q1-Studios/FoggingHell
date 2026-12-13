@@ -2,16 +2,42 @@
 
 [ext_resource type="PackedScene" uid="uid://edjtbo8ottoe" path="res://assets/tiles/waterblock/WaterBlock.glb" id="1_3s4rr"]
 [ext_resource type="Script" uid="uid://3g60y2ssb0xf" path="res://assets/tiles/waterblock/water_block.gd" id="2_1kd0u"]
+[ext_resource type="AudioStream" uid="uid://cw41qbh11gkx5" path="res://assets/sounds/fishbait_throw/fishbait_throw_1.wav" id="3_8271g"]
+[ext_resource type="AudioStream" uid="uid://b2h0u3oc3dh3m" path="res://assets/sounds/fishbait_throw/fishbait_throw_2.wav" id="4_3y6oh"]
+[ext_resource type="AudioStream" uid="uid://byqqp5n5h575y" path="res://assets/sounds/fishbait_throw/fishbait_throw_3.wav" id="5_n2xjw"]
+[ext_resource type="AudioStream" uid="uid://ccecga26jl0v6" path="res://assets/sounds/fishbait_throw/fishbait_throw_4.wav" id="6_36ydq"]
+[ext_resource type="AudioStream" uid="uid://jgr1opiibrpt" path="res://assets/sounds/wood_build/wood_build_1.wav" id="7_040ao"]
+[ext_resource type="AudioStream" uid="uid://dgtfhqyx237el" path="res://assets/sounds/wood_build/wood_build_2.wav" id="8_ng2av"]
+[ext_resource type="AudioStream" uid="uid://bm1rhraglhbrh" path="res://assets/sounds/wood_build/wood_build_3.wav" id="9_m2rtu"]
+[ext_resource type="AudioStream" uid="uid://bg1mcbjhpw31" path="res://assets/sounds/wood_build/wood_build_4.wav" id="10_uykus"]
+[ext_resource type="AudioStream" uid="uid://c1w0makftxd3o" path="res://assets/sounds/wood_build/wood_build_5.wav" id="11_gx6vw"]
+[ext_resource type="AudioStream" uid="uid://1oy84auqlcvl" path="res://assets/sounds/wood_build/wood_build_6.wav" id="12_36y6o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1kd0u"]
 size = Vector3(1, 2.2000475, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_r0kve"]
+streams_count = 4
+stream_0/stream = ExtResource("3_8271g")
+stream_1/stream = ExtResource("4_3y6oh")
+stream_2/stream = ExtResource("5_n2xjw")
+stream_3/stream = ExtResource("6_36ydq")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8271g"]
+streams_count = 6
+stream_0/stream = ExtResource("7_040ao")
+stream_1/stream = ExtResource("8_ng2av")
+stream_2/stream = ExtResource("9_m2rtu")
+stream_3/stream = ExtResource("10_uykus")
+stream_4/stream = ExtResource("11_gx6vw")
+stream_5/stream = ExtResource("12_36y6o")
 
 [node name="Water" type="Node3D" unique_id=1930831011]
 
 [node name="WaterBlock" parent="." unique_id=1857328335 instance=ExtResource("1_3s4rr")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(1857328335, 155279166) index="0" unique_id=1380534846]
+[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(1857328335, 502504101) index="0" unique_id=1380534846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40805542, 0)
 collision_layer = 3
 script = ExtResource("2_1kd0u")
@@ -21,5 +47,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6919683, 0)
 shape = SubResource("BoxShape3D_1kd0u")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="WaterBlock/WaterModel/StaticBody3D/CollisionShape3D" unique_id=990550542]
+
+[node name="FishingSFX" type="AudioStreamPlayer3D" parent="WaterBlock/WaterModel/StaticBody3D" unique_id=1559678096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40805542, 0)
+stream = SubResource("AudioStreamRandomizer_r0kve")
+volume_db = -15.0
+unit_size = 8.0
+
+[node name="BuildBridgeSFX" type="AudioStreamPlayer3D" parent="WaterBlock/WaterModel/StaticBody3D" unique_id=151053758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40805542, 0)
+stream = SubResource("AudioStreamRandomizer_8271g")
+volume_db = -15.0
+unit_size = 8.0
 
 [editable path="WaterBlock"]

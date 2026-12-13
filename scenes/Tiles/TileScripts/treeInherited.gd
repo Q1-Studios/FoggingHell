@@ -3,6 +3,8 @@ class_name OurTree
 
 @export var plankScene: PackedScene = preload("res://scenes/Items/Plank.tscn")
 
+@onready var chop_sfx: AudioStreamPlayer3D = $ChopSFX
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -15,3 +17,4 @@ func _process(delta: float) -> void:
 	
 func damage_self(damage_amount) -> void:
 	takeDamage(damage_amount, plankScene)
+	chop_sfx.play()
