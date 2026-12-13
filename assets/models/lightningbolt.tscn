@@ -6,28 +6,25 @@
 [ext_resource type="PackedScene" uid="uid://kgnip53jj18u" path="res://assets/models/testmarker.tscn" id="3_oo336"]
 
 [sub_resource type="Curve3D" id="Curve3D_uapra"]
+bake_interval = 0.38314176
 
-[sub_resource type="BoxMesh" id="BoxMesh_06pb1"]
-size = Vector3(19.630371, 1, 1)
-
-[node name="Node3D" type="Path3D" unique_id=1784367693 node_paths=PackedStringArray("strikeTarget")]
+[node name="Node3D" type="Path3D" unique_id=1784367693 node_paths=PackedStringArray("strikeTarget", "originMarker")]
 curve = SubResource("Curve3D_uapra")
 script = ExtResource("1_uapra")
 strikeTarget = NodePath("Marker3D")
+originMarker = NodePath("Marker3D2")
 lightningSegments = 10
 rate = 10.0
 subLightningProbability = 0.8
 subLightning = ExtResource("2_06pb1")
 testlocationroot = ExtResource("3_oo336")
 testlocationthing = ExtResource("3_2eyvt")
+active = true
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1205585150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.91025, 0)
 gizmo_extents = 4.78
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Marker3D" unique_id=146746249]
-transform = Transform3D(0.011096803, -0.9999384, 0, 0.9999384, 0.011096803, 0, 0, 0, 1, 0.09692383, -9.621071, 0)
-mesh = SubResource("BoxMesh_06pb1")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=2056291032]
-transform = Transform3D(0.6580052, 0.27778745, -0.6999022, 0, 0.9294686, 0.3689011, 0.75301325, -0.24273886, 0.61159515, -30.866402, -8.182889, 24.42836)
+[node name="Marker3D2" type="Marker3D" parent="." unique_id=311078460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.91025, 0)
+gizmo_extents = 4.78

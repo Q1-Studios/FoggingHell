@@ -4,6 +4,7 @@ extends Path3D
 var points: Array[Vector3] = []
 
 @export var strikeTarget: Node3D
+@export var originMarker: Node3D
 @export var lightningSegments: int = 5
 @export var rate: float = 2
 
@@ -16,6 +17,7 @@ var points: Array[Vector3] = []
 @export var kys: bool
 
 var strikeTargetPos: Vector3
+var originPoss: Vector3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,8 +25,12 @@ func _ready() -> void:
 	initpoints()
 
 func initpoints() -> void:
+	#print("MARKER:")
+	#print(strikeTarget)
+	#print(originMarker)
 	strikeTargetPos = strikeTarget.position
-	points.append(Vector3(0,0,0))
+	originPoss = originMarker.position
+	points.append(originPoss)
 	var randomLightningSegments = genSegments(lightningSegments)
 	for segment_i in range(randomLightningSegments.size()):
 		var targetVec: Vector3 = (strikeTargetPos-points[-1]) * randomLightningSegments[segment_i] / (cumSumOfRemainingSegments(segment_i, randomLightningSegments)) 
@@ -61,8 +67,10 @@ func genSegments(n) -> Array[float]:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 var t: float = 0.0
-
+@export var active:bool = false
 func _process(delta: float) -> void:
+	#if not active:
+	#	return
 	t += delta * rate
 	while curve.point_count < int(t):
 		if points.size() == 0:
@@ -102,7 +110,11 @@ func spawnSubLightning(location: Vector3, segments: int) -> void:
 	subStrikeLocation.position = targetstrikelocation
 	sl.add_child(subStrikeLocation)
 	sl.strikeTarget = subStrikeLocation
-	sl.position = location
+	
+	var originsubStrikeLocation := Node3D.new()
+	originsubStrikeLocation.position = location
+	sl.originMarker = originsubStrikeLocation
+	
 	sl.lightningSegments = segments
 	sl.rate = rate
 	sl.subLightningProbability = subLightningProbability * 0.5

@@ -4,7 +4,7 @@ extends Node3D
 @export var bake_interval: float = 0.1
 @export var childHolder: Node3D
 @export var pollrate: float = 1.0
-
+@export var material: Material
 @export var factor: float = 10.0
 
 # Called when the node enters the scene tree for the first time.
@@ -33,6 +33,7 @@ func _process(delta: float) -> void:
 		var cube := MeshInstance3D.new()
 		var box := BoxMesh.new()
 		box.size = Vector3.ONE / factor
+		box.material = material
 		cube.mesh = box
 		cube.position = point
 		

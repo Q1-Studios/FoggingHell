@@ -5,19 +5,9 @@
 
 [sub_resource type="Curve3D" id="Curve3D_qucli"]
 bake_interval = 0.38314176
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2.14, 0, 0, 0, 0, 2.29, 0.59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-"tilts": PackedFloat32Array(0, 0, 0)
-}
-point_count = 3
 
 [sub_resource type="Curve3D" id="Curve3D_troxw"]
 bake_interval = 0.38314176
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.065, 0, 0, 0, 0, 0, 0, 0, 0, -0.325, 0, 0.905),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
 
 [node name="Pathrenderer" type="Node3D" unique_id=1631510829 node_paths=PackedStringArray("childHolder")]
 script = ExtResource("1_troxw")
@@ -26,6 +16,9 @@ pollrate = 0.1
 factor = 2.61
 
 [node name="Node3D" parent="." unique_id=1784367693 instance=ExtResource("2_pcvd4")]
+
+[node name="Marker3D" parent="Node3D" index="0" unique_id=1205585150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.91, 0)
 
 [node name="trololol" type="Node3D" parent="." unique_id=2130380226]
 
@@ -36,3 +29,5 @@ curve = SubResource("Curve3D_qucli")
 curve = SubResource("Curve3D_troxw")
 
 [node name="Elements" type="Node3D" parent="." unique_id=443526192]
+
+[editable path="Node3D"]
