@@ -42,6 +42,9 @@ var playerId: String = str("player", player_number);
 var health: float
 var endurance: float
 
+var HEALING_AMOUNT:int = 10
+var FISH_ENDURANCE: int = 5
+var BERRY_ENDURANCE: int = 3
 func _ready() -> void:
 	(player_model.backpack as Backpack).set_color(color)
 	playerId = str("player", player_number)
@@ -116,6 +119,7 @@ func get_input_dir() -> Vector2:
 	
 func is_sprinting() -> bool:
 	return Input.is_action_pressed("%s_sprint" % playerId)
+	
 func heal(heal:int)-> void: 
 	update_health(+heal)
 	
@@ -131,6 +135,7 @@ func heal(heal:int)-> void:
 		
 	#if((int(floor(health))%3)==0): 
 		#healthScript.AddHealth()
+
 func take_damage(dmg: float) -> void:
 	update_health(-dmg)
 	if health < base_health/3*2 and hearts > 2:
@@ -251,7 +256,34 @@ func dropSpecificItemFromInventory(inventorySlot) -> void:
 	
 func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
 	var item = inventory_array[inventorySlot]
+	print(item.x)
+	var castedId = int(item.x)
+	match castedId:
+		InventoryEnums.ITEMS.FISH:
+			update_endurance(FISH_ENDURANCE)
+			print("ate fish", endurance)
+			helperRemoveOneItem(inventorySlot)
+		InventoryEnums.ITEMS.BERRY:
+			update_endurance(BERRY_ENDURANCE)
+			print("ater berry: ", health)
+			helperRemoveOneItem(inventorySlot)
+		InventoryEnums.ITEMS.HEAL:
+			print("old health: ", health)
+			heal(10)
+			print("new health: ", health)
+			helperRemoveOneItem(inventorySlot)
+		InventoryEnums.ITEMS.HASTE:
+			# needs timer for attack boost
+			pass
+	
+func helperRemoveOneItem(currentInventorySlot):
+	print("old inv")
+	print_inventory_helper()
+	var item = inventory_array[currentInventorySlot]
 	item.y -= 1
-	inventory_array[inventorySlot] = item
-	
-	
+	if item.y <= 0:
+		inventory_array.pop_at(currentInventorySlot)
+	else:
+		inventory_array[currentInventorySlot] = item
+	print("new inv")
+	print_inventory_helper()
