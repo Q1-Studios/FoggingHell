@@ -561,6 +561,48 @@ bake_interval = 0.1
 
 [sub_resource type="BoxMesh" id="BoxMesh_n1psn"]
 
+[sub_resource type="GDScript" id="GDScript_c50wd"]
+resource_name = "area"
+script/source = "extends Area3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+var shitfckcounter = 0
+
+@export var progressbarspeed:float = 0.0
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if shitfckcounter >=2:
+		$SubViewport/ProgressBar.value += delta*progressbarspeed
+	else:
+		$SubViewport/ProgressBar.value -= delta*progressbarspeed
+	if $SubViewport/ProgressBar.value >=100.0:
+		print(\"MICHAEL SZENE LADEN !!!!!\")
+
+
+
+func _on_body_entered(body: Node3D) -> void:
+	shitfckcounter+=1
+
+
+func _on_body_exited(body: Node3D) -> void:
+	shitfckcounter-=1
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5diu1"]
+size = Vector3(6.15625, 6.3710938, 9.084045)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kcrt3"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_exvhn"]
+viewport_path = NodePath("Area3D/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5diu1"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_exvhn")
+
 [node name="Movement" type="Node3D" unique_id=1912256376]
 
 [node name="Wolphi" type="CharacterBody3D" parent="." unique_id=334497393]
@@ -763,7 +805,7 @@ transform = Transform3D(2.165, 0, 0, 0, 2.165, 0, 0, 0, 2.165, -11.456068, -0.26
 transform = Transform3D(-0.7954951, -0.7954951, 3.4772196e-08, 0, -4.9175313e-08, -1.125, 0.7954951, -0.7954951, 3.4772196e-08, -1.448, 8.153, -4.207)
 script = ExtResource("9_wf3n4")
 childHolder = NodePath("Elements")
-pollrate = 0.1
+pollrate = 0.47
 material = SubResource("StandardMaterial3D_wf3n4")
 factor = 8.0
 
@@ -915,5 +957,52 @@ transform = Transform3D(3.26, 0, 0, 0, 3.26, 0, 0, 0, 3.26, -24.551785, 1.526712
 [node name="GrassStumps2" parent="." unique_id=42756203 instance=ExtResource("24_gj5y3")]
 transform = Transform3D(4.755, 0, 0, 0, 4.755, 0, 0, 0, 4.755, -10.4195, 0.62788904, -38.2043)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=45465611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7067604, 3.225945, -18.091747)
+light_color = Color(1, 0.4988578, 0.34818274, 1)
+light_energy = 8.68
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1614584388]
+script = SubResource("GDScript_c50wd")
+progressbarspeed = 35.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=531064862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.578125, 2.6855469, -36.254295)
+shape = SubResource("BoxShape3D_5diu1")
+debug_color = Color(0.12156863, 1, 0, 0.83137256)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=295517907]
+transform = Transform3D(-2.3101468e-07, 0, -3.075, 0, 2, 0, 5.285, 0, -1.3441252e-07, -4.0109863, 1.6237698, -35.6927)
+mesh = SubResource("PlaneMesh_kcrt3")
+surface_material_override/0 = SubResource("StandardMaterial3D_5diu1")
+
+[node name="SubViewport" type="SubViewport" parent="Area3D" unique_id=1824366850]
+
+[node name="ProgressBar" type="ProgressBar" parent="Area3D/SubViewport" unique_id=968471724]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+value = 1.55
+show_percentage = false
+
+[node name="Label" type="Label" parent="Area3D/SubViewport" unique_id=123437423]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 30
+text = "stand here to load the game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="body_entered" from="Wolphi/CollisionDetectionArea" to="Wolphi" method="_on_collision_detection_area_body_entered"]
 [connection signal="timeout" from="Wolphi/FleeingCooldown" to="Wolphi" method="_on_fleeing_cooldown_timeout"]
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area3D" to="Area3D" method="_on_body_exited"]
