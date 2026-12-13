@@ -130,7 +130,7 @@ func flee_from_player(delta: float) -> void:
 		
 func set_fleeing() -> void:
 	current_state = FLEEING
-	var direction: Vector3 = Vector3(-velocity.x, velocity.y, -velocity.z).normalized()
+	var direction: Vector3 = Vector3(-velocity.x, 0, -velocity.z).normalized()
 	patrol_vector = direction.normalized()
 	fleeing_cooldown_timer.start(FLEEING_COOLDOWN_SEC)
 
@@ -193,11 +193,6 @@ func is_target_player_within_attack_range() -> bool:
 	return global_position.distance_to(target_player.global_position) <= ATTACK_RANGE
 	
 func _on_collision_detection_area_body_entered(body: Node3D) -> void:
-	
-	if velocity.normalized().dot(body.global_position.normalized()) < 0:
-		# entity is not facing this direction so ignore
-		return;
-	
 	if current_state == PATROLLING or current_state == FLEEING:
 		if body is Player and not (body as Player).is_downed():
 			return;

@@ -9,7 +9,7 @@ class_name Map
 @export var fog_damage_range: float = 10.0
 
 @export_category("Wolphies")
-@export var wolphi_scale: float = 0.2
+@export var wolphi_scale: float = 0.4
 
 @onready var levelGenerator: LevelGenerator = $MapGeneration
 @onready var the_fog: Node3D = $FogTest
@@ -21,7 +21,7 @@ const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
-	var level =  levelGenerator.generateLevel(3.0, 0)
+	var level =  await levelGenerator.generateLevel(3.0, 0)
 	var mission: Array = level[0]
 	var start_pos: Vector3 = level[1]
 	var goal_pos: Vector3 = level[2]
