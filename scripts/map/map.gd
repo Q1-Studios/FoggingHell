@@ -24,7 +24,7 @@ class_name Map
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 
 var players: Array[Node3D]
-@export var difficulty: float = 3.0
+@export var difficulty: float = 1.0
 var spawned_wolphies: bool = false
 var goal_hut: GoalHut
 

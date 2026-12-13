@@ -42,10 +42,10 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export_range(0.0, 1.0) var zone_split_b = 0.62 # B < split -> tree/stone, else bush/grassland
 @export_range(0.0, 0.5) var zoneBlendRange = 0.05 # width of the blended border
 # D threshold, lower = denser
-@export_range(0.0, 1.0) var tree_density = 0.3
-@export_range(0.0, 1.0) var stone_density = 0.5
-@export_range(0.0, 1.0) var bush_density = 0.5
-@export_range(0.0, 1.0) var grassland_density = 0.8
+@export_range(0.0, 1.0) var tree_density = 0.4
+@export_range(0.0, 1.0) var stone_density = 0.6
+@export_range(0.0, 1.0) var bush_density = 0.6
+@export_range(0.0, 1.0) var grassland_density = 0.9
 
 @export_group("Rare resources")
 @export_range(0.0, 1.0) var healing_in_bush_chance = 0.018
