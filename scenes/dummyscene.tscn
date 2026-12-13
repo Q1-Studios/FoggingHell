@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://dqctypfkmbrue"]
 
 [ext_resource type="PackedScene" uid="uid://cwp3imdiweunn" path="res://scenes/map.tscn" id="1_7mfbo"]
-[ext_resource type="PackedScene" uid="uid://c37y4e1mte5kw" path="res://scenes/player.tscn" id="2_uyy5n"]
 
 [node name="Dummyscene" type="Node3D" unique_id=1423400657]
 
 [node name="Map" parent="." unique_id=227942249 instance=ExtResource("1_7mfbo")]
-
-[node name="Player" parent="." unique_id=966253049 instance=ExtResource("2_uyy5n")]
