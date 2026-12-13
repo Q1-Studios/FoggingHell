@@ -12,6 +12,11 @@ var invSlotOneItem: Node
 var invSlotTwoItem: Node
 var invSlotThreeItem: Node
 
+var invSlotOneLabel: Node
+var invSlotTwoLabel: Node
+var invSlotThreeLabel: Node
+
+
 var player:Player 
 
 
@@ -39,6 +44,8 @@ var player:Player
 @onready var playerLegsSprite ="res://assets/textures/CraftingUI/foot.png"
 
 @onready var spriteArray = []
+
+
 
 func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(emptySprite)
@@ -75,6 +82,10 @@ func _ready() -> void:
 	invSlotOneItem = $InvSlotOne/InvSlotOneItem
 	invSlotTwoItem = $InvSlotTwo/InvSlotTwoItem
 	invSlotThreeItem = $InvSlotThird/InvSlotThreeItem
+
+	invSlotOneLabel = $InvSlotOne/InvSlotOneLabel
+	invSlotTwoLabel = $InvSlotTwo/InvSlotTwoLabel
+	invSlotThreeLabel = $InvSlotThird/InvSlotThreeLabel
 
 	selectArray.append(invSlotOneSelect)
 	selectArray.append(invSlotTwoSelect)
@@ -148,17 +159,17 @@ func setPlayerActiveHand() -> void:
 func setPlayer(passedPlayer) -> void:
 	player = passedPlayer
 
-func setInventorySprites() -> void:
-	for i in range(player.inventory_array.size()):
-		if i == 0:
-			var itemOneId = int(player.inventory_array[0].x)
-			invSlotOneItem.texture = load(spriteArray[itemOneId])
-		elif i == 1:
-			var itemTwoId = int(player.inventory_array[1].x)
-			invSlotTwoItem.texture = load(spriteArray[itemTwoId])
-		elif i == 2:
-			var itemThreeId = int(player.inventory_array[2].x)
-			invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+#func setInventorySprites() -> void:
+#	for i in range(player.inventory_array.size()):
+#		if i == 0:
+#			var itemOneId = int(player.inventory_array[0].x)
+#			invSlotOneItem.texture = load(spriteArray[itemOneId])
+#		elif i == 1:
+#			var itemTwoId = int(player.inventory_array[1].x)
+#			invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+#		elif i == 2:
+#			var itemThreeId = int(player.inventory_array[2].x)
+#			invSlotThreeItem.texture = load(spriteArray[itemThreeId])
 
 
 func setInventorySpriteBetter() -> void:
@@ -166,21 +177,32 @@ func setInventorySpriteBetter() -> void:
 	if invSize == 1:
 		var itemOneId = int(player.inventory_array[0].x)
 		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
 		invSlotTwoItem.texture = load(emptySprite)
+		invSlotTwoLabel.text = str(0)
 		invSlotThreeItem.texture = load(emptySprite)
+		invSlotThreeLabel.text = str(0)
 	if invSize == 2:
 		var itemOneId = int(player.inventory_array[0].x)
 		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
 		var itemTwoId = int(player.inventory_array[1].x)
 		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		invSlotTwoLabel.text = str(int(player.inventory_array[1].y))
 		invSlotThreeItem.texture = load(emptySprite)
+		invSlotThreeLabel.text = str(0)
+		
 	if invSize == 3:
 		var itemOneId = int(player.inventory_array[0].x)
 		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
 		var itemTwoId = int(player.inventory_array[1].x)
 		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		invSlotTwoLabel.text = str(int(player.inventory_array[1].y))
 		var itemThreeId = int(player.inventory_array[2].x)
 		invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+		invSlotThreeLabel.text = str(int(player.inventory_array[2].y))
+
 
 
 
