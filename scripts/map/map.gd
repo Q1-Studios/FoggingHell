@@ -13,6 +13,10 @@ class_name Map
 @export_category("Wolphies")
 @export var wolphi_scale: float = 0.4
 
+@export_category("Map bounds")
+@export var bounds_wall_height: float = 30.0
+@export var bounds_wall_thickness: float = 1.0
+
 @onready var nav_region: NavigationRegion3D = $NavigationRegion3D
 @onready var levelGenerator: LevelGenerator = $NavigationRegion3D/MapGeneration
 @onready var the_fog: Node3D = $FogTest
@@ -36,6 +40,9 @@ var players: Array[CharacterBody3D]
 var spawned_wolphies: bool = false
 var goal_hut: GoalHut
 
+var bounds_body: StaticBody3D
+var bounds_min_z: float = -INF
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for player in get_tree().get_nodes_in_group("Players"):
@@ -47,6 +54,7 @@ func _ready() -> void:
 func start_level(is_first: bool) -> void:
 	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs, rng, goal_hut]
 	var level = levelGenerator.generateLevel(difficulty, 0)
+	update_bounds()
 	
 	# Wait one physics frame so StaticBody3D colliders register
 	await get_tree().physics_frame
@@ -175,11 +183,57 @@ func spawnItem(itemData: Array):
 func teleportLatePlayers(world_start: Vector3) -> void:
 	var slot: int = 0
 	for player in players:
-		if player.global_position.z >= world_start.z - laggingPlayerDistance:
+		var is_lagging: bool = player.global_position.z < world_start.z - laggingPlayerDistance
+		if not is_lagging and player.global_position.z >= bounds_min_z:
 			continue
 		player.global_position = world_start + _spawnOffset(slot)
 		player.velocity = Vector3.ZERO
 		slot += 1
+
+
+func update_bounds() -> void:
+	var chunks: Array = levelGenerator.maps # oldest first
+	if chunks.is_empty():
+		return
+
+	if bounds_body == null:
+		bounds_body = StaticBody3D.new()
+		bounds_body.name = "MapBounds"
+		add_child(bounds_body)
+		for wall_name in ["Left", "Right", "Back", "Front"]:
+			var shape := CollisionShape3D.new()
+			shape.name = wall_name
+			shape.shape = BoxShape3D.new()
+			bounds_body.add_child(shape)
+
+	var oldest: Node3D = chunks.front()
+	var newest: Node3D = chunks.back()
+	var half_cell: Vector3 = newest.grid_map.cell_size / 2.0
+	var corner_a: Vector3 = oldest.cell_to_world(Vector3i(0, 0, 0)) - half_cell
+	var corner_b: Vector3 = newest.cell_to_world(Vector3i(newest.width - 1, 0, newest.length - 1)) + half_cell
+	var min_x: float = minf(corner_a.x, corner_b.x)
+	var max_x: float = maxf(corner_a.x, corner_b.x)
+	var min_z: float = minf(corner_a.z, corner_b.z)
+	var max_z: float = maxf(corner_a.z, corner_b.z)
+	var mid_y: float = corner_a.y
+	bounds_min_z = min_z
+
+	var t: float = bounds_wall_thickness
+	var h: float = bounds_wall_height
+	var length_z: float = max_z - min_z + 2.0 * t
+	var length_x: float = max_x - min_x + 2.0 * t
+	var mid_x: float = (min_x + max_x) / 2.0
+	var mid_z: float = (min_z + max_z) / 2.0
+	_place_wall("Left", Vector3(min_x - t / 2.0, mid_y, mid_z), Vector3(t, h, length_z))
+	_place_wall("Right", Vector3(max_x + t / 2.0, mid_y, mid_z), Vector3(t, h, length_z))
+	_place_wall("Back", Vector3(mid_x, mid_y, min_z - t / 2.0), Vector3(length_x, h, t))
+	_place_wall("Front", Vector3(mid_x, mid_y, max_z + t / 2.0), Vector3(length_x, h, t))
+
+
+func _place_wall(wall_name: String, center: Vector3, size: Vector3) -> void:
+	var wall: CollisionShape3D = bounds_body.get_node(wall_name)
+	(wall.shape as BoxShape3D).size = size
+	wall.global_position = center
 
 
 func _spawnOffset(slot: int) -> Vector3:
