@@ -8,6 +8,7 @@ class_name Map
 @export var fog_damage: float = 30.0
 @export var fog_damage_range: float = 1.0
 @export var lightning_offset_z: float = 10.0
+@export var laggingPlayerDistance: float = 5.0
 
 @export_category("Wolphies")
 @export var wolphi_scale: float = 0.4
@@ -62,13 +63,14 @@ func start_level(is_first: bool) -> void:
 	
 	if is_first:
 		$Players/Player.position = world_start + Vector3(2, 0, -2)
-		the_fog.global_position = $Players/Player.position - Vector3(fog_spawn_offset_x, 0, fog_spawn_offset_z)
 
 		fog_movement_timer.autostart = true
 		fog_damage_cooldown_timer.one_shot = true
 		do_the_zeus.autostart = true
-		
-		place_lightning()
+	else:
+		teleportLatePlayers(world_start)
+
+	reset_fog(world_start)
 	
 	if not is_first or not spawned_wolphies:
 		spawn_wolphies(blobs, world_start, rng)
@@ -157,6 +159,23 @@ func spawnItem(itemData: Array):
 		item.global_position = currentPlayer.global_position + Vector3.UP * 0.6
 	print(itemData)
 	
+
+func teleportLatePlayers(world_start: Vector3) -> void:
+	var slot: int = 0
+	for player in players:
+		if player.global_position.z >= world_start.z - laggingPlayerDistance:
+			continue
+		player.global_position = world_start + Vector3(-2 - slot, 0, -2)
+		player.velocity = Vector3.ZERO
+		slot += 1
+
+
+func reset_fog(world_start: Vector3) -> void:
+	var spawn_point: Vector3 = world_start + Vector3(2, 0, -2)
+	the_fog.global_position = spawn_point - Vector3(fog_spawn_offset_x, 0, fog_spawn_offset_z)
+	place_lightning()
+
+
 func place_lightning() -> void:
 	var fog_position = the_fog.global_position;
 	var lightning_z = fog_position.z + lightning_offset_z
