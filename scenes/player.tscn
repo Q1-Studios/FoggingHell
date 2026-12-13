@@ -10,6 +10,9 @@
 [ext_resource type="AudioStream" uid="uid://crop07fjlgs0y" path="res://assets/sounds/drop/drop_4.wav" id="8_jej6c"]
 [ext_resource type="AudioStream" uid="uid://c2ca5pchrw5y5" path="res://assets/sounds/drop/drop_5.wav" id="9_f1ej7"]
 [ext_resource type="AudioStream" uid="uid://c1etqhjj1pph1" path="res://assets/sounds/drop/drop_6.wav" id="10_oprun"]
+[ext_resource type="AudioStream" uid="uid://tiwf3eby4l5c" path="res://assets/sounds/player_crumble/player_crumble_1.wav" id="11_jej6c"]
+[ext_resource type="AudioStream" uid="uid://b7hgc4u1s4eki" path="res://assets/sounds/player_crumble/player_crumble_2.wav" id="12_f1ej7"]
+[ext_resource type="AudioStream" uid="uid://d4cs3ioj1umec" path="res://assets/sounds/player_crumble/player_crumble_3.wav" id="13_oprun"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
 radius = 1.8476563
@@ -23,6 +26,12 @@ stream_2/stream = ExtResource("7_3v2ag")
 stream_3/stream = ExtResource("8_jej6c")
 stream_4/stream = ExtResource("9_f1ej7")
 stream_5/stream = ExtResource("10_oprun")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y4r1p"]
+streams_count = 3
+stream_0/stream = ExtResource("11_jej6c")
+stream_1/stream = ExtResource("12_f1ej7")
+stream_2/stream = ExtResource("13_oprun")
 
 [node name="Player" type="CharacterBody3D" unique_id=966253049 groups=["Players"]]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
@@ -53,5 +62,10 @@ unit_size = 8.0
 
 [node name="DropItemSFX" type="AudioStreamPlayer3D" parent="." unique_id=1869228105]
 stream = SubResource("AudioStreamRandomizer_pg5s0")
+volume_db = -10.0
+unit_size = 8.0
+
+[node name="PlayerCrumbleSFX" type="AudioStreamPlayer3D" parent="." unique_id=1503647288]
+stream = SubResource("AudioStreamRandomizer_y4r1p")
 volume_db = -10.0
 unit_size = 8.0

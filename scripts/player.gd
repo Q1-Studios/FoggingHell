@@ -30,6 +30,7 @@ signal pleaseSpawnCraftedItem(itemVetor: Array)
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var walking_sfx: AudioStreamPlayer3D = $WalkingSFX
 @onready var drop_item_sfx: AudioStreamPlayer3D = $DropItemSFX
+@onready var player_crumble_sfx: AudioStreamPlayer3D = $PlayerCrumbleSFX
 
 var healthScript:Node
 
@@ -130,6 +131,7 @@ func take_damage(dmg: float) -> void:
 func crumble_under_the_pressure() -> void:
 	print("Player %s is crumbeling" % player_number)
 	player_model.crumble_under_the_pressure()
+	player_crumble_sfx.play()
 	collision_shape.disabled = true
 
 func update_health(val: float) -> void:
