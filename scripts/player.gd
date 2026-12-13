@@ -38,7 +38,7 @@ var hearts: int = 3
 
 var healthScript:Node
 
-@onready var inventory_array = [Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 5.0), Vector2(InventoryEnums.ITEMS.COAL, 5.0)]
+@onready var inventory_array = []#[Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 5.0), Vector2(InventoryEnums.ITEMS.COAL, 5.0)]
 
 var playerParent = get_parent()
 
