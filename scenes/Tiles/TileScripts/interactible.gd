@@ -2,7 +2,7 @@
 class_name Interactible
 extends Node3D
 
-var health: int = 100
+var health: int = 50
 
 @export var drop_height: float = 0.6
 
