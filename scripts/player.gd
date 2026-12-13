@@ -115,9 +115,14 @@ func get_input_dir() -> Vector2:
 	
 func is_sprinting() -> bool:
 	return Input.is_action_pressed("%s_sprint" % playerId)
-
+func heal(heal:int)-> void: 
+	update_health(+heal)
+	if((floor(health)%3)==0): 
+		healthScript.AddHealth()
 func take_damage(dmg: float) -> void:
 	update_health(-dmg)
+	if((floor(health)%3)==0): 
+		healthScript.RemoveHealth()
 	if is_downed():
 		crumble_under_the_pressure()
 		
@@ -128,8 +133,7 @@ func crumble_under_the_pressure() -> void:
 
 func update_health(val: float) -> void:
 	health = clamp(0, health + val, base_health)
-	if((floor(health)%3)==0): 
-		healthScript.AddHealth()
+	
 	health_update.emit(health)
 	
 func is_downed() -> bool:
