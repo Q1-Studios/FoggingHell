@@ -11,14 +11,14 @@ config_version=5
 [application]
 
 config/name="Klagenfurt GSE Jam WS 2026"
-run/main_scene="uid://cwp3imdiweunn"
+run/main_scene="uid://q04n8hda6728"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://assets/sprites/icon.svg"
 
 [autoload]
 
-InventoryEnums="*uid://cpnaq82nbp6ft"
 RecipeDictionary="*uid://cerw2k8lbw1nc"
+InventoryEnums="*uid://cpnaq82nbp6ft"
 
 [display]
 
