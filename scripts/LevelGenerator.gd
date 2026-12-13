@@ -26,8 +26,6 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	# Add NavigationRegion3D as parent and bake
 	var nav_region := NavigationRegion3D.new()
 	var nav_mesh := NavigationMesh.new()	
-	nav_mesh.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
-	nav_mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
 	nav_region.navigation_mesh = nav_mesh
 	
 	map.get_parent().add_child(nav_region)	
