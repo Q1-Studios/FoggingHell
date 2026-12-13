@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://x4i40vjb1kl2"]
 
 [ext_resource type="Script" uid="uid://b8xj0u04ugjav" path="res://scenes/Items/itemScripts/cobble.gd" id="1_6ld7e"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eiqnj"]
-albedo_color = Color(0.4827509, 0.0004963243, 0.5629755, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_ykqaj"]
-material = SubResource("StandardMaterial3D_eiqnj")
+[ext_resource type="PackedScene" uid="uid://7crkc3llss13" path="res://assets/models/items/Stone.glb" id="2_adyfw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sjs6u"]
 
@@ -15,8 +10,8 @@ material = SubResource("StandardMaterial3D_eiqnj")
 [node name="Cobble" type="RigidBody3D" parent="." unique_id=1373658221]
 script = ExtResource("1_6ld7e")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cobble" unique_id=1917825538]
-mesh = SubResource("SphereMesh_ykqaj")
+[node name="Stone" parent="Cobble" unique_id=1003211204 instance=ExtResource("2_adyfw")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.3727119, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cobble" unique_id=115592981]
 shape = SubResource("BoxShape3D_sjs6u")

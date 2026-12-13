@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cg4i816wtjg0v"]
+
+[ext_resource type="Script" uid="uid://r3v41q4g65by" path="res://scenes/Items/Fish.gd" id="1_8m3qm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qqbsn"]
+
+[node name="Node3D" type="Node3D" unique_id=247896951]
+
+[node name="Fish" type="RigidBody3D" parent="." unique_id=1939619634]
+script = ExtResource("1_8m3qm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fish" unique_id=1052137723]
+shape = SubResource("BoxShape3D_qqbsn")
