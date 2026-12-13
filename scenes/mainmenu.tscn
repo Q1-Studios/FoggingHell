@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://8krffbem6utx"]
+[gd_scene format=4 uid="uid://q04n8hda6728"]
 
 [ext_resource type="Script" uid="uid://1caop5duijju" path="res://scripts/wolphi.gd" id="1_gr43c"]
 [ext_resource type="PackedScene" uid="uid://cxblkljvm3rws" path="res://scenes/Wolf.tscn" id="2_18cd8"]

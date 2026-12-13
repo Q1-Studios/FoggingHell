@@ -24,15 +24,20 @@ class_name Map
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 
 var players: Array[Node3D]
-var difficulty: float = 3.0
+@export var difficulty: float = 3.0
 var spawned_wolphies: bool = false
+var goal_hut: GoalHut
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for player in get_tree().get_nodes_in_group("Players"):
 		players.append(player as Player)
 		player.pleaseSpawnCraftedItem.connect(spawnItem)
-	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
+	start_level(true)
+
+
+func start_level(is_first: bool) -> void:
+	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs, rng, goal_hut]
 	var level = levelGenerator.generateLevel(difficulty, 0)
 	
 	# Wait one physics frame so StaticBody3D colliders register
@@ -50,19 +55,30 @@ func _ready() -> void:
 	var world_goal: Vector3 = level[4]
 	var blobs: Array = level[5]
 	var rng: RandomNumberGenerator = level[6]
-	var goal_hut: Node3D = level[7]
+	var goal_hut: GoalHut = level[7]
 	
-	$Players/Player.position = world_start + Vector3(2, 0, -2)
-	the_fog.global_position = $Players/Player.position - Vector3(fog_spawn_offset_x, 0, fog_spawn_offset_z)
+	goal_hut.repair_completed.connect(_on_goal_hut_repaired)
+	print("Level difficulty %s mission: %s" % [difficulty, str(mission)])
+	
+	if is_first:
+		$Players/Player.position = world_start + Vector3(2, 0, -2)
+		the_fog.global_position = $Players/Player.position - Vector3(fog_spawn_offset_x, 0, fog_spawn_offset_z)
 
-	fog_movement_timer.autostart = true
-	fog_damage_cooldown_timer.one_shot = true
-	do_the_zeus.autostart = true
+		fog_movement_timer.autostart = true
+		fog_damage_cooldown_timer.one_shot = true
+		do_the_zeus.autostart = true
+		
+		place_lightning()
 	
-	place_lightning()
-	if not spawned_wolphies:
+	if not is_first or not spawned_wolphies:
 		spawn_wolphies(blobs, world_start, rng)
 		spawned_wolphies = true
+
+
+func _on_goal_hut_repaired(_hut: GoalHut) -> void:
+	difficulty += 1
+	start_level.call_deferred(false)
+	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

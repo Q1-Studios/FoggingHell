@@ -35,15 +35,12 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	
 	
 	var hut = preload("res://scenes/Tiles/Hut.tscn")
-	var instance: Node3D
+	var instance: GoalHut
 
 	if previous == null: # else -> starting hut is previous hut
 		instance = hut.instantiate()
-		var children = instance.get_children()
-		for child: Node3D in children:
-			child.visible = false
-		children[len(children)-1].visible = true
 		map.add_child(instance)
+		instance.set_stage(GoalHut.STAGE_DONE)
 		instance.global_position = map.cell_to_world(start_pos)
 
 	instance = hut.instantiate()
@@ -83,6 +80,7 @@ func generateLevel(difficulty: float, seed: int = 0) :
 		Vector2(InventoryEnums.ITEMS.TORCH, torchgoal),
 		Vector2(InventoryEnums.ITEMS.IRON, irongoal),
 	]
+	instance.set_mission(mission)
 	
 	# empty grass blobs: [{ "tiles": list of vector3 positions, "center": pos }, ...]
 	var blobs: Array = []
