@@ -52,7 +52,7 @@ func _ready() -> void:
 	fog_movement_timer.autostart = true
 	fog_damage_cooldown_timer.one_shot = true
 	
-	spawn_wolphies(blobs, rng)
+	spawn_wolphies(blobs, world_start, rng)
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -75,11 +75,43 @@ func check_for_players() -> void:
 func is_player_in_fog(player: Player) -> bool:
 	return player.global_position.z < (the_fog.global_position.z + fog_damage_range)
 	
-func spawn_wolphies(blobs: Array, rng: RandomNumberGenerator) -> void:
+func spawn_wolphies(blobs: Array, world_start: Vector3, rng: RandomNumberGenerator) -> void:
 	print("Spawning wolphies for seed " + str(rng.seed))
 	var blobs_size: int = blobs.size()
 	var chosen_blob_indices: Array[int] = []
 	var chosen_blobs_count = rng.randi_range(1, blobs_size-1)
+	
+	print(str("Choosing ", chosen_blobs_count, " blobs from ", blobs_size, " for spawning"))
+	
+	# prevent endless looping
+	var max_iterations: int = 100
+	var iteration: int = 0
+	while chosen_blob_indices.size() < chosen_blobs_count and iteration < max_iterations:
+		iteration += 1
+		var index = rng.randi_range(0, blobs_size - 1);
+		
+		#one wolphi per blob
+		if chosen_blob_indices.has(index):
+			continue;
+			
+		var blob = blobs[index]
+		if blob.has("tiles"):
+			var tiles: Array = blob.get("tiles", []);
+			if tiles.size() < 1:
+				continue;
+			
+			var tile: Vector3 = tiles[rng.randi_range(0, tiles.size() - 1)]
+			if tile.z < world_start.z + 20:
+				# Prevent wolphies form spawn camping
+				continue;
+			
+			# Spawning wolphi
+			var wolphi: Wolphi = WOLPHI_SCENE.instantiate()
+			add_child(wolphi)
+			wolphi.scale = Vector3.ONE * wolphi_scale
+			wolphi.global_position = tile
+			print("Spawned wolphi at " + str(tile))
+			chosen_blob_indices.append(index)
 	
 	print(str("Choosing ", chosen_blobs_count, " blobs from ", blobs_size, " for spawning"))
 	# select random blob indices
@@ -98,7 +130,7 @@ func spawn_wolphies(blobs: Array, rng: RandomNumberGenerator) -> void:
 				continue;
 			
 			#Spawning wolphi
-			var tile: Vector3 = tiles[rng.randi_range(0, tiles.size()-1)]
+			var tile: Vector3 = tiles[rng.randi_range(0, tiles.size() - 1)]
 			var wolphi: Wolphi = WOLPHI_SCENE.instantiate()
 			add_child(wolphi)
 			print("Spawned wolphi at " + str(tile))
