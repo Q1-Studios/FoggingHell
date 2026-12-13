@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cc64i8df1lpts" path="res://assets/tiles/cabin2/Cabin2.glb" id="2_7bw77"]
 [ext_resource type="PackedScene" uid="uid://tr4amahyrna2" path="res://assets/tiles/cabin3/Cabin3.glb" id="3_n7fwu"]
 [ext_resource type="Script" uid="uid://cwouqx5h8nyae" path="res://scenes/Tiles/TileScripts/goal_hut.gd" id="4_goalhut"]
+[ext_resource type="AudioStream" uid="uid://fw0ftuteu68k" path="res://assets/sounds/shelter_complete/shelter_complete.wav" id="5_n7fwu"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7bw77"]
 points = PackedVector3Array(0.016430855, 0.1836797, -1.787365, 0.047819853, 0.37983453, -1.7649447, 0.053382397, 0.1326257, -1.7741333, 0.053382397, -0.06729099, -1.7741333, -2.230868, -0.2873606, -1.2808881, -1.0670884, 0.05013317, -1.5429475, 0.7248702, 0.23097181, -0.92620724, 0.6231537, 0.025949717, -1.2746398, 0.22781038, 0.1326257, -1.676734, -1.8339354, 1.9490731, -0.77367604, -0.49691963, 2.267489, 0.6979737, 0.22781038, -0.06729099, -1.676734, -2.0592215, -0.33814588, -1.1915746, -2.3278167, -0.30939442, -1.1074069, 0.74592876, 0.23097181, -0.879529, 0.64421225, 0.025949717, -1.2279615, 0.6231537, -0.07669568, -1.2746398, -1.9304866, 1.9267707, -0.5998274, -0.56247914, 2.267489, 0.6979737, -0.49691963, 2.267489, 0.7637644, 1.4150326, 0.16433293, 0.8920374, 1.5036371, -0.4776039, 1.866399, -2.1561701, -0.36017972, -1.0180935, -2.4565516, -0.025372982, 0.6292429, -2.5240977, 0.17964911, 0.6038823, -2.5240977, 0.23097181, 0.6038823, -2.235636, -0.07669568, 0.86741185, 0.64421225, -0.07669568, -1.2279615, -2.4819808, 0.23097181, 0.6972387, -1.8959188, 0.1326257, 1.718646, -0.56247914, 2.267489, 0.7637644, -0.43136024, 1.8738358, 1.0261912, 1.3518572, -0.26129618, 1.9671063, 1.5350263, -0.28144908, 1.8891869, 1.4150326, 0.16433293, 1.0195756, 1.4150326, 0.100649774, 0.8920374, 1.320468, -0.4577197, 1.9446862, -1.8959188, -0.06729099, 1.718646, -2.4140372, -0.025372982, 0.72259927, -2.4819808, 0.12859511, 0.6972387, -2.5030391, 0.12859511, 0.6505604, -1.7210937, 0.1326257, 1.8160453, -0.49691963, 1.8738358, 1.0261912, -1.7210937, -0.06729099, 1.8160453)
@@ -19,7 +20,7 @@ script = ExtResource("4_goalhut")
 
 [node name="Cabin1" parent="." unique_id=390968307 instance=ExtResource("1_atwkt")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cabin1/Cabin1" parent_id_path=PackedInt32Array(390968307, 1533780479) index="0" unique_id=693810940]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cabin1/Cabin1" parent_id_path=PackedInt32Array(390968307, 1296433861) index="0" unique_id=693810940]
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Cabin1/Cabin1/StaticBody3D" unique_id=1412069350]
 shape = SubResource("ConvexPolygonShape3D_7bw77")
@@ -29,7 +30,7 @@ shape = SubResource("ConvexPolygonShape3D_7bw77")
 [node name="Cabin2" parent="." unique_id=1802018384 instance=ExtResource("2_7bw77")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="Cabin2/Cabin2" parent_id_path=PackedInt32Array(1802018384, 1262556351) index="0" unique_id=637897045]
+[node name="StaticBody3D2" type="StaticBody3D" parent="Cabin2/Cabin2" parent_id_path=PackedInt32Array(1802018384, 32379944) index="0" unique_id=637897045]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin2/Cabin2/StaticBody3D2" unique_id=486229657]
 shape = SubResource("ConvexPolygonShape3D_n7fwu")
@@ -40,7 +41,7 @@ transform = Transform3D(1.0000001, 3.7252903e-09, 2.9802322e-08, 3.7252903e-09, 
 [node name="Cabin3" parent="." unique_id=658339286 instance=ExtResource("3_n7fwu")]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cabin3/Cabin3" parent_id_path=PackedInt32Array(658339286, 1216295085) index="0" unique_id=779670201]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cabin3/Cabin3" parent_id_path=PackedInt32Array(658339286, 1817830288) index="0" unique_id=779670201]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin3/Cabin3/StaticBody3D" unique_id=522011864]
 shape = SubResource("ConvexPolygonShape3D_6xu1k")
@@ -52,6 +53,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.415681, 0)
 pixel_size = 0.008
 billboard = 1
 text = "Test"
+
+[node name="SuccessJingle" type="AudioStreamPlayer" parent="." unique_id=1972959753]
+stream = ExtResource("5_n7fwu")
+volume_db = -10.0
 
 [editable path="Cabin1"]
 [editable path="Cabin2"]

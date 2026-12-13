@@ -11,6 +11,8 @@ var DAMAGE_AMOUNT: int = 10
 
 @onready var parentPlayer = $"../.."
 
+@onready var add_to_inventory_sfx: AudioStreamPlayer3D = $AddToInventorySFX
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 
@@ -68,6 +70,7 @@ func collision_logic() -> void:
 	elif collider is PickupItem:
 		var item = collider as PickupItem
 		if pickupItem(item.get_item_enum()):
+			add_to_inventory_sfx.play()
 			item.queue_free()
 
 func can_harvest(node: Interactible, active_item: InventoryEnums.ITEMS) -> bool:
