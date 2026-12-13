@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://b4efxr56xcdr0" path="res://assets/models/Material.003.tres" id="6_gqpl7"]
 [ext_resource type="Material" uid="uid://dwrnat3u2lw8i" path="res://assets/Shader/Torso.tres" id="7_noo1q"]
 [ext_resource type="Texture2D" uid="uid://da4aamebh5r1d" path="res://assets/textures/CraftingUI/player-arrow.png" id="10_8i2et"]
+[ext_resource type="Script" uid="uid://c4q0crxcqlmuy" path="res://scenes/player_icon.gd" id="11_gqpl7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0tl2j"]
 resource_name = "Material.006"
@@ -974,10 +975,14 @@ parameters/OneShot/request = 0
 parameters/OneShot/observer = null
 parameters/Idle2Walk/blend_amount = 0.0
 
-[node name="PlayerIcon" type="Sprite3D" parent="." unique_id=1387714521]
-transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, 0, 6, 0)
-billboard = 1
+[node name="PlayerIcon" type="Sprite3D" parent="." unique_id=1387714521 node_paths=PackedStringArray("target")]
+transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, 0.16245842, 6, 0)
+billboard = 2
+no_depth_test = true
 texture_filter = 0
+render_priority = 3
 texture = ExtResource("10_8i2et")
+script = ExtResource("11_gqpl7")
+target = NodePath("..")
 
 [connection signal="picked_up" from="Head" to="." method="_on_head_picked_up"]

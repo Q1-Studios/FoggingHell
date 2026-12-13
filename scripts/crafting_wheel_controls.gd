@@ -15,6 +15,7 @@ var fishingRodSelect: Node
 var hammerSelect: Node
 
 var player:Player
+@onready var ring = $TextureRect
 
 var itemIdToCraft: int 
 var selectArray = []
@@ -29,6 +30,7 @@ func _ready() -> void:
 	weaponIronSelect = $TextureRect/WeaponIronSlate/WeaponIronSelect
 	fishingRodSelect = $TextureRect/FishingRodSlate/FishingRodSelect
 	hammerSelect = $TextureRect/HammerSlate/HammerSelect
+	
 	
 	selectArray.append(torchSelect)
 	selectArray.append(bridgeSelect)

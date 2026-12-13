@@ -30,6 +30,8 @@ signal pleaseSpawnCraftedItem(itemVetor: Array)
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var walking_sfx: AudioStreamPlayer3D = $WalkingSFX
 
+var healthScript:Node
+
 @onready var inventory_array = [Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 5.0), Vector2(InventoryEnums.ITEMS.COAL, 5.0)]
 
 var playerParent = get_parent()
@@ -126,6 +128,8 @@ func crumble_under_the_pressure() -> void:
 
 func update_health(val: float) -> void:
 	health = clamp(0, health + val, base_health)
+	if((floor(health)%3)==0): 
+		healthScript.AddHealth()
 	health_update.emit(health)
 	
 func is_downed() -> bool:
