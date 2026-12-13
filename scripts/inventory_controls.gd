@@ -94,14 +94,14 @@ func _process(delta: float) -> void:
 
 
 func handleInvNav() -> void:
-	if Input.is_action_just_pressed("increaseInvNav"):
+	if Input.is_action_just_pressed("%s_increaseInvNav" % player.playerId):
 		iterateDisableVis()
 		currentInvPos += 1
 		toggleSlateWheelVis(currentInvPos)
 		
 		setPlayerActiveHand()
 		
-	if Input.is_action_just_pressed("decreaseInvNav"):
+	if Input.is_action_just_pressed("%s_decreaseInvNav" % player.playerId):
 		iterateDisableVis()
 		currentInvPos -= 1
 		toggleSlateWheelVis(currentInvPos)
@@ -183,7 +183,7 @@ func setInventorySpriteBetter() -> void:
 
 
 func callPlayerDropFunction():
-	if Input.is_action_just_pressed("drop"):
+	if Input.is_action_just_pressed("%s_drop" % player.playerId):
 		if (currentInvPos % INV_NAV_AMOUNT) >= player.inventory_array.size():
 			pass
 		else:

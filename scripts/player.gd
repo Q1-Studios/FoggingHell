@@ -148,7 +148,7 @@ func get_input_Interaction() -> void:
 
 func print_inventory() -> void:
 	# please add player 2/ general multiplayer support
-	if Input.is_action_just_pressed("inventory"):
+	if Input.is_action_just_pressed("%s_inventory" % playerId):
 		print_inventory_helper()
 
 func print_inventory_helper() -> void:
