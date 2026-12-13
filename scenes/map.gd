@@ -8,6 +8,9 @@ class_name Map
 @export var fog_damage: float = 30.0
 @export var fog_damage_range: float = 10.0
 
+@export_category("Wolphies")
+@export var wolphi_scale: float = 0.2
+
 @onready var levelGenerator: LevelGenerator = $MapGeneration
 @onready var the_fog: Node3D = $FogTest
 @onready var fog_movement_timer: Timer = $FogMovementTimer
@@ -77,11 +80,13 @@ func spawn_wolphies(blobs: Array, rng: RandomNumberGenerator) -> void:
 			var tiles: Array = blob.get("tiles", []);
 			if tiles.size() < 1:
 				continue;
+			
+			#Spawning wolphi
 			var tile: Vector3 = tiles[rng.randi_range(0, tiles.size())]
 			var wolphi: Wolphi = WOLPHI_SCENE.instantiate()
 			add_child(wolphi)
 			print("Spawned wolphi at " + str(tile))
-			wolphi.scale = Vector3(0.2, 0.2, 0.2)
+			wolphi.scale = Vector3.ONE * wolphi_scale
 			wolphi.global_position = tile
 	
 
