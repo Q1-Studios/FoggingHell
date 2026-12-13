@@ -1,8 +1,8 @@
 extends "res://scripts/interactible.gd"
 class_name OurTree
 
-@export var plankScene: PackedScene
-@onready var interactibleScene = get_parent()
+@export var plankScene: PackedScene = preload("res://scenes/Items/Plank.tscn")
+@onready var interactibleScene = get_parent().get_parent().get_parent().get_parent()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,4 +20,5 @@ func damage_self(damage_amount) -> void:
 		var newPlank = plankScene.instantiate()
 		interactibleScene.add_child(newPlank)
 		newPlank.global_position = global_position
-		queue_free()
+		
+		get_parent().get_parent().get_parent().queue_free()

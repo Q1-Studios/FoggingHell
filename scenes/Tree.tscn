@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dp0mmy8cagbyd"]
 
 [ext_resource type="Script" uid="uid://dcd0jnud8j203" path="res://scripts/treeInherited.gd" id="1_2cic4"]
-[ext_resource type="PackedScene" uid="uid://c56sujjlvsgrk" path="res://scenes/Plank.tscn" id="2_omb14"]
+[ext_resource type="PackedScene" uid="uid://c56sujjlvsgrk" path="res://scenes/Items/Plank.tscn" id="2_omb14"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_omb14"]
 

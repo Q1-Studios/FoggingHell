@@ -60,6 +60,11 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export var bridge_stone = 1
 @export var resource_safety_factor = 1.5 
 
+@export_group("Scenes")
+@export var treeScene = preload("res://scenes/Tiles/Tree.tscn")
+@export var rockScene = preload("res://scenes/Tiles/Rock.tscn")
+@export var berryBushScene = preload("res://scenes/Tiles/BerryBush.tscn")
+
 var width: int = 30
 var length: int = 120
 
@@ -654,16 +659,32 @@ func placeTiles() -> void:
 			var i = _getid(x, z)
 			var t = grid[i]
 			var cell = Vector3i(x, 0, z)
-			if t == Tile.WATER:
-				grid_map.set_cell_item(cell, ids[t])
-				continue
+			
+			if t != Tile.WATER:
+				grid_map.set_cell_item(cell, safe_id if safe[i] else floor_id)
+			
+			match t:
+				Tile.WATER: grid_map.set_cell_item(cell, ids[t])
+				Tile.HUT: continue
+				Tile.FLOOR: continue
+				Tile.TREE: 
+					_instantiate(cell, treeScene)
+					continue
+				Tile.STONE:
+					_instantiate(cell, rockScene)
+					continue
+				Tile.BUSH:
+					_instantiate(cell, berryBushScene)
 				
-			grid_map.set_cell_item(cell, safe_id if safe[i] else floor_id)
-			if t == Tile.HUT:
-				continue
-			if t != Tile.FLOOR:
-				grid_map.set_cell_item(cell + Vector3i.UP, ids[t])
-
+				_: grid_map.set_cell_item(cell + Vector3i.UP, ids[t])
+			
+				
+			
+func _instantiate(cell, scene):
+	var instance = scene.instantiate()
+	add_child(instance)
+	instance.global_position = cell_to_world(cell + Vector3i.UP)
+	instance.rotation.y = randi_range(1, 4)*PI
 
 func mapToString() -> String:
 	var chars = {

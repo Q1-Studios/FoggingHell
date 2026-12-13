@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://c37y4e1mte5kw" path="res://scenes/player.tscn" id="1_6gpmm"]
 [ext_resource type="Script" uid="uid://c4hqpalo24346" path="res://scripts/environment.gd" id="1_gcqlq"]
-[ext_resource type="PackedScene" uid="uid://c56sujjlvsgrk" path="res://scenes/Plank.tscn" id="2_tml4b"]
-[ext_resource type="PackedScene" uid="uid://x4i40vjb1kl2" path="res://scenes/Cobble.tscn" id="3_dsxu5"]
-[ext_resource type="PackedScene" uid="uid://ct86bualbcfn7" path="res://scenes/berry.tscn" id="4_dsxu5"]
+[ext_resource type="PackedScene" uid="uid://c56sujjlvsgrk" path="res://scenes/Items/Plank.tscn" id="2_tml4b"]
+[ext_resource type="PackedScene" uid="uid://x4i40vjb1kl2" path="res://scenes/Items/Cobble.tscn" id="3_dsxu5"]
+[ext_resource type="PackedScene" uid="uid://ct86bualbcfn7" path="res://scenes/Items/berry.tscn" id="4_dsxu5"]
 [ext_resource type="Script" uid="uid://df6s4a8udufyx" path="res://scripts/interactible.gd" id="5_2ig23"]
 [ext_resource type="PackedScene" uid="uid://dcrbdomcvobqm" path="res://scenes/Rock.tscn" id="6_2ig23"]
 [ext_resource type="PackedScene" uid="uid://dp0mmy8cagbyd" path="res://scenes/Tree.tscn" id="7_ipth8"]
