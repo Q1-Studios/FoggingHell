@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://vcwxuq7bo0bd"]
 
 [ext_resource type="PackedScene" uid="uid://dygrvstqhm88x" path="res://assets/models/Wolf/Wolf_head.fbx" id="1_uy6j3"]
+[ext_resource type="Material" uid="uid://3si503vhw0so" path="res://assets/Shader/WolfHead.tres" id="2_4gdco"]
 
 [node name="Wolf_head" unique_id=951959611 instance=ExtResource("1_uy6j3")]
+
+[node name="WOLF_Head" parent="." index="0" unique_id=259829296]
+material_override = ExtResource("2_4gdco")

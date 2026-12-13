@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://ccmq17gbtwie3"]
 
-[ext_resource type="PackedScene" uid="uid://ba6iaa3cj0sns" path="res://assets/models/Wolf/Wolf_Leg.fbx" id="1_h8qkb"]
+[ext_resource type="PackedScene" uid="uid://7r76tucqscdb" path="res://assets/models/Wolf/Wolf_Leg.fbx" id="1_h8qkb"]
+[ext_resource type="Material" uid="uid://dcbj4w1dv2ssw" path="res://assets/Shader/Wolf.tres" id="2_5fe4m"]
 
-[node name="Wolf_Leg" unique_id=989716045 instance=ExtResource("1_h8qkb")]
+[node name="Wolf_Leg" unique_id=197902509 instance=ExtResource("1_h8qkb")]
+
+[node name="Wolf_Leg" parent="." index="0" unique_id=1141378262]
+material_override = ExtResource("2_5fe4m")

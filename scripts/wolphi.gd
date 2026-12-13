@@ -5,6 +5,7 @@ class_name Wolphi
 @export var PATROL_SPEED: float = 2.0
 @export var CHASE_SPEED: float = 6.0
 @export var ROTATION_SPEED: float = 8.0
+@export var FLEEING_COOLDOWN_SEC: float = 3.0
 
 @export_category("Attack")
 @export var DAMAGE: float = 34.0
@@ -17,9 +18,10 @@ class_name Wolphi
 @onready var navgiation_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var player_detection_cast: ShapeCast3D = $PlayerDetectionCast
 @onready var attack_cooldown_timer: Timer = $AttackCooldown
+@onready var fleeing_cooldown_timer: Timer = $FleeingCooldown
 @onready var wolphi_model: WolphiModel = $Wolf
 
-enum { PATROLLING, CHASING, ATTACKING }
+enum { PATROLLING, CHASING, ATTACKING, FLEEING }
 
 var current_state = PATROLLING
 var target_player: Player = null
@@ -32,6 +34,7 @@ func _ready() -> void:
 	health = BASE_HEALTH
 	attack_cooldown_timer.one_shot = true
 	attack_cooldown_timer.start(ATTACK_COOLDOWN_SEC)
+	fleeing_cooldown_timer.one_shot = true
 	
 func get_initial_patrol_vector() -> Vector3:
 	var num = randi() % 100
@@ -53,15 +56,21 @@ func _physics_process(delta: float) -> void:
 	#check if player is in target	
 	target_player = get_target_player()
 	
+	if not current_state == ATTACKING:
+		wolphi_model.stop_attacking()
+		
+	if patrol_vector == Vector3.ZERO:
+		patrol_vector = get_initial_patrol_vector()
+	
 	match current_state:
 		PATROLLING:
-			wolphi_model.stop_attacking()
 			patrol(delta)
 		CHASING:
-			wolphi_model.stop_attacking()
 			chase_player(delta)
 		ATTACKING:
 			attack_player(delta)
+		FLEEING:
+			flee_from_player(delta)
 	
 	# set speed for animation
 	var movement_direction = Vector2(velocity.x, velocity.z)
@@ -112,28 +121,47 @@ func attack_player(_delta: float) -> void:
 	wolphi_model.start_attacking()
 	target_player.take_damage(DAMAGE)
 	attack_cooldown_timer.start(ATTACK_COOLDOWN_SEC)
+
+
+func flee_from_player(delta: float) -> void:
+	velocity = patrol_vector * CHASE_SPEED
+	rotation.y = lerp_angle(rotation.y, atan2(-velocity.x, -velocity.z), delta * ROTATION_SPEED)
+	move_and_slide()
 		
-		
+func set_fleeing() -> void:
+	current_state = FLEEING
+	var direction: Vector3 = Vector3(-velocity.x, velocity.y, -velocity.z).normalized()
+	patrol_vector = direction.normalized()
+	fleeing_cooldown_timer.start(FLEEING_COOLDOWN_SEC)
+
 func get_target_player() -> Player:
 	if not is_inside_tree() or not is_instance_valid(player_detection_cast):
 		return null
+		
+	if current_state == FLEEING:
+		return null
 	
 	player_detection_cast.force_shapecast_update()
-	
 	if not player_detection_cast.is_colliding():
 		return null;
 	
 	var potential_new_target: Player = null
 	for i in range(player_detection_cast.get_collision_count()):
 		var collider = player_detection_cast.get_collider(i)
-		if not collider:
+		if not collider or not collider is Player:
 			continue;
 			
-		if target_player == collider and not target_player.is_downed():
+		var player: Player = collider as Player
+		if player.active_hand == InventoryEnums.ITEMS.TORCH:
+			print("He has a TORCH, RUUUUUUN!")
+			set_fleeing()
+			return null
+			
+		if target_player == player and not target_player.is_downed():
 			# targeted player still visible,  so keep chasing
 			return target_player	
 			
-		if collider is Player and not (collider as Player).is_downed():
+		if not player.is_downed():
 			# collides with another player, so update targeted player
 			potential_new_target = collider
 		
@@ -165,8 +193,16 @@ func is_target_player_within_attack_range() -> bool:
 	return global_position.distance_to(target_player.global_position) <= ATTACK_RANGE
 	
 func _on_collision_detection_area_body_entered(body: Node3D) -> void:
-	if current_state == PATROLLING:
+	
+	if velocity.normalized().dot(body.global_position.normalized()) < 0:
+		# entity is not facing this direction so ignore
+		return;
+	
+	if current_state == PATROLLING or current_state == FLEEING:
 		if body is Player and not (body as Player).is_downed():
 			return;
-		
 		patrol_vector = patrol_vector * -1
+
+func _on_fleeing_cooldown_timeout() -> void:
+	current_state = PATROLLING
+	patrol_vector = get_initial_patrol_vector()
