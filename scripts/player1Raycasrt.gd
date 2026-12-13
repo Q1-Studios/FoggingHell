@@ -28,34 +28,39 @@ func collision_logic() -> void:
 	
 	#print(collider)
 	
+	var hut := _find_goal_hut(collider)
+	if hut:
+		hut.repair(parentPlayer)
+		return
+	
 	if parentPlayer.active_hand == null:
 		print("active hand was null (This print is in raycast)")
 		return
 	
-	match parentPlayer.active_hand:
-		InventoryEnums.ITEMS.PICKAXE:
-			if collider is Rock:
-				(collider as Rock).damage_self(DAMAGE_AMOUNT)
-				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.STONE)
-				
-		InventoryEnums.ITEMS.AXE:
-			if collider is OurTree:
-				(collider as OurTree).damage_self(DAMAGE_AMOUNT)
-				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.WOOD)
-				
-		InventoryEnums.ITEMS.BRIDGE:
-			if collider is Water:
-				(collider as Water).place_bridge()
-				collider.queue_free()
-				
-		InventoryEnums.ITEMS.FISHING_POLE:
-				if collider is Water:
-					(collider as Water).fish_4_fish()
-					collider.queue_free()
-		_:
-			if collider is BerryBush:
-				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.BERRY)
-				(collider as BerryBush).damage_self(DAMAGE_AMOUNT)
+	# TEMP
+	if( is_instance_of(collider, Interactible)):
+		collider = collider as Interactible
+		collider.damage_self(DAMAGE_AMOUNT)
+	
+	#match parentPlayer.active_hand:
+	#	InventoryEnums.ITEMS.PICKAXE:
+	#		if collider is Rock:
+	#			(collider as Rock).damage_self(DAMAGE_AMOUNT)
+	#			#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.STONE)
+	#			
+	#	InventoryEnums.ITEMS.AXE:
+	#		if collider is OurTree:
+	#			(collider as OurTree).damage_self(DAMAGE_AMOUNT)
+	#			#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.WOOD)
+	#	InventoryEnums.ITEMS.FISHING_POLE:
+	#				if collider is Water:
+	#					(collider as Water).fish_4_fish()
+	#					collider.queue_free()
+	#			
+	#	_:
+	#		if collider is BerryBush:
+	#			#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.BERRY)
+	#			(collider as BerryBush).damage_self(DAMAGE_AMOUNT)
 
 	if collider is PlayerHead:
 		# pick up player head
@@ -73,6 +78,15 @@ func collision_logic() -> void:
 		if pickupItem(item.get_item_enum()):
 			item.queue_free()
 					
+
+func _find_goal_hut(node: Node) -> GoalHut:
+	for i in 5:
+		if node == null:
+			break
+		if node is GoalHut:
+			return node
+		node = node.get_parent()
+	return null
 
 func pickupMultipleItems(pickupEnums: Array[InventoryEnums.ITEMS]) -> bool:
 	if (playerInv.size() + pickupEnums.size()) > INVENTORY_MAX_SIZE:

@@ -1,9 +1,12 @@
+@abstract 
 class_name Interactible
 extends Node3D
 
 var health: int = 100
 
 @export var drop_height: float = 0.6
+
+@abstract func damage_self(damage_amount) -> void
 
 func takeDamage(damage_amount, itemScene) -> void:
 	health = health - damage_amount
