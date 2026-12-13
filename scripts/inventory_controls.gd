@@ -43,10 +43,34 @@ var player:Player
 @onready var playerTorsoSprite ="res://assets/textures/CraftingUI/torso.png"
 @onready var playerLegsSprite ="res://assets/textures/CraftingUI/foot.png"
 
+
+@onready var axeScn = "res://scenes/Items/Axe.tscn"
+@onready var berryScn= "res://scenes/Items/berry.tscn"
+@onready var bridgeScn ="res://scenes/Items/Bridge.tscn"
+@onready var coalScn = "res://scenes/Items/Coal.tscn"
+@onready var fishScn = "res://scenes/Items/Fish.tscn"
+@onready var fishingRodScn="res://scenes/Items/FishingPole.tscn"
+@onready var hammerScn = "res://scenes/Items/Hammer.tscn"
+@onready var hasteScn = "res://scenes/Items/Haste.tscn"
+@onready var healScn = "res://scenes/Items/Heal.tscn"
+@onready var ironScn = "res://scenes/Items/Iron.tscn"
+@onready var woodScn = "res://scenes/Items/Plank.tscn"
+@onready var pickaxeScn= "res://scenes/Items/Pickaxe.tscn"
+@onready var reviveScn = "res://scenes/Items/Revive.tscn"
+@onready var stoneScn = "res://scenes/Items/Cobble.tscn"
+@onready var swordIronScn= "res://scenes/Items/WeaponIron.tscn"
+@onready var swordWoodScn = "res://scenes/Items/WeaponWood.tscn"
+@onready var emptyScn = null
+@onready var torchScn ="res://scenes/Items/Torch.tscn"
+@onready var weedScn = "res://scenes/Items/Weed.tscn"
+@onready var playerHeadScn ="res://assets/models/Deer/head.tscn"
+@onready var playerTorsoScn ="res://assets/models/Deer/torso.tscn"
+@onready var playerLegsScn="res://assets/Shader/foot.tscn"
 @onready var spriteArray = []
 
 
 
+@onready var scnArray = []
 var activeItem:PackedScene
 func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(emptySprite)
@@ -72,6 +96,28 @@ func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(playerTorsoSprite)
 	spriteArray.append(playerLegsSprite)
 	
+	scnArray.append(emptyScn)
+	scnArray.append(woodScn)
+	scnArray.append(stoneScn)
+	scnArray.append(fishScn)
+	scnArray.append(berryScn)
+	scnArray.append(coalScn)
+	scnArray.append(ironScn)
+	scnArray.append(weedScn)
+	scnArray.append(pickaxeScn)
+	scnArray.append(axeScn)
+	scnArray.append(hammerScn)
+	scnArray.append(fishingRodScn)
+	scnArray.append(swordWoodScn)
+	scnArray.append(swordIronScn)
+	scnArray.append(torchScn)
+	scnArray.append(bridgeScn)
+	scnArray.append(reviveScn)
+	scnArray.append(healScn)
+	scnArray.append(hasteScn)
+	scnArray.append(playerHeadScn)
+	scnArray.append(playerTorsoScn)
+	scnArray.append(playerLegsScn)
 
 
 # Called when the node enters the scene tree for the first time.
@@ -154,6 +200,8 @@ func setPlayerActiveHand() -> void:
 	else:
 		player.active_hand = player.inventory_array[currentInvPos % INV_NAV_AMOUNT].x
 		print("else case player active hand is: ", player.active_hand)
+		if(scnArray[player.active_hand]!=null):
+			AddItemToHand(scnArray[currentInvPos % INV_NAV_AMOUNT])
 	
 	
 	
@@ -206,11 +254,11 @@ func setInventorySpriteBetter() -> void:
 
 
 
-func AddItemToHand(Item:PackedScene)->void:
+func AddItemToHand(Item)->void:
 	if activeItem != null: 
 		activeItem.free()
 	if Item != null:
-		var it = Item.instatiate()
+		var it = load(Item).instantiate()
 		player.player_model.get_child(1).get_child(2).add_child(it)
 		
 func callPlayerDropFunction():
@@ -226,4 +274,5 @@ func callPlayerConsumeFunction():
 			pass
 		else:
 			player.consumeOneSpecificItemFromInventory(currentInvPos % INV_NAV_AMOUNT)
+
 
