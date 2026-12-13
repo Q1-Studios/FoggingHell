@@ -163,6 +163,7 @@ func triggerCraft(itemVector) -> void:
 		craft(itemVector)
 
 #M Button to craft torch
+# itemVector is used on recipe dictionary ->  1:1 match of order and amount as in recipe dict
 func craft(itemVector) -> void:
 	
 	var itemRecipeName = RecipeDictionary.recipe.keys()[itemVector.x]

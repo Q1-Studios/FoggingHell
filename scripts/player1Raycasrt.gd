@@ -3,6 +3,7 @@ extends RayCast3D
 var heldItem
 
 var INVENTORY_MAX_SIZE: int = 3
+var INVENTORY_MAX_STACK_SIZE: int = 3
 var currentInvSize: int
 var playerInv: Array
 
@@ -83,7 +84,7 @@ func pickupItem(pickupEnum) -> bool:
 	var itemTuple = Vector2(pickupEnum, 1)
 	var itemTuplePos: int = 0
 	for tuple in playerInv:
-		if tuple.x == pickupEnum:
+		if tuple.x == pickupEnum and tuple.y < INVENTORY_MAX_STACK_SIZE:
 			print("looking at item ", tuple)
 			tuple.y = tuple.y + 1
 			print("updated item ", tuple)

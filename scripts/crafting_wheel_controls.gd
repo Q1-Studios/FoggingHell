@@ -77,10 +77,8 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 	match currentWheelPos % WHEEL_NAV_AMOUNT:
 		0:
 			torchSelect.visible = true
-			itemIdToCraft = 14
 		1:
 			bridgeSelect.visible = true
-			itemIdToCraft = 15
 		2:
 			reviveSelect.visible = true
 		3:
@@ -99,8 +97,7 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 func craftItem() -> void:
 	if Input.is_action_just_pressed("CraftTemp"):
 		#print("Craft wheel controls -> current player ", player)
-		var itemID = currentWheelPos % WHEEL_NAV_AMOUNT
-		player.craft(Vector2(itemID, 1.0))
+		player.craft(Vector2(currentWheelPos % WHEEL_NAV_AMOUNT, 1.0))
 
 func iterateDisableVis() -> void:
 	for item in selectArray:

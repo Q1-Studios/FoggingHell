@@ -13,6 +13,7 @@ func _process(delta: float) -> void:
 
 var recipe = {
 	"TORCH" = [Vector2(InventoryEnums.ITEMS.WOOD, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 1.0)],
+	"BRIDGE" = [Vector2(InventoryEnums.ITEMS.WOOD, 2.0), Vector2(InventoryEnums.ITEMS.COAL, 1.0)],
 	"REVIVE" = [Vector2(InventoryEnums.ITEMS.WEED, 1.0), Vector2(InventoryEnums.ITEMS.BERRY, 1.0), Vector2(InventoryEnums.ITEMS.IRON, 1.0)],
 	"HEAL" = [Vector2(InventoryEnums.ITEMS.WEED, 1.0), Vector2(InventoryEnums.ITEMS.BERRY, 1.0)],
 	"HASTE" = [Vector2(InventoryEnums.ITEMS.BERRY, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 1.0)],

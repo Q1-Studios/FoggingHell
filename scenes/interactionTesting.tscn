@@ -58,3 +58,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.263733, 8.534335)
 
 [node name="Interactible" type="Node3D" parent="." unique_id=1169228309]
 script = ExtResource("5_2ig23")
+
+[node name="Plank" parent="." unique_id=1014208057 instance=ExtResource("2_tml4b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4455729, -2.8728046, 4.588477)

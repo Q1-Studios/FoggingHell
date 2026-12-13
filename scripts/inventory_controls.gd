@@ -87,7 +87,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	handleInvNav()
-	setInventorySprites()
+	#setInventorySprites()
 	pass
 
 
@@ -133,8 +133,7 @@ func setInventorySprites() -> void:
 	var itemOneId = int(player.inventory_array[0].x)
 	var itemTwoId = int(player.inventory_array[1].x)
 	var itemThreeId = int(player.inventory_array[2].x)
-	
-	
+	#print(itemThreeId)
 	invSlotOneItem.texture = load(spriteArray[itemOneId])
 	invSlotTwoItem.texture = load(spriteArray[itemTwoId])
 	invSlotThreeItem.texture = load(spriteArray[itemThreeId])
