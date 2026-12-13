@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dcudt0ds00e0e" path="res://assets/tiles/cliffs/LowerCliff2.glb" id="10_blm8a"]
 [ext_resource type="PackedScene" uid="uid://dvk8hux7rso4i" path="res://assets/tiles/cliffs/UpperCliff1.glb" id="11_wslke"]
 [ext_resource type="PackedScene" uid="uid://cr0rxawn4oytb" path="res://assets/tiles/cliffs/UpperCliff2.glb" id="12_gw3fx"]
+[ext_resource type="Material" uid="uid://dm4mur32dghib" path="res://assets/tiles/cliffs/IndestructibleStone.tres" id="13_gw3fx"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_blm8a"]
 
@@ -51,6 +52,9 @@ adjustment_brightness = 1.02
 adjustment_contrast = 1.09
 adjustment_saturation = 1.24
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_wslke"]
+size = Vector2(250, 350)
+
 [node name="Map" type="Node3D" unique_id=227942249]
 script = ExtResource("1_0cso3")
 fog_movement_speed = 0.0
@@ -85,6 +89,13 @@ autoplay = true
 [node name="FogTest" parent="." unique_id=470453600 instance=ExtResource("7_nakos")]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0, -5, 0)
 
+[node name="TheFog" parent="FogTest" index="0" unique_id=159619390]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 11.991943, -8.577496, -14.078831)
+height = 15
+width = 20
+noiseIntensity = 30.0
+noiseAnimSpeed = 8.0
+
 [node name="StormSFX" type="AudioStreamPlayer3D" parent="FogTest" unique_id=1444967552]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 4.9299483, 0)
 stream = ExtResource("8_jh32y")
@@ -108,6 +119,15 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 69.6
 [node name="LowerCliff22" parent="LowerClfif" unique_id=2096630622 instance=ExtResource("10_blm8a")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 69.66605, -4.976736, -80.09148)
 
+[node name="LowerClfif2" type="Node3D" parent="." unique_id=395705736]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 99.817, 6.733, -114.08273)
+
+[node name="LowerCliff12" parent="LowerClfif2" unique_id=2086793340 instance=ExtResource("9_be0no")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 69.666, -4.977, -80.091)
+
+[node name="LowerCliff22" parent="LowerClfif2" unique_id=2096664216 instance=ExtResource("10_blm8a")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 69.66605, -4.976736, -80.09148)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1398020544]
 mesh = SubResource("BoxMesh_blm8a")
 
@@ -120,8 +140,39 @@ transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 34.0
 [node name="UpperCliff22" parent="UpperCliff" unique_id=1414007313 instance=ExtResource("12_gw3fx")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 34.0671, 11.638531, 37.482063)
 
+[node name="UpperCliff2" type="Node3D" parent="." unique_id=1167021873]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 61.385, -6.15, 2.6465034)
+
+[node name="UpperCliff12" parent="UpperCliff2" unique_id=2124584245 instance=ExtResource("11_wslke")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 34.0671, 11.638531, 37.482063)
+
+[node name="UpperCliff22" parent="UpperCliff2" unique_id=1493738634 instance=ExtResource("12_gw3fx")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 34.0671, 11.638531, 37.482063)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2000605402]
 environment = SubResource("Environment_wslke")
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=1001042629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22.528267, 0)
+material_override = ExtResource("13_gw3fx")
+mesh = SubResource("PlaneMesh_wslke")
+
+[node name="WorldBorder" type="Node3D" parent="." unique_id=1650576778]
+
+[node name="UpperCliff13" parent="WorldBorder" unique_id=1751832905 instance=ExtResource("11_wslke")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 59.573, -1.121, 2.524)
+
+[node name="UpperCliff23" parent="WorldBorder" unique_id=529963333 instance=ExtResource("12_gw3fx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.317894, -4.5266976, 2.3141184)
+
+[node name="WorldBorder2" type="Node3D" parent="." unique_id=272251647]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.805, 4.225, 120.184)
+
+[node name="UpperCliff13" parent="WorldBorder2" unique_id=190613595 instance=ExtResource("11_wslke")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 59.573, -1.121, 2.524)
+
+[node name="UpperCliff23" parent="WorldBorder2" unique_id=347887456 instance=ExtResource("12_gw3fx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.317894, -4.5266976, 2.3141184)
 
 [connection signal="timeout" from="FogMovementTimer" to="." method="_on_fog_movement_timer_timeout"]
 
