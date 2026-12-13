@@ -1,4 +1,4 @@
-extends Node3D
+class_name LevelGenerator extends Node3D
 
 const MAP_SCENE: PackedScene = preload("res://scenes/mapGeneration.tscn")
 

@@ -8,14 +8,17 @@ class_name Map
 @export var fog_damage: float = 30.0
 @export var fog_damage_range: float = 10.0
 
+@onready var levelGenerator: LevelGenerator = $MapGeneration
 @onready var the_fog: Node3D = $FogTest
 @onready var fog_movement_timer: Timer = $FogMovementTimer
 @onready var fog_damage_cooldown_timer: Timer = $FogDamageCooldown
 
+const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
-	var level =  $MapGeneration.generateLevel(3.0, 0)
+	var level =  levelGenerator.generateLevel(3.0, 0)
 	var mission: Array = level[0]
 	var start_pos: Vector3 = level[1]
 	var goal_pos: Vector3 = level[2]
@@ -29,6 +32,9 @@ func _ready() -> void:
 
 	fog_movement_timer.autostart = true
 	fog_damage_cooldown_timer.one_shot = true
+	
+	spawn_wolphies(blobs, rng)
+	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -49,6 +55,35 @@ func check_for_players() -> void:
 		
 func is_player_in_fog(player: Player) -> bool:
 	return player.global_position.z < (the_fog.global_position.z + fog_damage_range)
+	
+func spawn_wolphies(blobs: Array, rng: RandomNumberGenerator) -> void:
+	print("Spawning wolphies for seed " + str(rng.seed))
+	var blobs_size: int = blobs.size()
+	var chosen_blob_indices: Array[int] = []
+	var chosen_blobs_count = rng.randi_range(1, blobs_size)
+	
+	print(str("Choosing ", chosen_blobs_count, " blobs from ", blobs_size, " for spawning"))
+	# select random blob indices
+	while chosen_blob_indices.size() < chosen_blobs_count:
+		var index = rng.randi_range(0, blobs_size - 1);
+		if not chosen_blob_indices.has(index):
+			chosen_blob_indices.append(index)
+	
+	print(str("Choosen indices ", str(chosen_blob_indices)))
+	# get blobs objects
+	for index in chosen_blob_indices:
+		var blob = blobs[index]
+		if blob.has("tiles"):
+			var tiles: Array = blob.get("tiles", []);
+			if tiles.size() < 1:
+				continue;
+			var tile: Vector3 = tiles[rng.randi_range(0, tiles.size())]
+			var wolphi: Wolphi = WOLPHI_SCENE.instantiate()
+			add_child(wolphi)
+			print("Spawned wolphi at " + str(tile))
+			wolphi.scale = Vector3(0.2, 0.2, 0.2)
+			wolphi.global_position = tile
+	
 
 func _on_fog_movement_timer_timeout() -> void:
 	the_fog.global_position.z += fog_movement_speed
