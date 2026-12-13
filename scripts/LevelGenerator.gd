@@ -33,15 +33,22 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	difficulty = level[3]
 	var gridMap: GridMap = level[4]
 	
-	gridMap.set_cell_item(
-		start_pos, 
-		gridMap.mesh_library.find_item_by_name("Cabin3")
-	)
 	
-	gridMap.set_cell_item(
-		hut_pos, 
-		gridMap.mesh_library.find_item_by_name("Cabin1")
-	)
+	var hut = preload("res://scenes/Tiles/Hut.tscn")
+	var instance = hut.instantiate()
+	var children = instance.get_children()
+	for child: Node3D in children:
+		child.visible = false
+	children[len(children)-1].visible = true
+	add_child(instance)
+	instance.global_position = map.cell_to_world(start_pos)
+	
+	
+	instance = hut.instantiate()
+	add_child(instance)
+	instance.global_position = map.cell_to_world(hut_pos)
+	
+	
 	
 	
 	var rng = RandomNumberGenerator.new()
@@ -90,7 +97,8 @@ func generateLevel(difficulty: float, seed: int = 0) :
 		map.cell_to_world(start_pos), 
 		map.cell_to_world(hut_pos), 
 		blobs,
-		rng
+		rng,
+		instance
 	]
 
 

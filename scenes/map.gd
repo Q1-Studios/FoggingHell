@@ -29,6 +29,7 @@ func _ready() -> void:
 	var world_goal: Vector3 = level[4]
 	var blobs: Array = level[5]
 	var rng: RandomNumberGenerator = level[6]
+	var goal_hut: Node3D = level[7]
 	
 	$Players/Player.position = world_start + Vector3(2, 0, -2)
 	the_fog.global_position = $Players/Player.position - Vector3(fog_spawn_offset_x, 0, fog_spawn_offset_z)
