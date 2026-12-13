@@ -971,10 +971,12 @@ parameters/TimeScale/scale = 0.29999999999999716
 parameters/OneShot/active = false
 parameters/OneShot/internal_active = false
 parameters/OneShot/request = 0
+parameters/OneShot/observer = null
 parameters/Idle2Walk/blend_amount = 0.0
 
 [node name="PlayerIcon" type="Sprite3D" parent="." unique_id=1387714521]
-transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, 0.42753124, 2.4298642, 0)
+transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, 0, 6, 0)
+billboard = 1
 texture_filter = 0
 texture = ExtResource("10_8i2et")
 
