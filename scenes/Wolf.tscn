@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://b6qn875a8wej" path="res://assets/models/Wolf/wolf_tail.tscn" id="1_73j1g"]
 [ext_resource type="Script" uid="uid://bwptkpgi1piua" path="res://scripts/wolphi_model.gd" id="1_j7ab6"]
-[ext_resource type="PackedScene" uid="uid://7r76tucqscdb" path="res://assets/models/Wolf/Wolf_Leg.fbx" id="2_73j1g"]
 [ext_resource type="PackedScene" uid="uid://vcwxuq7bo0bd" path="res://assets/models/Wolf/wolf_head.tscn" id="2_77ind"]
+[ext_resource type="PackedScene" uid="uid://ccmq17gbtwie3" path="res://assets/models/Wolf/wolf_leg.tscn" id="2_dohk3"]
 [ext_resource type="PackedScene" uid="uid://dou0wgp6an6r4" path="res://assets/models/Wolf/wolf_torso.tscn" id="3_73j1g"]
 
 [sub_resource type="Animation" id="Animation_73j1g"]
@@ -63,7 +63,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Wolf_Leg4:rotation")
+tracks/2/path = NodePath("Wolf_head:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -75,7 +75,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Wolf_Leg2:rotation")
+tracks/3/path = NodePath("Wolf_Torso:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -87,7 +87,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Wolf_Leg3:rotation")
+tracks/4/path = NodePath("Wolf_Torso:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -99,31 +99,31 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Wolf_Leg:rotation")
+tracks/5/path = NodePath("Wolf_head:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 0.084023595, 1.562588)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Wolf_head:rotation")
+tracks/6/path = NodePath("Wolf_Leg5:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(-0.6869705, -0.72549456, 0.7310369)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Wolf_Torso:rotation")
+tracks/7/path = NodePath("Wolf_Leg5:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -135,74 +135,74 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Wolf_Torso:position")
+tracks/8/path = NodePath("Wolf_Leg6:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(-0.6828208, -0.58293784, -2.6867712)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Wolf_Leg2:position")
+tracks/9/path = NodePath("Wolf_Leg6:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.658576, -0.74068093, 0.7582927)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Wolf_Leg:position")
+tracks/10/path = NodePath("Wolf_Leg7:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.7112627, -0.74068093, 0.7582927)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Wolf_head:position")
+tracks/11/path = NodePath("Wolf_Leg7:position")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0.084023595, 1.562588)]
+"values": [Vector3(0.73502624, -0.58293784, -2.6628435)]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Wolf_Leg4:position")
+tracks/12/path = NodePath("Wolf_Leg8:rotation")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.658576, -0.59644234, -2.666305)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Wolf_Leg3:position")
+tracks/13/path = NodePath("Wolf_Leg8:position")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.7112627, -0.59644234, -2.666305)]
+"values": [Vector3(0.73502624, -0.7445544, 0.7558043)]
 }
 
 [sub_resource type="Animation" id="Animation_dohk3"]
@@ -212,74 +212,74 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Wolf_Leg4:rotation")
+tracks/0/path = NodePath("Wolf_tail:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.63, 0.8333333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.81166834, 0, 0), Vector3(0, 0, 0), Vector3(-0.6817235, 0, 0), Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Wolf_Leg2:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.63, 0.84166664),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.80036986, 0, 0), Vector3(0, 0, 0), Vector3(0.8713848, 0, 0), Vector3(0, 0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Wolf_Leg3:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.63, 0.84166664),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.8019259, 0, 0), Vector3(0, 0, 0), Vector3(-0.7102691, 0, 0), Vector3(0, 0, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Wolf_Leg:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.63, 0.84166664),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.7410826, 0, 0), Vector3(0, 0, 0), Vector3(0.850216, 0, 0), Vector3(0, 0, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Wolf_tail:rotation")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.21, 0.43333334, 0.64, 0.8333333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(1.0487918, 0, 0), Vector3(1.4667253, 0, 0), Vector3(1.3082675, 0, 0), Vector3(0.99969333, -0.057500936, 0), Vector3(1.0487918, 0, 0)]
 }
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Wolf_head:rotation")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wolf_head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.22, 0.44, 0.65, 0.8333333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(-0.21749127, 0, 0), Vector3(0.028793886, 0, 0), Vector3(0.23147519, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wolf_Leg5:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.19166666, 0.425, 0.62166667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.80036986, 0, 0), Vector3(0, 0, 0), Vector3(0.8713848, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wolf_Leg6:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.63, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.81166834, 0, 0), Vector3(0, 0, 0), Vector3(-0.6817235, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wolf_Leg7:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.63, 0.84166664),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.8019259, 0, 0), Vector3(0, 0, 0), Vector3(-0.7102691, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Wolf_Leg8:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.63, 0.84166664),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.80036986, 0, 0), Vector3(0, 0, 0), Vector3(0.8713848, 0, 0), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_l2cn6"]
@@ -289,19 +289,19 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Wolf_Leg4:rotation")
+tracks/0/path = NodePath("Wolf_tail:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.28, 0.5, 0.7),
+"times": PackedFloat32Array(0, 0.29, 0.5, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.68330175, 0, 0), Vector3(0, 0, 0), Vector3(-0.6678603, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0.100614816, -0.44608864, -0.047999997), Vector3(0, 0, 0), Vector3(0.39815134, 0.25258765, 0.09973723)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Wolf_Leg2:rotation")
+tracks/1/path = NodePath("Wolf_Leg5:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -313,38 +313,38 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Wolf_Leg3:rotation")
+tracks/2/path = NodePath("Wolf_Leg6:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.28, 0.5, 0.7),
+"times": PackedFloat32Array(0, 0.29, 0.51, 0.71),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.60344315, 0, 0), Vector3(0, 0, 0), Vector3(0.678673, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0.68330175, 0, 0), Vector3(0, 0, 0), Vector3(-0.6678603, 0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Wolf_Leg:rotation")
+tracks/3/path = NodePath("Wolf_Leg7:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.28, 0.5, 0.7),
+"times": PackedFloat32Array(0, 0.29, 0.51, 0.71),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.60529345, 0, 0), Vector3(0, 0, 0), Vector3(0.66356474, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(-0.60344315, 0, 0), Vector3(0, 0, 0), Vector3(0.678673, 0, 0)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Wolf_tail:rotation")
+tracks/4/path = NodePath("Wolf_Leg8:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.29, 0.5, 0.7),
+"times": PackedFloat32Array(0, 0.29, 0.51, 0.71),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.100614816, -0.44608864, -0.047999997), Vector3(0, 0, 0), Vector3(0.39815134, 0.25258765, 0.09973723)]
+"values": [Vector3(0, 0, 0), Vector3(-0.60344315, 0, 0), Vector3(0, 0, 0), Vector3(0.678673, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_05oaj"]
@@ -365,158 +365,158 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Wolf_Leg2:rotation")
+tracks/1/path = NodePath("Wolf_head:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.43433043, 0, 0), Vector3(-0.43433043, 0, 0), Vector3(0.7515541, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, -0.32778847)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Wolf_Leg:rotation")
+tracks/2/path = NodePath("Wolf_tail:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.4812439, 0, 0), Vector3(-0.4812439, 0, 0), Vector3(0.70226216, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(-0.4681081, 0, 0), Vector3(-0.4681081, 0, 0), Vector3(1.2941614, 0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Wolf_head:rotation")
+tracks/3/path = NodePath("Wolf_Torso:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, -0.32778847)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.54212165), Vector3(0, 0, -0.54212165), Vector3(0, 0, 1.0285125)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Wolf_tail:rotation")
+tracks/4/path = NodePath("Wolf_head:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.4681081, 0, 0), Vector3(-0.4681081, 0, 0), Vector3(1.2941614, 0, 0)]
+"values": [Vector3(0, 0.084023595, 1.562588), Vector3(0, 0.084023595, 1.0606787), Vector3(0, 0.084023595, 1.0606787), Vector3(0, 0.084023595, 2.8002427)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Wolf_Leg4:rotation")
+tracks/5/path = NodePath("Wolf_tail:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.5560289, 0, 0), Vector3(-0.5560289, 0, 0), Vector3(0.794134, 0, 0)]
+"values": [Vector3(0, 0.25425863, -2.9401622), Vector3(0, 0.25425863, -3.6399093), Vector3(0, 0.25425863, -3.6399093), Vector3(0, 0.25425863, -1.9071223)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Wolf_Leg3:rotation")
+tracks/6/path = NodePath("Wolf_Leg5:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.51755846, 0, 0), Vector3(-0.51755846, 0, 0), Vector3(0.68122756, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(-0.43433043, 0, 0), Vector3(-0.43433043, 0, 0), Vector3(0.7515541, 0, 0)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Wolf_Torso:position")
+tracks/7/path = NodePath("Wolf_Leg5:position")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.54212165), Vector3(0, 0, -0.54212165), Vector3(0, 0, 1.0285125)]
+"values": [Vector3(-0.6869705, -0.72549456, 0.7310369), Vector3(-0.658576, -0.74068093, 0.23866129), Vector3(-0.658576, -0.74068093, 0.23866129), Vector3(-0.658576, -0.74068093, 2.048386)]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Wolf_Leg2:position")
+tracks/8/path = NodePath("Wolf_Leg6:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
+"times": PackedFloat32Array(0, 0.21, 0.53999996, 0.71),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(-0.658576, -0.74068093, 0.7582927), Vector3(-0.658576, -0.74068093, 0.23866129), Vector3(-0.658576, -0.74068093, 0.23866129), Vector3(-0.658576, -0.74068093, 2.048386)]
+"values": [Vector3(0, 0, 0), Vector3(-0.5560289, 0, 0), Vector3(-0.5560289, 0, 0), Vector3(0.794134, 0, 0)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Wolf_Leg:position")
+tracks/9/path = NodePath("Wolf_Leg6:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
+"times": PackedFloat32Array(0, 0.21, 0.53999996, 0.71),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0.7112627, -0.74068093, 0.7582927), Vector3(0.7112627, -0.74068093, 0.27482367), Vector3(0.7112627, -0.74068093, 0.27482367), Vector3(0.7112627, -0.74068093, 1.8150649)]
+"values": [Vector3(-0.6828208, -0.58293784, -2.6867712), Vector3(-0.658576, -0.59644234, -3.3494496), Vector3(-0.658576, -0.59644234, -3.3494496), Vector3(-0.658576, -0.59644234, -2.1732566)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Wolf_head:position")
+tracks/10/path = NodePath("Wolf_Leg7:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
+"times": PackedFloat32Array(0, 0.22, 0.54999995, 0.72),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0.084023595, 1.562588), Vector3(0, 0.084023595, 1.0606787), Vector3(0, 0.084023595, 1.0606787), Vector3(0, 0.084023595, 2.8002427)]
+"values": [Vector3(0, 0, 0), Vector3(-0.51755846, 0, 0), Vector3(-0.51755846, 0, 0), Vector3(0.68122756, 0, 0)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Wolf_tail:position")
+tracks/11/path = NodePath("Wolf_Leg7:position")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
+"times": PackedFloat32Array(0, 0.22, 0.54999995, 0.72),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0.25425863, -2.9401622), Vector3(0, 0.25425863, -3.6399093), Vector3(0, 0.25425863, -3.6399093), Vector3(0, 0.25425863, -1.9071223)]
+"values": [Vector3(0.73502624, -0.58293784, -2.6628435), Vector3(0.7112627, -0.59644234, -3.2649264), Vector3(0.7112627, -0.59644234, -3.2649264), Vector3(0.7112627, -0.59644234, -1.9271668)]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Wolf_Leg4:position")
+tracks/12/path = NodePath("Wolf_Leg8:rotation")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
+"times": PackedFloat32Array(0, 0.21, 0.53999996, 0.71),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(-0.658576, -0.59644234, -2.666305), Vector3(-0.658576, -0.59644234, -3.3494496), Vector3(-0.658576, -0.59644234, -3.3494496), Vector3(-0.658576, -0.59644234, -2.1732566)]
+"values": [Vector3(0, 0, 0), Vector3(-0.4812439, 0, 0), Vector3(-0.4812439, 0, 0), Vector3(0.70226216, 0, 0)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Wolf_Leg3:position")
+tracks/13/path = NodePath("Wolf_Leg8:position")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.53, 0.7),
+"times": PackedFloat32Array(0, 0.21, 0.53999996, 0.71),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0.7112627, -0.59644234, -2.666305), Vector3(0.7112627, -0.59644234, -3.2649264), Vector3(0.7112627, -0.59644234, -3.2649264), Vector3(0.7112627, -0.59644234, -1.9271668)]
+"values": [Vector3(0.73502624, -0.7445544, 0.7558043), Vector3(0.7112627, -0.74068093, 0.27482367), Vector3(0.7112627, -0.74068093, 0.27482367), Vector3(0.7112627, -0.74068093, 1.8150649)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dohk3"]
@@ -546,7 +546,6 @@ mix_mode = 1
 [sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_pd7gv"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_j7ab6"]
-graph_offset = Vector2(-580.7214, -62.27533)
 nodes/output/position = Vector2(450, 170)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_05oaj")
 nodes/Animation/position = Vector2(-490, 10)
@@ -565,25 +564,25 @@ node_connections = [&"output", 0, &"Attack", &"Idle2Walk2Run", 0, &"Animation", 
 [node name="Wolf" type="Node3D" unique_id=351359260]
 script = ExtResource("1_j7ab6")
 
+[node name="Wolf_Leg5" parent="." unique_id=197902509 instance=ExtResource("2_dohk3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6869705, -0.72549456, 0.7310369)
+
+[node name="Wolf_Leg6" parent="." unique_id=140617110 instance=ExtResource("2_dohk3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6828208, -0.58293784, -2.6867712)
+
+[node name="Wolf_Leg7" parent="." unique_id=799090666 instance=ExtResource("2_dohk3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73502624, -0.58293784, -2.6628435)
+
+[node name="Wolf_Leg8" parent="." unique_id=1854670309 instance=ExtResource("2_dohk3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73502624, -0.7445544, 0.7558043)
+
 [node name="Wolf_tail" parent="." unique_id=897137357 instance=ExtResource("1_73j1g")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, 0, 0.25425863, -2.9401622)
-
-[node name="Wolf_Leg" parent="." unique_id=989716045 instance=ExtResource("2_73j1g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7112627, -0.74068093, 0.7582927)
 
 [node name="Wolf_head" parent="." unique_id=951959611 instance=ExtResource("2_77ind")]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.084023595, 1.562588)
 
 [node name="Wolf_Torso" parent="." unique_id=672332989 instance=ExtResource("3_73j1g")]
-
-[node name="Wolf_Leg2" parent="." unique_id=81187355 instance=ExtResource("2_73j1g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.658576, -0.74068093, 0.7582927)
-
-[node name="Wolf_Leg3" parent="." unique_id=106620563 instance=ExtResource("2_73j1g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7112627, -0.59644234, -2.666305)
-
-[node name="Wolf_Leg4" parent="." unique_id=433998642 instance=ExtResource("2_73j1g")]
-transform = Transform3D(1, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, -0.658576, -0.59644234, -2.666305)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1405190219]
 libraries/ = SubResource("AnimationLibrary_dohk3")
@@ -595,4 +594,3 @@ parameters/Idle2Walk2Run/blend_amount = 1.0
 parameters/Attack/active = false
 parameters/Attack/internal_active = false
 parameters/Attack/request = 0
-parameters/Attack/observer = null
