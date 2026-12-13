@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://l0lm3rjp2u3c"]
+
+[resource]
+resource_name = "Grass"
+cull_mode = 2
+albedo_color = Color(0.374717, 0.46875, 0.21755493, 1)
