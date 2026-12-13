@@ -132,7 +132,7 @@ unit_size = 8.0
 autoplay = true
 
 [node name="LIGHTNINGSPAWNER" type="Node3D" parent="FogTest" unique_id=602119527]
-transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, -3.542, -0.66, 14.54)
+transform = Transform3D(1, 0, 1.0658141e-14, 0, 1, 0, -1.0658141e-14, 0, 1, -7.068011, -0.65999985, 6.387671)
 
 [node name="Pathrenderer" type="Node3D" parent="FogTest/LIGHTNINGSPAWNER" unique_id=1605074664 node_paths=PackedStringArray("childHolder")]
 transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, 0)
