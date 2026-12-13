@@ -29,7 +29,7 @@ signal pleaseSpawnCraftedItem(itemVetor: Array)
 @onready var player_model: PlayerModel = $Rotation/PlayerChar
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var walking_sfx: AudioStreamPlayer3D = $WalkingSFX
-@onready var drop_item_sfx: AudioSteamPlayer3D = $DropItemSFX
+@onready var drop_item_sfx: AudioStreamPlayer3D = $DropItemSFX
 
 var healthScript:Node
 

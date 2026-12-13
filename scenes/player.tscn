@@ -27,17 +27,6 @@ stream_5/stream = ExtResource("10_oprun")
 [node name="Player" type="CharacterBody3D" unique_id=966253049 groups=["Players"]]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 script = ExtResource("1_3vyb7")
-player_number = null
-active_hand = null
-color = null
-movement_speed = null
-sprint_multiplier = null
-rotation_speed = null
-base_health = null
-base_endurance = null
-endurance_decline = null
-endurance_increase = null
-regain_endurance_cooldown_sec = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1750697013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1003113, 0)
