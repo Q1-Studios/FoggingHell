@@ -198,3 +198,18 @@ func removeSpecificVector(duplicateInv, item) -> int:
 			return positionInArray
 		positionInArray += 1
 	return -1 # Idk how we even got here, should not be the case that i dont find the item ID
+
+func dropSpecificItemFromInventory(inventorySlot) -> void:
+	var poppedVector = inventory_array.pop_at(inventorySlot)
+	for iteration in range(poppedVector.y):
+		# needs to call the spawning mechanism in interactible.spawnItem(itemScene)
+		pass
+	
+
+	
+func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
+	var item = inventory_array[inventorySlot]
+	item.y -= 1
+	inventory_array[inventorySlot] = item
+	
+	

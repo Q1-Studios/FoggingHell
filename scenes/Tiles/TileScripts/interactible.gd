@@ -15,3 +15,10 @@ func takeDamage(damage_amount, itemScene) -> void:
 		interactibleScene.add_child(item)
 		item.global_position = tileRoot.global_position + Vector3.UP * drop_height
 		tileRoot.queue_free()
+
+func spawnItem(itemScene) -> void:
+	var tileRoot = get_parent().get_parent().get_parent()
+	var interactibleScene = tileRoot.get_parent()
+	var item = itemScene.instantiate()
+	interactibleScene.add_child(item)
+	item.global_position = tileRoot.global_position + Vector3.UP * drop_height
