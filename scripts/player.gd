@@ -29,9 +29,11 @@ var hearts: int = 3
 @onready var regain_endurance_timer: Timer = $RegainEnduranceTimer
 @onready var player_model: PlayerModel = $Rotation/PlayerChar
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
+
 @onready var walking_sfx: AudioStreamPlayer3D = $WalkingSFX
 @onready var drop_item_sfx: AudioStreamPlayer3D = $DropItemSFX
 @onready var player_crumble_sfx: AudioStreamPlayer3D = $PlayerCrumbleSFX
+@onready var eating_sfx: AudioStreamPlayer3D = $EatingSFX
 
 var healthScript:Node
 
@@ -260,6 +262,7 @@ func dropSpecificItemFromInventory(inventorySlot) -> void:
 	
 func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
 	var item = inventory_array[inventorySlot]
+	eating_sfx.play()
 	print(item.x)
 	var castedId = int(item.x)
 	match castedId:
