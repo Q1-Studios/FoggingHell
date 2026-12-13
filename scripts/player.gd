@@ -166,7 +166,7 @@ func _on_regain_endurance_timer_timeout() -> void:
 	update_endurance(endurance_increase)
 
 func triggerCraft(itemVector) -> void:
-	if Input.is_action_pressed("CraftTemp"):
+	if Input.is_action_pressed("%s_craft" % playerId):
 		craft(itemVector)
 
 #M Button to craft torch
