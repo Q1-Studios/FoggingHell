@@ -34,9 +34,9 @@ var player:Player
 @onready var emptySprite = "res://assets/textures/CraftingUI/tile.png"
 @onready var torchSprite = "res://assets/textures/CraftingUI/torch.png"
 @onready var weedSprite = "res://assets/textures/CraftingUI/weed.png"
-#@onready var playerHeadSprite =
-#@onready var playerTorsoSprite =
-#@onready var playerLegsSprite =
+@onready var playerHeadSprite ="res://assets/textures/CraftingUI/head-item.png"
+@onready var playerTorsoSprite ="res://assets/textures/CraftingUI/torso.png"
+@onready var playerLegsSprite ="res://assets/textures/CraftingUI/foot.png"
 
 @onready var spriteArray = []
 
@@ -52,6 +52,7 @@ func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(pickaxeSprite)
 	spriteArray.append(axeSprite)
 	spriteArray.append(hammerSprite)
+	spriteArray.append(fishingRodSprite)
 	spriteArray.append(swordWoodSprite)
 	spriteArray.append(swordIronSprite)
 	spriteArray.append(torchSprite)
@@ -59,9 +60,9 @@ func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(reviveSprite)
 	spriteArray.append(healSprite)
 	spriteArray.append(hasteSprite)
-	#spriteArray.append(playerHeadSprite)
-	#spriteArray.append(playerTorsoSprite)
-	#spriteArray.append(playerLegsSprite)
+	spriteArray.append(playerHeadSprite)
+	spriteArray.append(playerTorsoSprite)
+	spriteArray.append(playerLegsSprite)
 	
 
 
