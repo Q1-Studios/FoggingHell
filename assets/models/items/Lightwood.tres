@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b51yhgyqksm3i"]
+
+[resource]
+resource_name = "Lightwood"
+cull_mode = 2
+albedo_color = Color(0.59810466, 0.51651806, 0.38460577, 1)
+roughness = 0.5

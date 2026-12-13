@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://ds0lvsxi28oj8" path="res://assets/models/oaschwuerfl.tscn" id="13_4b7dj"]
 [ext_resource type="Material" uid="uid://dm4mur32dghib" path="res://assets/tiles/cliffs/IndestructibleStone.tres" id="13_gw3fx"]
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_sblvu"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c00ee"]
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.40784314)
@@ -74,8 +76,6 @@ adjustment_saturation = 1.24
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_wslke"]
 size = Vector2(250, 350)
-
-[sub_resource type="NavigationMesh" id="NavigationMesh_sblvu"]
 
 [node name="Map" type="Node3D" unique_id=227942249]
 script = ExtResource("1_0cso3")

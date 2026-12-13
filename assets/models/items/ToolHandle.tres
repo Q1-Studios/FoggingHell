@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://2qjycnbanwim"]
+
+[resource]
+resource_name = "ToolHandle"
+cull_mode = 2
+albedo_color = Color(0.6978728, 0.55793947, 0.4267767, 1)
+roughness = 0.5

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cq433yrkr0gby"]
+
+[resource]
+resource_name = "Orange"
+cull_mode = 2
+albedo_color = Color(0.9063355, 0.6865015, 0.34668726, 1)
+roughness = 0.5
