@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://bvucdud8low8h" path="res://assets/mainmenu/Plane_003.glb" id="27_fnwml"]
 [ext_resource type="PackedScene" uid="uid://bwshssmqqy8lp" path="res://assets/mainmenu/Plane_004.glb" id="28_bj6dx"]
 [ext_resource type="PackedScene" uid="uid://vgna67hbm4wu" path="res://assets/mainmenu/Plane_005.glb" id="29_dsjw7"]
+[ext_resource type="PackedScene" uid="uid://dqctypfkmbrue" path="res://scenes/dummyscene.tscn" id="29_hn8mj"]
 [ext_resource type="PackedScene" uid="uid://b8r5ni4ho5n3f" path="res://assets/mainmenu/Plane_006.glb" id="30_altoc"]
 [ext_resource type="PackedScene" uid="uid://cfdahiqnhul7h" path="res://assets/mainmenu/Plane_007.glb" id="31_owq6t"]
 [ext_resource type="PackedScene" uid="uid://dm6fcguutb67n" path="res://assets/mainmenu/Plane_008.glb" id="32_hn8mj"]
@@ -462,6 +463,34 @@ tracks/0/keys = {
 "update": 0,
 "values": [8.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Hack/MainCamera:fov")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [75.0]
+}
+
+[sub_resource type="Animation" id="Animation_6nvsv"]
+resource_name = "fadein"
+length = 1.89
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Hack/MainCamera:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.8333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 75.0]
+}
 
 [sub_resource type="Animation" id="Animation_4hago"]
 resource_name = "new_animation"
@@ -483,6 +512,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gjjcl"]
 _data = {
 &"RESET": SubResource("Animation_uui5l"),
+&"fadein": SubResource("Animation_6nvsv"),
 &"new_animation": SubResource("Animation_4hago")
 }
 
@@ -541,7 +571,7 @@ bake_interval = 0.1
 [sub_resource type="GDScript" id="GDScript_owq6t"]
 script/source = "extends Area3D
 
-
+@export var lvl: PackedScene
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -560,7 +590,7 @@ func _process(delta: float) -> void:
 	else:
 		$SubViewport/ProgressBar.value -= delta*progressbarspeed
 	if $SubViewport/ProgressBar.value >=100.0:
-		print(\"MICHAEL START GAME PLS\")
+		get_tree().change_scene_to_packed(lvl)
 
 
 
@@ -610,8 +640,9 @@ func _process(delta: float) -> void:
 	else:
 		$SubViewport/ProgressBar.value -= delta*progressbarspeed
 	if $SubViewport/ProgressBar.value >=100.0:
-		print(\"MICHAEL QUIT GAME PLS\")
-
+		$AnimationPlayer.play(\"quit\")
+func quit() -> void:
+	get_tree().quit()
 
 
 func _on_body_entered(body: Node3D) -> void:
@@ -632,6 +663,57 @@ resource_local_to_scene = true
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.50980395)
 albedo_texture = SubResource("ViewportTexture_6nvsv")
+
+[sub_resource type="Animation" id="Animation_hn8mj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Hack/MainCamera:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [75.0]
+}
+
+[sub_resource type="Animation" id="Animation_owq6t"]
+resource_name = "quit"
+length = 1.845
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Hack/MainCamera:fov")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [75.0, 176.3]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.76666665),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"quit"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hn8mj"]
+_data = {
+&"RESET": SubResource("Animation_hn8mj"),
+&"quit": SubResource("Animation_owq6t")
+}
 
 [node name="Movement" type="Node3D" unique_id=1912256376]
 
@@ -729,7 +811,7 @@ volume_db = -10.0
 unit_size = 8.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1306563638]
-transform = Transform3D(0.008712095, 0.9983144, -0.05738033, -0.8090022, 0.040764116, 0.5863907, 0.58774126, 0.041312117, 0.8079936, 0, 37.85085, 0)
+transform = Transform3D(-0.11569556, -0.9891207, -0.090856425, -0.60437095, -0.0024892762, 0.7966991, -0.7882578, 0.14708553, -0.59750783, 0, 37.85085, 0)
 shadow_enabled = true
 
 [node name="Hack" type="Node3D" parent="." unique_id=1173082636]
@@ -807,6 +889,10 @@ mesh = SubResource("ArrayMesh_g8n1e")
 transform = Transform3D(0.9999995, -0.0006880876, 0.0006874675, 0.0006878906, 0.9999997, 0.0002726736, -0.0006876646, -0.00027217617, 0.99999976, 1.9159727, -3.2144346, -16.43397)
 
 [node name="UpperCliff1" type="MeshInstance3D" parent="UpperCliff12" unique_id=2110233773]
+mesh = SubResource("ArrayMesh_j141b")
+
+[node name="UpperCliff2" type="MeshInstance3D" parent="UpperCliff12" unique_id=1930137773]
+transform = Transform3D(9.775, -5.277343e-10, 0, 1.5251089e-09, 9.775002, -4.656613e-10, -2.3283064e-09, 0, 9.775002, 3.136473, 34.599575, 0.0115737915)
 mesh = SubResource("ArrayMesh_j141b")
 
 [node name="LowerCliff23" type="Node3D" parent="." unique_id=734644728]
@@ -896,7 +982,7 @@ curve = SubResource("Curve3D_77dp3")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Pathrenderer/Node3D" unique_id=574655353]
 libraries/ = SubResource("AnimationLibrary_gjjcl")
-autoplay = &"new_animation"
+autoplay = &"fadein"
 speed_scale = 0.5
 
 [node name="grassfloorthing" type="Node3D" parent="." unique_id=1342029254]
@@ -924,6 +1010,11 @@ mesh = SubResource("ArrayMesh_r01yy")
 transform = Transform3D(2.51, 0, 0, 0, 2.51, 0, 0, 0, 2.51, -56.787666, -0.18171406, -14.31172)
 
 [node name="GrassBlockModel_001" type="MeshInstance3D" parent="grassfloorthing4" unique_id=863356760]
+material_override = ExtResource("21_owq6t")
+mesh = SubResource("ArrayMesh_r01yy")
+
+[node name="GrassBlockModel_002" type="MeshInstance3D" parent="grassfloorthing4" unique_id=606385430]
+transform = Transform3D(8.495, 0, 0, 0, 1, 0, 0, 0, 23.735, -55.046017, 0, 75.52502)
 material_override = ExtResource("21_owq6t")
 mesh = SubResource("ArrayMesh_r01yy")
 
@@ -1003,7 +1094,8 @@ light_energy = 8.68
 [node name="Area3D" type="Area3D" parent="." unique_id=1614584388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.76473427, 7.3274574)
 script = SubResource("GDScript_owq6t")
-progressbarspeed = 15.0
+lvl = ExtResource("29_hn8mj")
+progressbarspeed = 80.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=531064862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.085251, 2.6855469, -35.708527)
@@ -1081,6 +1173,9 @@ theme_override_font_sizes/font_size = 30
 text = "Quit? :("
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Area3D2" unique_id=1707487619]
+libraries/ = SubResource("AnimationLibrary_hn8mj")
 
 [node name="Plane_0032" parent="." unique_id=369243023 instance=ExtResource("27_fnwml")]
 transform = Transform3D(1.3304607, -1.4932764, 6.5273184e-08, 0, -8.742278e-08, -2, 1.4932764, 1.3304607, -5.815628e-08, 0.4513054, 0.96, -1.5414829)
