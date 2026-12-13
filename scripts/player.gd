@@ -28,6 +28,7 @@ signal pleaseSpawnCraftedItem(itemVetor: Vector2)
 @onready var regain_endurance_timer: Timer = $RegainEnduranceTimer
 @onready var player_model: PlayerModel = $Rotation/PlayerChar
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var walking_sfx: AudioStreamPlayer3D = $WalkingSFX
 
 @onready var inventory_array = []#[Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 3.0)]
 
@@ -67,9 +68,15 @@ func move_player(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * movement_speed
 		velocity.z = direction.z * movement_speed
+		if not walking_sfx.playing:
+			walking_sfx.play()
+		if walking_sfx.stream_paused:
+			walking_sfx.stream_paused = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, movement_speed)
 		velocity.z = move_toward(velocity.z, 0, movement_speed)
+		if not walking_sfx.stream_paused:
+			walking_sfx.stream_paused = true
 
 	if is_sprinting() and endurance > 0:
 		regain_endurance_timer.stop()

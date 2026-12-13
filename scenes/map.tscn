@@ -30,7 +30,7 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 3, -12.812)
 
 [node name="Items" type="Node3D" parent="." unique_id=869567165]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=3052536]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=3052536]
 stream = ExtResource("6_2lpho")
 volume_db = -15.0
 autoplay = true
