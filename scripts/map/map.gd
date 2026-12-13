@@ -6,7 +6,8 @@ class_name Map
 @export var fog_spawn_offset_x = 30.0
 @export var fog_movement_speed: float = 0.5
 @export var fog_damage: float = 30.0
-@export var fog_damage_range: float = 10.0
+@export var fog_damage_range: float = 1.0
+@export var lightning_offset_z: float = 10.0
 
 @export_category("Wolphies")
 @export var wolphi_scale: float = 0.4
@@ -16,10 +17,15 @@ class_name Map
 @onready var the_fog: Node3D = $FogTest
 @onready var fog_movement_timer: Timer = $FogMovementTimer
 @onready var fog_damage_cooldown_timer: Timer = $FogDamageCooldown
+@onready var do_the_zeus: Timer = $DoTheZeus
+@onready var lightning_origin: Marker3D = $FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Origin
+@onready var lightning_target: Marker3D = $FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Target
 
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 
 var players: Array[Node3D]
+var difficulty: float = 3.0
+var spawned_wolphies: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,7 +33,7 @@ func _ready() -> void:
 		players.append(player as Player)
 		player.pleaseSpawnCraftedItem.connect(spawnItem)
 	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
-	var level =  await levelGenerator.generateLevel(3.0, 0)
+	var level = levelGenerator.generateLevel(difficulty, 0)
 	
 	# Wait one physics frame so StaticBody3D colliders register
 	await get_tree().physics_frame
@@ -51,9 +57,12 @@ func _ready() -> void:
 
 	fog_movement_timer.autostart = true
 	fog_damage_cooldown_timer.one_shot = true
+	do_the_zeus.autostart = true
 	
-	spawn_wolphies(blobs, world_start, rng)
-	
+	place_lightning()
+	if not spawned_wolphies:
+		spawn_wolphies(blobs, world_start, rng)
+		spawned_wolphies = true
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -79,7 +88,10 @@ func spawn_wolphies(blobs: Array, world_start: Vector3, rng: RandomNumberGenerat
 	print("Spawning wolphies for seed " + str(rng.seed))
 	var blobs_size: int = blobs.size()
 	var chosen_blob_indices: Array[int] = []
-	var chosen_blobs_count = rng.randi_range(1, blobs_size-1)
+	# spawn wolphies according to difficulty
+	var min_spawn_count = min(difficulty, blobs_size - 1)
+	var max_spawn_count = min(2 * difficulty, blobs_size - 1)
+	var chosen_blobs_count = rng.randi_range(min_spawn_count, max_spawn_count)
 	
 	print(str("Choosing ", chosen_blobs_count, " blobs from ", blobs_size, " for spawning"))
 	
@@ -113,30 +125,6 @@ func spawn_wolphies(blobs: Array, world_start: Vector3, rng: RandomNumberGenerat
 			print("Spawned wolphi at " + str(tile))
 			chosen_blob_indices.append(index)
 	
-	print(str("Choosing ", chosen_blobs_count, " blobs from ", blobs_size, " for spawning"))
-	# select random blob indices
-	while chosen_blob_indices.size() < chosen_blobs_count:
-		var index = rng.randi_range(0, blobs_size - 1);
-		if not chosen_blob_indices.has(index):
-			chosen_blob_indices.append(index)
-	
-	print(str("Choosen indices ", str(chosen_blob_indices)))
-	# get blobs objects
-	for index in chosen_blob_indices:
-		var blob = blobs[index]
-		if blob.has("tiles"):
-			var tiles: Array = blob.get("tiles", []);
-			if tiles.size() < 1:
-				continue;
-			
-			#Spawning wolphi
-			var tile: Vector3 = tiles[rng.randi_range(0, tiles.size() - 1)]
-			var wolphi: Wolphi = WOLPHI_SCENE.instantiate()
-			add_child(wolphi)
-			print("Spawned wolphi at " + str(tile))
-			wolphi.scale = Vector3.ONE * wolphi_scale
-			wolphi.global_position = tile
-	
 func spawnItem(itemData: Array):
 	var currentPlayer = players[0]
 	for player in players:
@@ -152,6 +140,16 @@ func spawnItem(itemData: Array):
 		levelGenerator.add_child(item)
 		item.global_position = currentPlayer.global_position + Vector3.UP * 0.6
 	print(itemData)
+	
+func place_lightning() -> void:
+	var fog_position = the_fog.global_position;
+	var lightning_z = fog_position.z + lightning_offset_z
+	
+	# lightning can strike the whole depth of the map
+	var lightning_x: float = randf_range(0, 29)
+	
+	lightning_origin.global_position = Vector3(lightning_x, lightning_origin.global_position.y, lightning_z)
+	lightning_target.global_position = Vector3(lightning_x, lightning_target.global_position.y, lightning_z)
 
 func _on_fog_movement_timer_timeout() -> void:
 	the_fog.global_position.z += fog_movement_speed
@@ -169,3 +167,7 @@ func _esKrachtSwitchCaseIdToSceneIsShiachAberKeineZeit(itemId) -> PackedScene:
 		ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Plank.tscn")
 		ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Plank.tscn")
 		_: return preload("res://scenes/Items/Plank.tscn")
+
+
+func _on_do_the_zeus_timeout() -> void:
+	place_lightning()

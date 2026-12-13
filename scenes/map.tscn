@@ -79,7 +79,8 @@ size = Vector2(250, 350)
 
 [node name="Map" type="Node3D" unique_id=227942249]
 script = ExtResource("1_0cso3")
-fog_movement_speed = 0.0
+fog_movement_speed = 0.3
+lightning_offset_z = 7.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=947763037]
 navigation_mesh = SubResource("NavigationMesh_sblvu")
@@ -143,7 +144,7 @@ transform = Transform3D(1, 0, 1.0658141e-14, 0, 1, 0, -1.0658141e-14, 0, 1, -7.0
 transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, 0)
 script = ExtResource("9_mo32q")
 childHolder = NodePath("Elements")
-pollrate = 0.1
+pollrate = 0.3
 material = SubResource("StandardMaterial3D_c00ee")
 
 [node name="Node3D" type="Path3D" parent="FogTest/LIGHTNINGSPAWNER/Pathrenderer" unique_id=1846757299 node_paths=PackedStringArray("strikeTarget", "originMarker")]
@@ -246,6 +247,11 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 59.5
 [node name="UpperCliff23" parent="WorldBorder2" unique_id=347887456 instance=ExtResource("12_gw3fx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.317894, -4.5266976, 2.3141184)
 
+[node name="DoTheZeus" type="Timer" parent="." unique_id=1841546427]
+wait_time = 5.0
+autostart = true
+
 [connection signal="timeout" from="FogMovementTimer" to="." method="_on_fog_movement_timer_timeout"]
+[connection signal="timeout" from="DoTheZeus" to="." method="_on_do_the_zeus_timeout"]
 
 [editable path="FogTest"]
