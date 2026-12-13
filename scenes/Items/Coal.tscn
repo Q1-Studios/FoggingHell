@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bfxkjsoknejxe"]
+
+[ext_resource type="Script" uid="uid://dhxebeoukcx8y" path="res://scenes/Items/itemScripts/coal.gd" id="1_nv7vd"]
+[ext_resource type="PackedScene" uid="uid://bss2v6cxkcwp" path="res://assets/models/items/Coal.glb" id="2_nv7vd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1kxkh"]
+
+[node name="Coal" type="Node3D" unique_id=604941637]
+
+[node name="Coal" type="RigidBody3D" parent="." unique_id=60697372]
+script = ExtResource("1_nv7vd")
+
+[node name="Coal2" parent="Coal" unique_id=1962475444 instance=ExtResource("2_nv7vd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.39675775, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coal" unique_id=744589434]
+shape = SubResource("BoxShape3D_1kxkh")

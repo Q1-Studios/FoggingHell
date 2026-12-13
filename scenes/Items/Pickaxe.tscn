@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dar301v5ic6eh"]
+
+[ext_resource type="Script" uid="uid://bkvv32ngi2242" path="res://scenes/Items/itemScripts/pickaxe.gd" id="1_1pbj5"]
+[ext_resource type="PackedScene" uid="uid://bnwweosoe5m1" path="res://assets/models/items/Pickaxe.glb" id="2_vm60q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1kxkh"]
+
+[node name="Pickaxe" type="Node3D" unique_id=604941637]
+
+[node name="Pickaxe" type="RigidBody3D" parent="." unique_id=60697372]
+script = ExtResource("1_1pbj5")
+
+[node name="Pickaxe2" parent="Pickaxe" unique_id=691150549 instance=ExtResource("2_vm60q")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.28301513, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pickaxe" unique_id=744589434]
+shape = SubResource("BoxShape3D_1kxkh")
