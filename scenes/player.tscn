@@ -77,7 +77,7 @@ shape = SubResource("CapsuleShape3D_3vyb7")
 
 [node name="PlayerRaycast" type="RayCast3D" parent="Rotation" unique_id=816478353]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 0.99999994, 0, -0.99999994, 0, -4.3711385e-08, 0, 0.49999997, 0)
-target_position = Vector3(0, 0, 3)
+target_position = Vector3(0, 0, 4)
 collision_mask = 3
 debug_shape_custom_color = Color(1, 0, 0, 1)
 script = ExtResource("2_g2els")
