@@ -45,10 +45,10 @@ size = Vector3(0.9834639, 1.8802639, 0.9983196)
 size = Vector3(0.9756169, 1.3998268, 0.9554062)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4prcp"]
-size = Vector3(1.6560323, 3.3410618, 1.6560285)
+size = Vector3(1, 3.3, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nlrf4"]
-size = Vector3(1, 0.81611085, 1)
+size = Vector3(1, 2.2000475, 1)
 
 [node name="Node3D" type="Node3D" unique_id=166210387]
 
@@ -178,6 +178,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 36.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01748085, 1.651488, -0.001199007)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TreeModel/TreeModel/StaticBody3D" unique_id=230834360]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, -0.017917633)
 shape = SubResource("BoxShape3D_4prcp")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="TreeModel/TreeModel/StaticBody3D/CollisionShape3D" unique_id=125559747]
@@ -185,10 +186,11 @@ shape = SubResource("BoxShape3D_4prcp")
 [node name="WaterBlock" parent="." unique_id=298690610 instance=ExtResource("14_f8ij6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 38.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(298690610, 731636653) index="0" unique_id=1929857331]
+[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(298690610, 718210443) index="0" unique_id=1929857331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40805542, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WaterBlock/WaterModel/StaticBody3D" unique_id=1572313080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6919683, 0)
 shape = SubResource("BoxShape3D_nlrf4")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="WaterBlock/WaterModel/StaticBody3D/CollisionShape3D" unique_id=1840805963]

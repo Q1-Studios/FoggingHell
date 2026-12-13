@@ -435,7 +435,7 @@ data = {
 image = SubResource("Image_iq4nf")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4prcp"]
-size = Vector3(1.6560323, 3.3410618, 1.6560285)
+size = Vector3(1, 3.3, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_vytqe"]
 _surfaces = [{
@@ -482,7 +482,7 @@ data = {
 image = SubResource("Image_wa3nk")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nlrf4"]
-size = Vector3(1, 0.81611085, 1)
+size = Vector3(1, 2.2000475, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_o3cka"]
 _surfaces = [{
@@ -1232,11 +1232,11 @@ item/11/shapes = [SubResource("BoxShape3D_0dcdm"), Transform3D(1, 0, 0, 0, 1, 0,
 item/11/preview = SubResource("ImageTexture_807bb")
 item/12/name = "TreeModel"
 item/12/mesh = SubResource("ArrayMesh_b7ulb")
-item/12/shapes = [SubResource("BoxShape3D_4prcp"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01748085, 1.651488, -0.001199007)]
+item/12/shapes = [SubResource("BoxShape3D_4prcp"), Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0.01748085, 1.651488, -0.01911664)]
 item/12/preview = SubResource("ImageTexture_m3jm7")
 item/13/name = "WaterModel"
 item/13/mesh = SubResource("ArrayMesh_dix8p")
-item/13/shapes = [SubResource("BoxShape3D_nlrf4"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40805542, 0)]
+item/13/shapes = [SubResource("BoxShape3D_nlrf4"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1000237, 0)]
 item/13/preview = SubResource("ImageTexture_yrmkr")
 item/14/name = "PlankOnWater"
 item/14/mesh = SubResource("ArrayMesh_7d6x7")
