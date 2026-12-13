@@ -34,11 +34,11 @@ sky_rotation = Vector3(-0.37524578, 0, 0)
 tonemap_mode = 2
 tonemap_exposure = 0.61
 ssao_enabled = true
-ssao_radius = 1.78
-ssao_intensity = 6.6
-ssao_power = 2.605514
-ssao_detail = 3.48
-ssao_horizon = 0.02
+ssao_radius = 1.2
+ssao_intensity = 4.63
+ssao_power = 7.629386
+ssao_detail = 2.55
+ssao_horizon = 0.08
 ssil_radius = 3.54
 ssil_intensity = 0.41
 fog_light_energy = 1.24
@@ -65,8 +65,15 @@ script = ExtResource("1_gldc4")
 [node name="MapGenerator" parent="MapGeneration" unique_id=459850394 instance=ExtResource("1_4xfga")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2131718893]
-transform = Transform3D(0.90893924, 0.15789688, -0.3858731, -0.060763072, 0.9657996, 0.2520694, 0.41247708, -0.20566894, 0.8874475, 0, 37.85085, 0)
+transform = Transform3D(0.9100021, 0.14100295, -0.3898902, -0.06139552, 0.97585386, 0.20961857, 0.41003263, -0.16681583, 0.896686, 0, 37.85085, 0)
+light_color = Color(0.9524784, 0.9925056, 1, 1)
+light_energy = 1.482
+light_volumetric_fog_energy = 0.711
+light_angular_distance = 0.54
+light_specular = 0.663
 shadow_enabled = true
+shadow_normal_bias = 0.735
+shadow_blur = 1.422
 
 [node name="MainCamera" parent="." unique_id=877952760 instance=ExtResource("4_2klcf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 10)
@@ -90,10 +97,10 @@ autoplay = true
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0, -5, 0)
 
 [node name="TheFog" parent="FogTest" index="0" unique_id=159619390]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 11.991943, -8.577496, -14.078831)
-height = 15
-width = 20
-noiseIntensity = 30.0
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 2.925548, -11.379309, -11.675219)
+height = 30
+width = 40
+noiseIntensity = 15.0
 noiseAnimSpeed = 8.0
 
 [node name="StormSFX" type="AudioStreamPlayer3D" parent="FogTest" unique_id=1444967552]
