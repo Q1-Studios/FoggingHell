@@ -47,6 +47,7 @@ var player:Player
 
 
 
+var activeItem:PackedScene
 func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(emptySprite)
 	spriteArray.append(woodSprite)
@@ -205,7 +206,13 @@ func setInventorySpriteBetter() -> void:
 
 
 
-
+func AddItemToHand(Item:PackedScene)->void:
+	if activeItem != null: 
+		activeItem.free()
+	if Item != null:
+		var it = Item.instatiate()
+		player.player_model.get_child(1).get_child(2).add_child(it)
+		
 func callPlayerDropFunction():
 	if Input.is_action_just_pressed("%s_drop" % player.playerId):
 		if (currentInvPos % INV_NAV_AMOUNT) >= player.inventory_array.size():
@@ -219,3 +226,4 @@ func callPlayerConsumeFunction():
 			pass
 		else:
 			player.consumeOneSpecificItemFromInventory(currentInvPos % INV_NAV_AMOUNT)
+

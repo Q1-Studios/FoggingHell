@@ -849,7 +849,6 @@ mix_mode = 1
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gqpl7"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_d5coj"]
-graph_offset = Vector2(-216.35251, 49.30655)
 nodes/output/position = Vector2(1340, 260)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gqpl7")
 nodes/TimeScale/position = Vector2(-40, 230)
@@ -893,6 +892,9 @@ mesh = SubResource("ArrayMesh_xr1wh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Arm_Right" unique_id=515357498]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_ffv42")
+
+[node name="Hand" type="Node3D" parent="Arm_Right" unique_id=33122425]
+transform = Transform3D(0.99771893, 0.06739676, -0.0038581046, -0.067505196, 0.99563503, -0.064452834, -0.00050264725, 0.064566255, 0.9979135, 0.19360736, -2.4382393, -0.20441473)
 
 [node name="Backpack" type="RigidBody3D" parent="." unique_id=349753131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4000051, -1.7257636, 0)
