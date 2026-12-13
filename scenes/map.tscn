@@ -15,9 +15,6 @@ script = ExtResource("1_0cso3")
 script = ExtResource("1_gldc4")
 
 [node name="MapGenerator" parent="MapGeneration" unique_id=459850394 instance=ExtResource("1_4xfga")]
-tree_density = 0.99
-stone_density = 0.99
-bush_density = 0.99
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2131718893]
 transform = Transform3D(0.008712096, 0.9983144, -0.05738033, 0.0005007276, 0.057378147, 0.9983524, 0.9999619, -0.008726474, 3.16724e-10, 0, 37.85085, 0)
