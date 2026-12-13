@@ -1,13 +1,13 @@
 extends Control
 @export var PlayerColor:Color
-@onready var HealthOF = $Health1/HeartFull
-@onready var HealthOE =$Health1/Empty
+@onready var HealthOF =$Health1/Empty
+@onready var HealthOE =$Health1/HeartFull 
 
-@onready var HealthTF = $Health2/Full
-@onready var HealthTE =$Health2/Empty
+@onready var HealthTF =$Health2/Empty
+@onready var HealthTE = $Health2/Full 
 
-@onready var HealthTHF = $Health3/Full
-@onready var HealthTHE =$Health3/Empty
+@onready var HealthTHF = $Health3/Empty
+@onready var HealthTHE =$Health3/Full 
 
 var currentHealth:int=3
 # Called when the node enters the scene tree for the first time.
