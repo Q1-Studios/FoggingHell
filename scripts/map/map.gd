@@ -11,7 +11,8 @@ class_name Map
 @export_category("Wolphies")
 @export var wolphi_scale: float = 0.4
 
-@onready var levelGenerator: LevelGenerator = $MapGeneration
+@onready var nav_region: NavigationRegion3D = $NavigationRegion3D
+@onready var levelGenerator: LevelGenerator = $NavigationRegion3D/MapGeneration
 @onready var the_fog: Node3D = $FogTest
 @onready var fog_movement_timer: Timer = $FogMovementTimer
 @onready var fog_damage_cooldown_timer: Timer = $FogDamageCooldown
@@ -22,6 +23,15 @@ const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 func _ready() -> void:
 	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
 	var level =  await levelGenerator.generateLevel(3.0, 0)
+	
+	# Wait one physics frame so StaticBody3D colliders register
+	await get_tree().physics_frame
+
+	# Bake the navigation mesh
+	nav_region.bake_navigation_mesh(true)
+	#do not await baking because of speeeeed
+	#await nav_region.bake_finished
+	
 	var mission: Array = level[0]
 	var start_pos: Vector3 = level[1]
 	var goal_pos: Vector3 = level[2]

@@ -22,24 +22,8 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	var level = map.new_level(difficulty, seed, previous, overlap_rows if previous else 0)
 	if previous:
 		previous.hand_over_tail(overlap_rows, map)
-		
-	# Add NavigationRegion3D as parent and bake
-	var nav_region := NavigationRegion3D.new()
-	var nav_mesh := NavigationMesh.new()	
-	nav_region.navigation_mesh = nav_mesh
-	
-	map.get_parent().add_child(nav_region)	
-	map.reparent(nav_region)
-	
-	# Wait one physics frame so StaticBody3D colliders register
-	await get_tree().physics_frame
-
-	# Bake the navigation mesh
-	nav_region.bake_navigation_mesh(true)
-	await nav_region.bake_finished
 	
 	maps.append(map)
-	
 	while maps.size() > maps_kept:
 		maps.pop_front().queue_free()
 

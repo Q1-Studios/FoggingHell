@@ -75,14 +75,19 @@ adjustment_saturation = 1.24
 [sub_resource type="PlaneMesh" id="PlaneMesh_wslke"]
 size = Vector2(250, 350)
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_sblvu"]
+
 [node name="Map" type="Node3D" unique_id=227942249]
 script = ExtResource("1_0cso3")
 fog_movement_speed = 0.0
 
-[node name="MapGeneration" type="Node3D" parent="." unique_id=1661254963]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=947763037]
+navigation_mesh = SubResource("NavigationMesh_sblvu")
+
+[node name="MapGeneration" type="Node3D" parent="NavigationRegion3D" unique_id=1661254963]
 script = ExtResource("1_gldc4")
 
-[node name="MapGenerator" parent="MapGeneration" unique_id=459850394 instance=ExtResource("1_4xfga")]
+[node name="MapGenerator" parent="NavigationRegion3D/MapGeneration" unique_id=459850394 instance=ExtResource("1_4xfga")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2131718893]
 transform = Transform3D(0.9100021, 0.14100295, -0.3898902, -0.06139552, 0.97585386, 0.20961857, 0.41003263, -0.16681583, 0.896686, 0, 37.85085, 0)
