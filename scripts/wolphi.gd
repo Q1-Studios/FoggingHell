@@ -23,6 +23,7 @@ class_name Wolphi
 @onready var wolphi_model: WolphiModel = $Wolf
 
 @onready var growl_sfx: AudioStreamPlayer3D = $GrowlSFX
+@onready var howl_sfx: AudioStreamPlayer3D = $HowlSFX
 
 enum { PATROLLING, CHASING, ATTACKING, FLEEING }
 
@@ -131,6 +132,7 @@ func flee_from_player(delta: float) -> void:
 		
 func set_fleeing() -> void:
 	current_state = FLEEING 
+	howl_sfx.play()
 	patrol_vector = Vector3(-velocity.x, 0, -velocity.z).normalized()
 	fleeing_cooldown_timer.start(FLEEING_COOLDOWN_SEC)
 
