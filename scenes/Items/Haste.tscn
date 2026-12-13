@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c6rpxk0lnkxoa"]
 
 [ext_resource type="Material" uid="uid://tdjt5v7jdhv5" path="res://assets/models/items/Yellow.tres" id="1_7yrvg"]
-[ext_resource type="Script" uid="uid://bnu18pnqmmxrx" path="res://scenes/Items/ItemScripts/haste.gd" id="1_qilxw"]
+[ext_resource type="Script" uid="uid://bnu18pnqmmxrx" path="res://scenes/Items/itemScripts/haste.gd" id="1_qilxw"]
 [ext_resource type="Material" uid="uid://dvwrddbhrqdom" path="res://assets/models/items/ToolMetal.tres" id="2_qilxw"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ol2g0"]
@@ -56,14 +56,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ol2g0")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_uk8k5"]
-points = PackedVector3Array(-0.2823, -0.022936594, -0.15841451, 0.17734374, 0.71661747, 0.5269611, 0.27792013, 1.5043, 0.27783602, 0.5074543, 0.14919999, -0.16554743, -0.28221023, 1.4640242, -0.2823, -0.41407555, 0.71661747, 0.41939083, 0.28491184, 0.6091525, -0.52164364, 0.3951816, 0.16267212, 0.39519998, -0.52164364, 0.6091525, -0.30650312, -0.3898852, 0.16267212, 0.39519998, 0.2628145, 1.4640242, -0.2823, -0.2823, 1.4642428, 0.26281756, -0.16545577, 0.14919999, -0.50215745, 0.5269401, 0.6091525, 0.284928, 0.5269401, 0.6091525, -0.30640048, 0.28050146, -0.0766, -0.16931063, -0.16921668, -0.0766, 0.2804165, -0.30640483, 0.6091525, -0.52164364, -0.5021578, 0.14919999, -0.16554743, -0.52164364, 0.71661747, 0.17735775, -0.16545577, 0.14919999, 0.5074749, -0.16921666, 1.6172999, -0.16931061, 0.39519998, 0.16264367, -0.38990092, -0.30640483, 0.6091525, 0.5269611, 0.28491184, 0.6091525, 0.5269611, -0.39519998, 0.15444434, -0.39519742, -0.5082, 0.27289823, 0.27759016, 0.16939999, -0.050919868, 0.27199468, 0.17734374, 0.71661747, -0.52164364, 0.16938615, 1.5915517, 0.16939999, 0.5269401, 0.71661747, -0.1720403, 0.50305796, 0.15460955, 0.16939999)
+[sub_resource type="BoxShape3D" id="BoxShape3D_mt5bi"]
 
 [node name="Haste" type="RigidBody3D" unique_id=1461472255]
 script = ExtResource("1_qilxw")
 
 [node name="HastePotion" type="MeshInstance3D" parent="." unique_id=1289332758]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, -0.57803583, 0)
 mesh = SubResource("ArrayMesh_b21ke")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=458971769]
-shape = SubResource("ConvexPolygonShape3D_uk8k5")
+shape = SubResource("BoxShape3D_mt5bi")

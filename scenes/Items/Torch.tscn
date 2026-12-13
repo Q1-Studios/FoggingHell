@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cru6rk1igudjg"]
 
-[ext_resource type="Script" uid="uid://bgdv5hxwtqod4" path="res://scenes/Items/ItemScripts/torch.gd" id="1_fpwkm"]
+[ext_resource type="Script" uid="uid://bgdv5hxwtqod4" path="res://scenes/Items/itemScripts/torch.gd" id="1_fpwkm"]
 [ext_resource type="Material" uid="uid://2qjycnbanwim" path="res://assets/models/items/ToolHandle.tres" id="1_rdfia"]
 [ext_resource type="Material" uid="uid://dvwrddbhrqdom" path="res://assets/models/items/ToolMetal.tres" id="2_fpwkm"]
 [ext_resource type="Material" uid="uid://ckie7n8a731e" path="res://assets/models/items/ToolTorch.tres" id="3_jqmfr"]
@@ -78,14 +78,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_adp7s")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mu8cx"]
-points = PackedVector3Array(-0.51989996, 1.6838298, -0.16517347, 0.19502872, -0.42291188, 0.16099128, 0.026291274, 2.219123, 0.6670881, 0.5323881, 1.7693324, -0.28870562, -0.64831185, 1.7693324, 0.16099128, -0.14221504, -0.42291188, -0.23242128, -0.25466815, 2.6689134, -0.51361185, 0.30748186, 1.9940515, 0.6670881, -0.14221504, -0.42291188, 0.16099128, -0.25466815, 3.175412, 0.048653733, 0.19502872, 1.4322537, -0.51361185, 0.19502872, -0.42291188, -0.23242128, 0.30748186, 2.6689134, -0.23242128, 0.41993496, 2.5565538, 0.16099128, 0.5323881, 1.7693324, 0.048653733, -0.41241488, 2.9029999, -0.27771488, -0.08593069, 3.175412, -0.28870562, -0.14221504, 1.4322537, -0.51361185, -0.64831185, 2.0504074, 0.16099128, -0.08593069, 2.6689134, -0.51361185, 0.08257562, 2.9503407, 0.16099128, 0.026291274, 1.9940515, 0.6670881, -0.5568046, 1.9459096, -0.1845, -0.36712128, 2.7816253, 0.16099128, -0.36712128, 3.0627003, -0.06379938, -0.08593069, 3.175412, 0.048653733, 0.2772187, 2.1493227, 0.6182, 0.41993496, 2.5565538, -0.0075150356, 0.5323881, 1.9380479, 0.048653733, -0.42340562, 2.9503407, -0.17625248, 0.18239999, 1.8035879, -0.48414287)
+[sub_resource type="BoxShape3D" id="BoxShape3D_owjdh"]
 
 [node name="Torch" type="RigidBody3D" unique_id=1749702696]
 script = ExtResource("1_fpwkm")
 
 [node name="Torch" type="MeshInstance3D" parent="." unique_id=1815695834]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, -0.50718176, 0)
 mesh = SubResource("ArrayMesh_2gf3v")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=672204387]
-shape = SubResource("ConvexPolygonShape3D_mu8cx")
+shape = SubResource("BoxShape3D_owjdh")

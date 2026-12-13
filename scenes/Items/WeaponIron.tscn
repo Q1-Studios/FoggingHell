@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://wsowrgx5cg0a"]
 
 [ext_resource type="Material" uid="uid://2qjycnbanwim" path="res://assets/models/items/ToolHandle.tres" id="1_k0yu5"]
-[ext_resource type="Script" uid="uid://cmsxnw8wb0smu" path="res://scenes/Items/ItemScripts/weapon_iron.gd" id="1_tsdm7"]
+[ext_resource type="Script" uid="uid://cmsxnw8wb0smu" path="res://scenes/Items/itemScripts/weapon_iron.gd" id="1_tsdm7"]
 [ext_resource type="Material" uid="uid://dvwrddbhrqdom" path="res://assets/models/items/ToolMetal.tres" id="2_tsdm7"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_it676"]
@@ -56,14 +56,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_it676")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f03ih"]
-points = PackedVector3Array(0.82081425, 0.5995017, 0.19082104, -0.8124428, 0.44141877, -0.17790674, -0.7596849, 0.38861442, -0.17790674, 0.24111673, 3.0222297, -0.17790674, -0.23274526, 3.0222297, 0.19082104, -0.8124428, 0.44141877, 0.19082104, 0.82081425, 0.44141877, -0.17790674, 0.030404821, -0.19058287, 0.19082104, -0.23274526, 3.0222297, -0.17790674, 0.24111673, 3.0222297, 0.19082104, -0.07479126, -0.19058287, -0.17790674, -0.8124428, 0.5995017, -0.17790674, -0.07479126, 3.1806428, -0.17790674, 0.7680564, 0.38861442, 0.19082104, 0.1356009, -0.13810861, -0.17790674, 0.030404821, 3.1806428, 0.19082104, -0.8124428, 0.5995017, 0.19082104, 0.82081425, 0.5995017, -0.17790674, -0.07479126, -0.19058287, 0.19082104, 0.1356009, -0.13810861, 0.19082104, 0.1356009, 3.1275084, -0.17790674, -0.07479126, 3.1806428, 0.19082104, 0.82081425, 0.44141877, 0.19082104, -0.7596849, 0.38861442, 0.19082104, 0.7680564, 0.38861442, -0.17790674, 0.030404821, 3.1806428, -0.17790674, 0.030404821, -0.19058287, -0.17790674, 0.1356009, 3.1275084, 0.19082104)
+[sub_resource type="BoxShape3D" id="BoxShape3D_vo4cq"]
 
 [node name="WeaponIron" type="RigidBody3D" unique_id=1601879482]
 script = ExtResource("1_tsdm7")
 
 [node name="Sword" type="MeshInstance3D" parent="." unique_id=1642973981]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.49208814, 0)
 mesh = SubResource("ArrayMesh_5uvm0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2001225617]
-shape = SubResource("ConvexPolygonShape3D_f03ih")
+shape = SubResource("BoxShape3D_vo4cq")
