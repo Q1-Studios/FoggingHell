@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dbchbbrq6tpe1"]
+
+[ext_resource type="PackedScene" uid="uid://cwp3imdiweunn" path="res://scenes/map.tscn" id="1_iump3"]
+[ext_resource type="PackedScene" uid="uid://8krffbem6utx" path="res://scenes/MainMenu.tscn" id="2_lag05"]
+
+[node name="MainMenuLevl" type="Node3D" unique_id=1157758549]
+
+[node name="Map" parent="." unique_id=227942249 instance=ExtResource("1_iump3")]
+
+[node name="Control" parent="." unique_id=2137009639 instance=ExtResource("2_lag05")]
+
+[node name="Button" type="Button" parent="Control/CenterContainer" parent_id_path=PackedInt32Array(2137009639, 1184004325) index="0" unique_id=2140950948]
+layout_mode = 2
+text = "HIM"
+
+[editable path="Map"]
+[editable path="Map/FogTest"]
+[editable path="Control"]

@@ -1,10 +1,12 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://ddcp1dfjh6ai0"]
 
+[ext_resource type="Material" uid="uid://3vd3beopoa0" path="res://assets/models/XRay.tres" id="1_0l6ob"]
 [ext_resource type="Shader" uid="uid://v31i1amh2mp1" path="res://assets/models/PixelShader.gdshader" id="1_7ho1o"]
 [ext_resource type="Texture2D" uid="uid://dumy1n0c0ugil" path="res://assets/textures/Head.png" id="2_7ho1o"]
 
 [resource]
-render_priority = 0
+render_priority = 2
+next_pass = ExtResource("1_0l6ob")
 shader = ExtResource("1_7ho1o")
 shader_parameter/Texture = ExtResource("2_7ho1o")
 shader_parameter/pixel_count = 64.0

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://jcctltul6h33" path="res://scripts/backpack.gd" id="4_3re2q"]
 [ext_resource type="Material" uid="uid://ddcp1dfjh6ai0" path="res://assets/Shader/Head.tres" id="5_8i2et"]
 [ext_resource type="Script" uid="uid://ccvne8h6vxgl3" path="res://scripts/head.gd" id="5_ffv42"]
+[ext_resource type="Material" uid="uid://3vd3beopoa0" path="res://assets/models/XRay.tres" id="5_qwgns"]
 [ext_resource type="Material" uid="uid://b4efxr56xcdr0" path="res://assets/models/Material.003.tres" id="6_gqpl7"]
 [ext_resource type="Material" uid="uid://dwrnat3u2lw8i" path="res://assets/Shader/Torso.tres" id="7_noo1q"]
 
@@ -56,11 +57,13 @@ points = PackedVector3Array(0.004885124, 0.004027596, -0.01777773, 0.004885124, 
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qu1f"]
 resource_name = "Material.006"
+render_priority = 2
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.35568032, 0.28006008, 0.26272938, 1)
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 0.0
+proximity_fade_enabled = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_p6fam"]
 _surfaces = [{
@@ -125,6 +128,7 @@ void fragment() {
 	
 	
 	ALBEDO = colorTex;
+	ALPHA = 1.0;
 	// Called for every pixel the material is visible on.
 }
 
@@ -140,7 +144,8 @@ load_path = "res://.godot/imported/backpack.png-73465c9bfc520e7bcded8925f3f55e29
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2t83d"]
 resource_local_to_scene = true
-render_priority = 0
+render_priority = 2
+next_pass = ExtResource("5_qwgns")
 shader = SubResource("Shader_5gcru")
 shader_parameter/Texture = SubResource("CompressedTexture2D_460lo")
 shader_parameter/pixel_count = 64.0
@@ -150,6 +155,7 @@ shader_parameter/replacement = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mllxw"]
 resource_name = "Backpack"
+render_priority = 2
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.46834874, 0.3213068, 0.26140818, 1)
 emission_enabled = true
@@ -891,7 +897,7 @@ collision_layer = 4
 script = ExtResource("4_3re2q")
 
 [node name="backpack" type="MeshInstance3D" parent="Backpack" unique_id=437985979]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0.002480626, -0.020439863)
 material_override = SubResource("ShaderMaterial_2t83d")
 mesh = SubResource("ArrayMesh_rbetm")
 
@@ -963,7 +969,6 @@ parameters/TimeScale/scale = 0.29999999999999716
 parameters/OneShot/active = false
 parameters/OneShot/internal_active = false
 parameters/OneShot/request = 0
-parameters/OneShot/observer = null
 parameters/Idle2Walk/blend_amount = 0.0
 
 [connection signal="picked_up" from="Head" to="." method="_on_head_picked_up"]
