@@ -449,7 +449,7 @@ _data = {
 }
 point_count = 221
 
-[sub_resource type="Animation" id="Animation_uui5l"]
+[sub_resource type="Animation" id="Animation_6nvsv"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -463,57 +463,28 @@ tracks/0/keys = {
 "update": 0,
 "values": [8.0]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../../Hack/MainCamera:fov")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [75.0]
-}
 
-[sub_resource type="Animation" id="Animation_6nvsv"]
-resource_name = "fadein"
-length = 1.89
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../Hack/MainCamera:fov")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.8333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [1.0, 75.0]
-}
-
-[sub_resource type="Animation" id="Animation_4hago"]
-resource_name = "new_animation"
-length = 4.266667
+[sub_resource type="Animation" id="Animation_tb6om"]
+resource_name = "dsa"
+length = 3.2333333
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("..:factor")
-tracks/0/interp = 2
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2.0333333, 4.3),
+"times": PackedFloat32Array(-0.033333335, 1.5966667, 3.1666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [1.0, 16.0, 1.0]
+"values": [8.0, 1.0, 8.0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_gjjcl"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sxpsc"]
 _data = {
-&"RESET": SubResource("Animation_uui5l"),
-&"fadein": SubResource("Animation_6nvsv"),
-&"new_animation": SubResource("Animation_4hago")
+&"RESET": SubResource("Animation_6nvsv"),
+&"dsa": SubResource("Animation_tb6om")
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hfxle"]
@@ -709,10 +680,27 @@ tracks/1/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_sxpsc"]
+resource_name = "start"
+length = 3.035
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Hack/MainCamera:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.9333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 75.0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hn8mj"]
 _data = {
 &"RESET": SubResource("Animation_hn8mj"),
-&"quit": SubResource("Animation_owq6t")
+&"quit": SubResource("Animation_owq6t"),
+&"start": SubResource("Animation_sxpsc")
 }
 
 [node name="Movement" type="Node3D" unique_id=1912256376]
@@ -980,10 +968,9 @@ curve = SubResource("Curve3D_00tp4")
 transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, -1.0658141e-14, 0, 0, 0.9999999, 0, 0, 0)
 curve = SubResource("Curve3D_77dp3")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Pathrenderer/Node3D" unique_id=574655353]
-libraries/ = SubResource("AnimationLibrary_gjjcl")
-autoplay = &"fadein"
-speed_scale = 0.5
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Pathrenderer/Node3D" unique_id=488285183]
+libraries/ = SubResource("AnimationLibrary_sxpsc")
+autoplay = &"dsa"
 
 [node name="grassfloorthing" type="Node3D" parent="." unique_id=1342029254]
 transform = Transform3D(2.51, 0, 0, 0, 2.51, 0, 0, 0, 2.51, -19.09493, -0.18171406, -14.31172)
@@ -1176,6 +1163,7 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Area3D2" unique_id=1707487619]
 libraries/ = SubResource("AnimationLibrary_hn8mj")
+autoplay = &"start"
 
 [node name="Plane_0032" parent="." unique_id=369243023 instance=ExtResource("27_fnwml")]
 transform = Transform3D(1.3304607, -1.4932764, 6.5273184e-08, 0, -8.742278e-08, -2, 1.4932764, 1.3304607, -5.815628e-08, 0.4513054, 0.96, -1.5414829)
