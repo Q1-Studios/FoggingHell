@@ -81,6 +81,7 @@ shadow_mesh = SubResource("ArrayMesh_uo2dd")
 [sub_resource type="BoxShape3D" id="BoxShape3D_tfswl"]
 
 [node name="FishingPole" type="RigidBody3D" unique_id=73667751]
+collision_layer = 2
 script = ExtResource("1_ke067")
 
 [node name="FishingRod" type="MeshInstance3D" parent="." unique_id=1709353500]

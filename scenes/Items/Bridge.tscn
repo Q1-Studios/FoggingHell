@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dw2ipe4ivcd5"]
 
 [ext_resource type="Material" uid="uid://co7r8vrrj8rj7" path="res://assets/tiles/plankonwater/TreeBark.tres" id="1_gu1ja"]
-[ext_resource type="Script" uid="uid://cue3ush324uit" path="res://scenes/Items/ItemScripts/bridge.gd" id="1_w1vsf"]
+[ext_resource type="Script" uid="uid://cue3ush324uit" path="res://scenes/Items/itemScripts/bridge.gd" id="1_w1vsf"]
 [ext_resource type="Material" uid="uid://dam5mg08d5rte" path="res://assets/tiles/plankonwater/LightWood.tres" id="2_w1vsf"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_o3cka"]
@@ -64,6 +64,7 @@ shadow_mesh = SubResource("ArrayMesh_o3cka")
 size = Vector3(1.0136719, 0.29785156, 1)
 
 [node name="Bridge" type="RigidBody3D" unique_id=1911478601]
+collision_layer = 2
 script = ExtResource("1_w1vsf")
 
 [node name="PlankOnWater" type="MeshInstance3D" parent="." unique_id=59095918]

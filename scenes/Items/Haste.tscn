@@ -59,6 +59,7 @@ shadow_mesh = SubResource("ArrayMesh_ol2g0")
 [sub_resource type="BoxShape3D" id="BoxShape3D_mt5bi"]
 
 [node name="Haste" type="RigidBody3D" unique_id=1461472255]
+collision_layer = 2
 script = ExtResource("1_qilxw")
 
 [node name="HastePotion" type="MeshInstance3D" parent="." unique_id=1289332758]

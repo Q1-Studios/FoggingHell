@@ -8,6 +8,7 @@
 [node name="Berry" type="Node3D" unique_id=604941637]
 
 [node name="Berry" type="RigidBody3D" parent="." unique_id=60697372]
+collision_layer = 2
 script = ExtResource("1_w8mp5")
 
 [node name="Berry" parent="Berry" unique_id=1715632361 instance=ExtResource("2_w8mp5")]

@@ -60,6 +60,7 @@ shadow_mesh = SubResource("ArrayMesh_it676")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujl0u"]
 
 [node name="WeaponWood" type="RigidBody3D" unique_id=1889699932]
+collision_layer = 2
 script = ExtResource("1_txusj")
 
 [node name="Sword" type="MeshInstance3D" parent="." unique_id=1642973981]

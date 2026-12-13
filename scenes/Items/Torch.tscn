@@ -81,6 +81,7 @@ shadow_mesh = SubResource("ArrayMesh_adp7s")
 [sub_resource type="BoxShape3D" id="BoxShape3D_owjdh"]
 
 [node name="Torch" type="RigidBody3D" unique_id=1749702696]
+collision_layer = 2
 script = ExtResource("1_fpwkm")
 
 [node name="Torch" type="MeshInstance3D" parent="." unique_id=1815695834]

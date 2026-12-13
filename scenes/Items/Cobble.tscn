@@ -8,6 +8,7 @@
 [node name="Cobble" type="Node3D" unique_id=2118480557]
 
 [node name="Cobble" type="RigidBody3D" parent="." unique_id=1373658221]
+collision_layer = 2
 script = ExtResource("1_6ld7e")
 
 [node name="Stone" parent="Cobble" unique_id=1003211204 instance=ExtResource("2_adyfw")]
