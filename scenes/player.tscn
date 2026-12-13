@@ -35,6 +35,7 @@
 [ext_resource type="AudioStream" uid="uid://60qxq36huhti" path="res://assets/sounds/damage/damage_6.wav" id="23_dt7fs"]
 [ext_resource type="AudioStream" uid="uid://badah3xpwan8c" path="res://assets/sounds/damage/damage_7.wav" id="24_wqfne"]
 [ext_resource type="AudioStream" uid="uid://dboxeo2md7byn" path="res://assets/sounds/damage/damage_8.wav" id="25_wnwbv"]
+[ext_resource type="AudioStream" uid="uid://dgqrb0jc8h4bg" path="res://assets/sounds/torch_ignite/torch_ignite.wav" id="36_jc3p3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
 radius = 1.8476563
@@ -142,4 +143,9 @@ unit_size = 8.0
 transform = Transform3D(3.333333, 0, 0, 0, 3.333333, 0, 0, 0, 3.333333, 0, 0, 0)
 stream = SubResource("AudioStreamRandomizer_4r5pv")
 volume_db = -10.0
+unit_size = 8.0
+
+[node name="TorchEquippedSFX" type="AudioStreamPlayer3D" parent="." unique_id=383305345]
+stream = ExtResource("36_jc3p3")
+volume_db = -15.0
 unit_size = 8.0

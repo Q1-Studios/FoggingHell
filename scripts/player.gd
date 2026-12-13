@@ -36,6 +36,7 @@ var hearts: int = 3
 @onready var eating_sfx: AudioStreamPlayer3D = $EatingSFX
 @onready var craft_complete_sfx: AudioStreamPlayer3D = $CraftCompleteSFX
 @onready var damage_sfx: AudioStreamPlayer3D = $DamageSFX
+@onready var torch_ignite_sfx: AudioStreamPlayer3D = $TorchEquippedSFX
 
 var healthScript:Node
 
@@ -301,3 +302,6 @@ func helperRemoveOneItem(currentInventorySlot):
 		inventory_array[currentInventorySlot] = item
 	print("new inv")
 	print_inventory_helper()
+
+func _on_torch_equipped() -> void:
+	torch_ignite_sfx.play()

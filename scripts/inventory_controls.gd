@@ -202,6 +202,8 @@ func setPlayerActiveHand() -> void:
 		print("else case player active hand is: ", player.active_hand)
 		if(scnArray[player.active_hand]!=null):
 			AddItemToHand(scnArray[player.active_hand])
+			if player.active_hand == InventoryEnums.ITEMS.TORCH:
+				player._on_torch_equipped()
 	
 	
 	
