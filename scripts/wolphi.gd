@@ -22,6 +22,8 @@ class_name Wolphi
 @onready var collision_cooldown_timer: Timer = $CollisionCooldown
 @onready var wolphi_model: WolphiModel = $Wolf
 
+@onready var growl_sfx: AudioStreamPlayer3D = $GrowlSFX
+
 enum { PATROLLING, CHASING, ATTACKING, FLEEING }
 
 var current_state = PATROLLING
@@ -119,6 +121,7 @@ func attack_player(_delta: float) -> void:
 	print("Attacking player for %s damage" % str(DAMAGE))
 	wolphi_model.start_attacking()
 	target_player.take_damage(DAMAGE)
+	growl_sfx.play()
 	attack_cooldown_timer.start(ATTACK_COOLDOWN_SEC)
 
 func flee_from_player(delta: float) -> void:
