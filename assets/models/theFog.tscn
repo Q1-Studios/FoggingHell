@@ -5,9 +5,9 @@
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ijn7a"]
 noise_type = 3
-frequency = 0.0296
-fractal_lacunarity = 1.66
-fractal_gain = 0.51
+frequency = 0.0446
+fractal_lacunarity = 1.67
+fractal_gain = 0.72
 fractal_weighted_strength = 0.3
 cellular_distance_function = 1
 cellular_jitter = 0.725
@@ -21,4 +21,4 @@ fogPillar = ExtResource("2_ijn7a")
 fog_noise_texture = SubResource("NoiseTexture3D_ijn7a")
 width = 50
 noiseIntensity = 25.0
-noiseAnimSpeed = 15.0
+noiseAnimSpeed = 10.0
