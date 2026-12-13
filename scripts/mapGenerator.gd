@@ -636,17 +636,17 @@ func placeTiles() -> void:
 	grid_map.clear()
 	var lib = grid_map.mesh_library
 	
-	var floor_id = lib.find_item_by_name("GrassBlock")
-	var safe_id = lib.find_item_by_name("GrassBlock")
+	var floor_id = lib.find_item_by_name("GrassBlockModel")
+	var safe_id = lib.find_item_by_name("GrassBlockModel")
 	var ids = {
-		Tile.WATER: lib.find_item_by_name("WaterBlock"),
-		Tile.INDESTRUCTIBLE: lib.find_item_by_name("IndestructibleStone"),
-		Tile.STONE: lib.find_item_by_name("StoneOre"),
+		Tile.WATER: lib.find_item_by_name("WaterModel"),
+		Tile.INDESTRUCTIBLE: lib.find_item_by_name("indistone"),
+		Tile.STONE: lib.find_item_by_name("stone"),
 		Tile.TREE: lib.find_item_by_name("TreeModel"),
-		Tile.BUSH: lib.find_item_by_name("BerryBUsh"),
+		Tile.BUSH: lib.find_item_by_name("berry"),
 		Tile.HEALING: lib.find_item_by_name("HealPlant"),
-		Tile.COAL: lib.find_item_by_name("CoalOre"),
-		Tile.IRON: lib.find_item_by_name("IronOre"),
+		Tile.COAL: lib.find_item_by_name("coal"),
+		Tile.IRON: lib.find_item_by_name("iron"),
 		Tile.HUT: lib.find_item_by_name("Cabin1")
 	}
 	for z in length:

@@ -12,8 +12,8 @@ func _ready() -> void:
 	var world_goal: Vector3 = level[4]
 	var blobs: Array = level[5]
 	
-	$Players/Player.position = world_start+Vector3(2, 0, 2)
-	$Players/Player2.position = world_start+Vector3(2, 0, -2)
+	$Players/Player.position = world_goal+Vector3(2, 0, 2)
+	#$Players/Player2.position = world_start+Vector3(2, 0, -2)
 	
 
 
