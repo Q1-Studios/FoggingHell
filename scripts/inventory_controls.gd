@@ -91,6 +91,7 @@ func _process(delta: float) -> void:
 	handleInvNav()
 	setInventorySpriteBetter()
 	callPlayerDropFunction()
+	callPlayerConsumeFunction()
 	pass
 
 
@@ -189,3 +190,10 @@ func callPlayerDropFunction():
 			pass
 		else:
 			player.dropSpecificItemFromInventory(currentInvPos % INV_NAV_AMOUNT)
+
+func callPlayerConsumeFunction():
+	if Input.is_action_just_pressed("%s_consume" % player.playerId):
+		if (currentInvPos % INV_NAV_AMOUNT) >= player.inventory_array.size():
+			pass
+		else:
+			player.consumeOneSpecificItemFromInventory(currentInvPos % INV_NAV_AMOUNT)

@@ -578,7 +578,6 @@ func start_game() -> void:
 		player.name = menu_player.name # crafting finds players by name
 		player.player_number = menu_player.player_number
 		player.color = menu_player.color
-		player.active_hand = InventoryEnums.ITEMS.AXE
 		player.scale = Vector3.ONE * GAME_PLAYER_SCALE
 		players_node.add_child(player)
 

@@ -2,9 +2,9 @@ extends Node3D
 class_name Map
 
 @export_category("Fog")
-@export var fog_spawnOffset_z = 20.0
+@export var fog_spawnOffset_z = 15.0
 @export var fog_spawnOffset_x = 30.0
-@export var fog_movement_speed: float = 0.5
+@export var fog_movement_speed: float = 0.7
 @export var fog_damage: float = 30.0
 @export var fog_damage_range: float = 1.0
 @export var lightning_offset_z: float = 10.0
@@ -23,6 +23,12 @@ class_name Map
 @onready var lightning_target: Marker3D = $FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Target
 
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
+const AXE_SCENE: PackedScene = preload("res://scenes/Items/Axe.tscn")
+const PICKAXE_SCENE: PackedScene = preload("res://scenes/Items/Pickaxe.tscn")
+
+const AXE_OFFSET: Vector3 = Vector3(-2, 0, -1)
+const PICKAXE_OFFSET: Vector3 = Vector3(-2, 0, 1)
+const LEVEL_TOOLS: Array[int] = [ItemEnums.ITEMS.AXE, ItemEnums.ITEMS.PICKAXE]
 
 var players: Array[CharacterBody3D]
 @export var difficulty: float = 1.0
@@ -72,6 +78,7 @@ func start_level(is_first: bool) -> void:
 	else:
 		teleportLatePlayers(world_start)
 
+	reset_tools(world_start)
 	reset_fog(world_start)
 	
 	if not is_first or not spawned_wolphies:
@@ -177,7 +184,34 @@ func teleportLatePlayers(world_start: Vector3) -> void:
 func _spawnOffset(slot: int) -> Vector3:
 	var side: float = -1.0 if slot % 2 == 0 else 1.0
 	var distance: float = 2.0 + floorf(slot / 2.0)
-	return Vector3(side * distance, 0, -2)
+	return Vector3(-2, 0, side * distance)
+
+
+
+func reset_tools(world_start: Vector3) -> void:
+	for node in find_children("*", "RigidBody3D", true, false):
+		if node is PickupItem and int(node.get_item_enum()) in LEVEL_TOOLS:
+			var parent: Node = node.get_parent()
+			var is_wrapper: bool = parent.scene_file_path == node.get_item_scene().resource_path
+			(parent if is_wrapper else node).queue_free()
+
+	for player in players:
+		var inventory: Array = player.inventory_array
+		for i in range(inventory.size() - 1, -1, -1):
+			if int(inventory[i].x) in LEVEL_TOOLS:
+				inventory.remove_at(i)
+		if int(player.active_hand) in LEVEL_TOOLS:
+			player.active_hand = ItemEnums.ITEMS.EMPTY
+
+	_spawn_item_at(AXE_SCENE, world_start + AXE_OFFSET, PI/2)
+	_spawn_item_at(PICKAXE_SCENE, world_start + PICKAXE_OFFSET, PI/2)
+
+
+func _spawn_item_at(scene: PackedScene, pos: Vector3, y_rotation: float = 0.0) -> void:
+	var item: Node3D = scene.instantiate()
+	levelGenerator.add_child(item)
+	item.global_position = pos + Vector3.UP * 0.6
+	item.rotation.y = y_rotation
 
 
 func reset_fog(world_start: Vector3) -> void:
@@ -201,8 +235,11 @@ func _on_fog_movement_timer_timeout() -> void:
 	
 	
 func _esKrachtSwitchCaseIdToSceneIsShiachAberKeineZeit(itemId) -> PackedScene:
-	match itemId:
+	var id = int(itemId)
+	match id:
 		ItemEnums.ITEMS.HAMMER:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.AXE:  return preload("res://scenes/Items/Axe.tscn")
+		ItemEnums.ITEMS.PICKAXE:  return preload("res://scenes/Items/Pickaxe.tscn")
 		ItemEnums.ITEMS.FISHING_POLE:  return preload("res://scenes/Items/FishingPole.tscn")
 		ItemEnums.ITEMS.WEAPON_WOOD:  return preload("res://scenes/Items/WeaponWood.tscn")
 		ItemEnums.ITEMS.WEAPON_IRON:  return preload("res://scenes/Items/WeaponIron.tscn")
@@ -212,6 +249,7 @@ func _esKrachtSwitchCaseIdToSceneIsShiachAberKeineZeit(itemId) -> PackedScene:
 		ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Heal.tscn")
 		ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Haste.tscn")
 		_: return preload("res://scenes/Items/Plank.tscn")
+
 
 
 func _on_do_the_zeus_timeout() -> void:
