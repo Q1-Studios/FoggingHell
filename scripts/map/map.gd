@@ -21,6 +21,7 @@ class_name Map
 @onready var do_the_zeus: Timer = $DoTheZeus
 @onready var lightning_origin: Marker3D = $FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Origin
 @onready var lightning_target: Marker3D = $FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Target
+@onready var lightning_sfx: AudioStreamPlayer3D = $FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Target/LightningSFX
 
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 const AXE_SCENE: PackedScene = preload("res://scenes/Items/Axe.tscn")
@@ -229,6 +230,7 @@ func place_lightning() -> void:
 	
 	lightning_origin.global_position = Vector3(lightning_x, lightning_origin.global_position.y, lightning_z)
 	lightning_target.global_position = Vector3(lightning_x, lightning_target.global_position.y, lightning_z)
+	lightning_sfx.play()
 
 func _on_fog_movement_timer_timeout() -> void:
 	the_fog.global_position.z += fog_movement_speed

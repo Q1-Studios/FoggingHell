@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://3o6dh88un3n" path="res://scenes/mainCamera.tscn" id="4_2klcf"]
 [ext_resource type="AudioStream" uid="uid://w32mn20o1rg2" path="res://assets/music/main_theme.ogg" id="6_2lpho"]
 [ext_resource type="PackedScene" uid="uid://dk63ruiddeqe5" path="res://scenes/fogTest.tscn" id="7_nakos"]
-[ext_resource type="AudioStream" uid="uid://dyp0ptnfsn7bi" path="res://assets/sounds/storm_loop.ogg" id="8_jh32y"]
+[ext_resource type="AudioStream" uid="uid://dyp0ptnfsn7bi" path="res://assets/sounds/storm_loop/storm_loop.ogg" id="8_jh32y"]
 [ext_resource type="PackedScene" uid="uid://7v0ho3fmogl7" path="res://assets/tiles/cliffs/LowerCliff1.glb" id="9_be0no"]
 [ext_resource type="Script" uid="uid://bbdwbfa2363jf" path="res://scripts/pathrenderer.gd" id="9_mo32q"]
 [ext_resource type="Script" uid="uid://cmm2u7vuvqnv4" path="res://scripts/boltgen.gd" id="10_6k6j1"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://kgnip53jj18u" path="res://assets/models/testmarker.tscn" id="12_sq6bu"]
 [ext_resource type="PackedScene" uid="uid://ds0lvsxi28oj8" path="res://assets/models/oaschwuerfl.tscn" id="13_4b7dj"]
 [ext_resource type="Material" uid="uid://dm4mur32dghib" path="res://assets/tiles/cliffs/IndestructibleStone.tres" id="13_gw3fx"]
+[ext_resource type="AudioStream" uid="uid://jhkqo6p8x21l" path="res://assets/sounds/lightning/lightning.wav" id="13_mo32q"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_sblvu"]
 geometry_parsed_geometry_type = 1
@@ -170,6 +171,11 @@ gizmo_extents = 4.78
 [node name="MeshInstance3D" type="MeshInstance3D" parent="FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Target" unique_id=315929532]
 visible = false
 mesh = SubResource("BoxMesh_n1psn")
+
+[node name="LightningSFX" type="AudioStreamPlayer3D" parent="FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Target" unique_id=1918223581]
+stream = ExtResource("13_mo32q")
+volume_db = -15.0
+unit_size = 8.0
 
 [node name="Elements" type="Node3D" parent="FogTest/LIGHTNINGSPAWNER/Pathrenderer" unique_id=1824671705]
 
