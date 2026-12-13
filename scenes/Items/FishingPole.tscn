@@ -85,7 +85,7 @@ collision_layer = 2
 script = ExtResource("1_ke067")
 
 [node name="FishingRod" type="MeshInstance3D" parent="." unique_id=1709353500]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.498827, 0)
+transform = Transform3D(-0.03526286, 0.017786205, 0.29738894, 0.18875462, 0.23302445, 0.008444848, -0.23049563, 0.18810438, -0.03858112, 0, -0.498827, 0)
 mesh = SubResource("ArrayMesh_r1eyd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2091066075]

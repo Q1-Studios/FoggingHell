@@ -2,6 +2,7 @@
 
 [resource]
 resource_name = "Material"
+render_priority = 2
 cull_mode = 2
 albedo_color = Color(0, 0.65368634, 0.90633965, 1)
 roughness = 0.5

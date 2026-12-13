@@ -85,7 +85,7 @@ collision_layer = 2
 script = ExtResource("1_fpwkm")
 
 [node name="Torch" type="MeshInstance3D" parent="." unique_id=1815695834]
-transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, -0.50718176, 0)
+transform = Transform3D(-0.014276777, 0.22244926, -0.33213323, 0, 0.332345, 0.2225911, 0.39974514, 0.00794471, -0.0118620405, 0, -0.50718176, 0)
 mesh = SubResource("ArrayMesh_2gf3v")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=672204387]

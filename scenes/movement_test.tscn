@@ -84,6 +84,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6717606, 0.5766276, -26.34
 
 [node name="Torch" parent="." unique_id=1749702696 instance=ExtResource("1_gdjh5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3887825, 0.89475304, -25.235498)
+collision_layer = 1
 
 [node name="WeaponIron" parent="." unique_id=1601879482 instance=ExtResource("9_hpsmh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.128527, 0.6648995, -22.102346)
+collision_layer = 1

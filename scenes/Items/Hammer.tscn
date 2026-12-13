@@ -12,7 +12,7 @@ collision_layer = 2
 script = ExtResource("1_5x4ly")
 
 [node name="Hammer2" parent="Hammer" unique_id=1803953033 instance=ExtResource("2_5x4ly")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.40276915, 0)
+transform = Transform3D(0.16594498, 0.24986707, 0.005355549, -0.24990688, 0.16597144, 0, -0.0029628873, -0.0044613, 0.29995215, 0, -0.40276915, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hammer" unique_id=744589434]
 shape = SubResource("BoxShape3D_1kxkh")

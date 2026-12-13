@@ -71,7 +71,7 @@ var player:Player
 
 
 @onready var scnArray = []
-var activeItem:PackedScene
+var activeItem:Node3D
 func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(emptySprite)
 	spriteArray.append(woodSprite)
@@ -189,6 +189,7 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 			invSlotThreeSelect.visible = true
 
 func setPlayerActiveHand() -> void:
+	RemoveItemFromHand()
 	if player.inventory_array.size() == 0:
 		player.active_hand = InventoryEnums.ITEMS.EMPTY
 		print("player active hand is: ", player.active_hand)
@@ -201,7 +202,7 @@ func setPlayerActiveHand() -> void:
 		player.active_hand = player.inventory_array[currentInvPos % INV_NAV_AMOUNT].x
 		print("else case player active hand is: ", player.active_hand)
 		if(scnArray[player.active_hand]!=null):
-			AddItemToHand(scnArray[currentInvPos % INV_NAV_AMOUNT])
+			AddItemToHand(scnArray[player.active_hand])
 	
 	
 	
@@ -222,6 +223,7 @@ func setPlayer(passedPlayer) -> void:
 
 
 func setInventorySpriteBetter() -> void:
+	#
 	var invSize = player.inventory_array.size()
 	if invSize == 1:
 		var itemOneId = int(player.inventory_array[0].x)
@@ -254,13 +256,17 @@ func setInventorySpriteBetter() -> void:
 
 
 
-func AddItemToHand(Item)->void:
-	if activeItem != null: 
-		activeItem.free()
+func AddItemToHand(Item) -> void:
+	RemoveItemFromHand()
 	if Item != null:
 		var it = load(Item).instantiate()
-		player.player_model.get_child(1).get_child(2).add_child(it)
-		
+		activeItem = it
+		player.player_model.get_child(1).get_child(2).add_child(activeItem)
+
+func RemoveItemFromHand()->void:
+	if is_instance_valid(activeItem):
+		activeItem.queue_free()
+		activeItem = null
 func callPlayerDropFunction():
 	if Input.is_action_just_pressed("%s_drop" % player.playerId):
 		if (currentInvPos % INV_NAV_AMOUNT) >= player.inventory_array.size():

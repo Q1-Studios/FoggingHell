@@ -12,7 +12,7 @@ collision_layer = 2
 script = ExtResource("1_1pbj5")
 
 [node name="Pickaxe2" parent="Pickaxe" unique_id=691150549 instance=ExtResource("2_vm60q")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.28301513, 0)
+transform = Transform3D(0.25970107, 0.14980218, -0.0107079325, -0.1498977, 0.25986665, 1.1853214e-07, 0.009275508, 0.005350212, 0.29980883, 0, -0.28301513, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pickaxe" unique_id=744589434]
 shape = SubResource("BoxShape3D_1kxkh")
