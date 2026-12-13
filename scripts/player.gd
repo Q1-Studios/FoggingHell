@@ -213,9 +213,11 @@ func removeSpecificVector(duplicateInv, item) -> int:
 
 func dropSpecificItemFromInventory(inventorySlot) -> void:
 	var poppedVector = inventory_array.pop_at(inventorySlot)
+	print(poppedVector.x)
 	for iteration in range(poppedVector.y):
-		# needs to call the spawning mechanism in interactible.spawnItem(itemScene)
-		pass
+		var signalVector = [poppedVector.x, 1.0, name]
+		emit_signal("pleaseSpawnCraftedItem", signalVector)
+
 	
 func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
 	var item = inventory_array[inventorySlot]

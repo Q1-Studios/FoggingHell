@@ -78,6 +78,7 @@ func _ready() -> void:
 	selectArray.append(invSlotOneSelect)
 	selectArray.append(invSlotTwoSelect)
 	selectArray.append(invSlotThreeSelect)
+	
 	iterateDisableVis()
 	invSlotOneSelect.visible = true
 	needToLearnCleanWayToDoThis()
@@ -87,7 +88,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	handleInvNav()
-	tester()
+	setInventorySpriteBetter()
+	callPlayerDropFunction()
 	pass
 
 
@@ -97,15 +99,14 @@ func handleInvNav() -> void:
 		currentInvPos += 1
 		toggleSlateWheelVis(currentInvPos)
 		
-		#setPlayerActiveHand()
+		setPlayerActiveHand()
 		
 	if Input.is_action_just_pressed("decreaseInvNav"):
 		iterateDisableVis()
 		currentInvPos -= 1
 		toggleSlateWheelVis(currentInvPos)
 		
-	#setInventorySprites()
-		#setPlayerActiveHand()
+		setPlayerActiveHand()
 
 func iterateDisableVis() -> void:
 	for item in selectArray:
@@ -116,15 +117,30 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 	match currentWheelPos % INV_NAV_AMOUNT:
 		0:
 			invSlotOneSelect.visible = true
+			invSlotTwoSelect.visible = false
+			invSlotThreeSelect.visible = false
 		1:
+			invSlotTwoSelect.visible = false
 			invSlotTwoSelect.visible = true
+			invSlotThreeSelect.visible = false
 		2:
+			invSlotThreeSelect.visible = false
+			invSlotTwoSelect.visible = false
 			invSlotThreeSelect.visible = true
 
 func setPlayerActiveHand() -> void:
 	if player.inventory_array.size() == 0:
-		player.active_hand == InventoryEnums.ITEMS.EMPTY
-	player.active_hand = player.inventory_array[currentInvPos % INV_NAV_AMOUNT].x
+		player.active_hand = InventoryEnums.ITEMS.EMPTY
+		print("player active hand is: ", player.active_hand)
+		return
+	elif (currentInvPos % INV_NAV_AMOUNT) >= player.inventory_array.size():
+		player.active_hand = InventoryEnums.ITEMS.EMPTY
+		print("player active hand is: ", player.active_hand)
+		return
+	else:
+		player.active_hand = player.inventory_array[currentInvPos % INV_NAV_AMOUNT].x
+		print("else case player active hand is: ", player.active_hand)
+	
 	
 	
 func setPlayer(passedPlayer) -> void:
@@ -143,7 +159,7 @@ func setInventorySprites() -> void:
 			invSlotThreeItem.texture = load(spriteArray[itemThreeId])
 
 
-func tester() -> void:
+func setInventorySpriteBetter() -> void:
 	var invSize = player.inventory_array.size()
 	if invSize == 1:
 		var itemOneId = int(player.inventory_array[0].x)
@@ -163,3 +179,12 @@ func tester() -> void:
 		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
 		var itemThreeId = int(player.inventory_array[2].x)
 		invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+
+
+
+func callPlayerDropFunction():
+	if Input.is_action_just_pressed("drop"):
+		if (currentInvPos % INV_NAV_AMOUNT) >= player.inventory_array.size():
+			pass
+		else:
+			player.dropSpecificItemFromInventory(currentInvPos % INV_NAV_AMOUNT)
