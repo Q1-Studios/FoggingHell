@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://duu36qamtggli" path="res://scripts/theFog.gd" id="4_uui5l"]
 [ext_resource type="PackedScene" uid="uid://ds8acbt1hit0c" path="res://assets/models/FogPillar.tscn" id="5_4hago"]
 [ext_resource type="PackedScene" uid="uid://oedttxc3qo0l" path="res://scenes/PlayerChar.tscn" id="5_5diu1"]
-[ext_resource type="AudioStream" uid="uid://cwak3u35i3e1w" path="res://assets/sounds/walking_loop.ogg" id="6_c50wd"]
+[ext_resource type="AudioStream" uid="uid://cwak3u35i3e1w" path="res://assets/sounds/walking/walking_loop.ogg" id="6_c50wd"]
 [ext_resource type="Script" uid="uid://dux7k14p0gcwe" path="res://scripts/playerCamera.gd" id="7_bj6dx"]
 [ext_resource type="Script" uid="uid://bbdwbfa2363jf" path="res://scripts/pathrenderer.gd" id="9_wf3n4"]
 [ext_resource type="Material" uid="uid://0nov43he8b2y" path="res://assets/tiles/cabin3/LightWood.tres" id="10_kcrt3"]
@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://bwshssmqqy8lp" path="res://assets/mainmenu/Plane_004.glb" id="28_bj6dx"]
 [ext_resource type="PackedScene" uid="uid://vgna67hbm4wu" path="res://assets/mainmenu/Plane_005.glb" id="29_dsjw7"]
 [ext_resource type="PackedScene" uid="uid://dqctypfkmbrue" path="res://scenes/dummyscene.tscn" id="29_hn8mj"]
+[ext_resource type="AudioStream" uid="uid://ciygg3t030pj8" path="res://assets/sounds/readying/readying.wav" id="30_6nvsv"]
 [ext_resource type="PackedScene" uid="uid://b8r5ni4ho5n3f" path="res://assets/mainmenu/Plane_006.glb" id="30_altoc"]
 [ext_resource type="PackedScene" uid="uid://cfdahiqnhul7h" path="res://assets/mainmenu/Plane_007.glb" id="31_owq6t"]
 [ext_resource type="PackedScene" uid="uid://dm6fcguutb67n" path="res://assets/mainmenu/Plane_008.glb" id="32_hn8mj"]
@@ -545,6 +546,8 @@ script/source = "extends Area3D
 @export var lvl: PackedScene
 @export var progressbarspeed:float = 0.0
 
+@onready var readying_sfx: AudioStreamPlayer = $ReadyingSFX
+
 const PLAYER_SCENE: PackedScene = preload(\"res://scenes/player.tscn\")
 const GAME_PLAYER_SCALE: float = 0.2
 
@@ -557,9 +560,14 @@ func _process(delta: float) -> void:
 	if players_on_block.is_empty():
 		$SubViewport/Label.text = \"Stand here to start game :)\"
 		$SubViewport/ProgressBar.value -= delta*progressbarspeed
+		readying_sfx.stop()
+		readying_sfx.volume_db = -15
 	else:
 		$SubViewport/Label.text = \"Ready... \" + str(players_on_block.size()) + \"/\" + str(total_players) + \" Players\"
 		$SubViewport/ProgressBar.value += delta*progressbarspeed
+		if not readying_sfx.playing:
+			readying_sfx.play()
+			readying_sfx.volume_db += delta * progressbarspeed / 5
 	if $SubViewport/ProgressBar.value >= 100.0:
 		set_process(false)
 		start_game()
@@ -1138,6 +1146,10 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 show_percentage = false
+
+[node name="ReadyingSFX" type="AudioStreamPlayer" parent="Area3D" unique_id=844850283]
+stream = ExtResource("30_6nvsv")
+volume_db = -10.0
 
 [node name="Area3D2" type="Area3D" parent="." unique_id=2139277446]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -7.585, -0.029707849, -13.532095)
