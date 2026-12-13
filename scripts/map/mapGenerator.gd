@@ -459,7 +459,7 @@ func _clearSpawnArea() -> void:
 		for x in width:
 			if _isNearSpawn(x, z, hut_size/2):
 				grid[_getid(x, z)] = Tile.HUT
-			elif _isNearSpawn(x, z, hut_size/2+1):
+			elif _isNearSpawn(x, z, hut_size/2+3):
 				grid[_getid(x, z)] = Tile.FLOOR
 
 

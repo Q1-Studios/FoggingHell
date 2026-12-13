@@ -22,6 +22,7 @@ signal pleaseSpawnCraftedItem(itemVetor: Array)
 @export var endurance_decline: float = 20.0
 @export var endurance_increase: float = 5.0
 @export var regain_endurance_cooldown_sec: float = 1.0
+var hearts: int = 3
 
 @onready var rotation_body = $Rotation
 @onready var childRayCast = $Rotation/PlayerRaycast
@@ -117,12 +118,33 @@ func is_sprinting() -> bool:
 	return Input.is_action_pressed("%s_sprint" % playerId)
 func heal(heal:int)-> void: 
 	update_health(+heal)
-	if((floor(health)%3)==0): 
+	
+	if health > base_health/3*2 and hearts < 3:
 		healthScript.AddHealth()
+		hearts += 1
+	if health > base_health/3 and hearts < 2:
+		healthScript.AddHealth()
+		hearts += 1
+	if health > 0 and hearts < 1:
+		healthScript.AddHealth()
+		hearts += 1
+		
+	#if((int(floor(health))%3)==0): 
+		#healthScript.AddHealth()
 func take_damage(dmg: float) -> void:
 	update_health(-dmg)
-	if((floor(health)%3)==0): 
+	if health < base_health/3*2 and hearts > 2:
 		healthScript.RemoveHealth()
+		hearts -= 1
+	if health < base_health/3 and hearts > 1:
+		healthScript.RemoveHealth()
+		hearts -= 1
+	if health <= 0 and hearts > 0:
+		healthScript.RemoveHealth()
+		hearts -= 1
+		
+	#if((int(floor(health))%3)==0): 
+		
 	if is_downed():
 		crumble_under_the_pressure()
 		
