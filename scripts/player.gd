@@ -12,8 +12,8 @@ signal pleaseSpawnCraftedItem(itemVetor: Vector2)
 @export var color: Color;
 
 @export_category("Movement")
-@export var movement_speed: float = 8.0
-@export var sprint_multiplier: float = 2.0
+@export var movement_speed: float = 4.0
+@export var sprint_multiplier: float = 1.5
 @export var rotation_speed: float = TAU * 2
 
 @export_category("Health")

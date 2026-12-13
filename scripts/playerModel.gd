@@ -22,7 +22,7 @@ func _ready() -> void:
 		if not child is RigidBody3D:
 			continue
 		var pieces: RigidBody3D = child as RigidBody3D
-		pieces.gravity_scale = 2.0
+		pieces.gravity_scale = 1.0
 	
 func start_attacking() -> void:
 	animation_tree[ATTACK_REQUEST_PARAMETER] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE

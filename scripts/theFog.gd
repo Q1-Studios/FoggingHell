@@ -1,5 +1,6 @@
 @tool
-extends Node3D
+class_name TheFog extends Node3D
+
 
 @export var fogPillar: PackedScene
 @export var fog_noise_texture: NoiseTexture3D
