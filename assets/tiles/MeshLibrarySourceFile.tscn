@@ -33,6 +33,9 @@ size = Vector3(1.0349984, 1.4133664, 1.0190964)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ag5q2"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hi2if"]
+size = Vector3(0.5732422, 0.84054667, 0.7643204)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_2f4ad"]
 size = Vector3(0.8280144, 1.5923386, 0.82801056)
 
@@ -120,6 +123,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22.5)
 
 [node name="HealPlant" parent="." unique_id=906408246 instance=ExtResource("8_2f4ad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.5)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HealPlant/HealPlant" parent_id_path=PackedInt32Array(906408246, 1053564665) index="0" unique_id=1602157531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01436615, 0.39226782, -0.0012016296)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HealPlant/HealPlant/StaticBody3D" unique_id=420329566]
+shape = SubResource("BoxShape3D_hi2if")
 
 [node name="IndestructibleStone" parent="." unique_id=1267634120 instance=ExtResource("9_kpge6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26.5)
