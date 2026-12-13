@@ -2,30 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://bkhkua5yv7l3j" path="res://assets/tiles/ironore/IronOre.glb" id="1_senda"]
 [ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="2_kqcac"]
-[ext_resource type="AudioStream" uid="uid://bc7f5dkn7mcxu" path="res://assets/sounds/rock_chop/rock_chop_1.wav" id="3_tb3hl"]
-[ext_resource type="AudioStream" uid="uid://dt06pdvrcytoy" path="res://assets/sounds/rock_chop/rock_chop_2.wav" id="4_cnqvd"]
-[ext_resource type="AudioStream" uid="uid://4i88cemlwuso" path="res://assets/sounds/rock_chop/rock_chop_3.wav" id="5_tx3p3"]
-[ext_resource type="AudioStream" uid="uid://ct7ml21rej035" path="res://assets/sounds/rock_chop/rock_chop_4.wav" id="6_c1ggf"]
-[ext_resource type="AudioStream" uid="uid://b7b1gs0p5htpm" path="res://assets/sounds/rock_chop/rock_chop_5.wav" id="7_kbruk"]
-[ext_resource type="AudioStream" uid="uid://chr68admbk0si" path="res://assets/sounds/rock_chop/rock_chop_6.wav" id="8_uut6n"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_326jk"]
 size = Vector3(0.9834639, 1.8802639, 0.9983196)
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5whpq"]
-streams_count = 6
-stream_0/stream = ExtResource("3_tb3hl")
-stream_1/stream = ExtResource("4_cnqvd")
-stream_2/stream = ExtResource("5_tx3p3")
-stream_3/stream = ExtResource("6_c1ggf")
-stream_4/stream = ExtResource("7_kbruk")
-stream_5/stream = ExtResource("8_uut6n")
 
 [node name="Iron" type="Node3D" unique_id=1055253013]
 
 [node name="IronOre" parent="." unique_id=650051862 instance=ExtResource("1_senda")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="IronOre/iron" parent_id_path=PackedInt32Array(650051862, 23584189) index="0" unique_id=963167562]
+[node name="StaticBody3D" type="StaticBody3D" parent="IronOre/iron" parent_id_path=PackedInt32Array(650051862, 508064530) index="0" unique_id=963167562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040287197, 0.5609356, -0.006009102)
 script = ExtResource("2_kqcac")
 
@@ -33,10 +18,5 @@ script = ExtResource("2_kqcac")
 shape = SubResource("BoxShape3D_326jk")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="IronOre/iron/StaticBody3D/CollisionShape3D" unique_id=410025592]
-
-[node name="ChopSFX" type="AudioStreamPlayer3D" parent="IronOre/iron/StaticBody3D" unique_id=1719588451]
-stream = SubResource("AudioStreamRandomizer_5whpq")
-volume_db = -15.0
-unit_size = 8.0
 
 [editable path="IronOre"]

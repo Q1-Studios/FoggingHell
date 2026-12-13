@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bmxfn8tu8tl5g"]
+
+[ext_resource type="Script" uid="uid://dwa5jpydpvbpj" path="res://scripts/audio_remnant.gd" id="1_11oml"]
+[ext_resource type="AudioStream" uid="uid://bc7f5dkn7mcxu" path="res://assets/sounds/rock_chop/rock_chop_1.wav" id="2_t4hxp"]
+[ext_resource type="AudioStream" uid="uid://dt06pdvrcytoy" path="res://assets/sounds/rock_chop/rock_chop_2.wav" id="3_jem6j"]
+[ext_resource type="AudioStream" uid="uid://4i88cemlwuso" path="res://assets/sounds/rock_chop/rock_chop_3.wav" id="4_g4m6m"]
+[ext_resource type="AudioStream" uid="uid://ct7ml21rej035" path="res://assets/sounds/rock_chop/rock_chop_4.wav" id="5_sjeuo"]
+[ext_resource type="AudioStream" uid="uid://b7b1gs0p5htpm" path="res://assets/sounds/rock_chop/rock_chop_5.wav" id="6_es47d"]
+[ext_resource type="AudioStream" uid="uid://chr68admbk0si" path="res://assets/sounds/rock_chop/rock_chop_6.wav" id="7_blvk2"]
+[ext_resource type="AudioStream" uid="uid://bvc3pju8vhho1" path="res://assets/sounds/tree_chop/tree_chop_1.wav" id="8_fjxi4"]
+[ext_resource type="AudioStream" uid="uid://54tbl4qj7sof" path="res://assets/sounds/tree_chop/tree_chop_2.wav" id="9_5fcfr"]
+[ext_resource type="AudioStream" uid="uid://cn4i1web8412s" path="res://assets/sounds/tree_chop/tree_chop_3.wav" id="10_t61en"]
+[ext_resource type="AudioStream" uid="uid://hogr24en2325" path="res://assets/sounds/tree_chop/tree_chop_4.wav" id="11_vlr1a"]
+[ext_resource type="AudioStream" uid="uid://uep5s5nq40gj" path="res://assets/sounds/tree_chop/tree_chop_5.wav" id="12_f5hy5"]
+[ext_resource type="AudioStream" uid="uid://bdwe8ti1rw0n8" path="res://assets/sounds/weed_harvest/weed_harvest_1.wav" id="13_nhcap"]
+[ext_resource type="AudioStream" uid="uid://bh5p58oxhmycm" path="res://assets/sounds/weed_harvest/weed_harvest_2.wav" id="14_b4hh1"]
+[ext_resource type="AudioStream" uid="uid://c4akek3jqmsx7" path="res://assets/sounds/weed_harvest/weed_harvest_3.wav" id="15_mu5u1"]
+[ext_resource type="AudioStream" uid="uid://c5xdk0kvgjgnb" path="res://assets/sounds/weed_harvest/weed_harvest_4.wav" id="16_ttyky"]
+[ext_resource type="AudioStream" uid="uid://jgr1opiibrpt" path="res://assets/sounds/wood_build/wood_build_1.wav" id="17_fjxi4"]
+[ext_resource type="AudioStream" uid="uid://dgtfhqyx237el" path="res://assets/sounds/wood_build/wood_build_2.wav" id="18_5fcfr"]
+[ext_resource type="AudioStream" uid="uid://bm1rhraglhbrh" path="res://assets/sounds/wood_build/wood_build_3.wav" id="19_t61en"]
+[ext_resource type="AudioStream" uid="uid://bg1mcbjhpw31" path="res://assets/sounds/wood_build/wood_build_4.wav" id="20_vlr1a"]
+[ext_resource type="AudioStream" uid="uid://c1w0makftxd3o" path="res://assets/sounds/wood_build/wood_build_5.wav" id="21_f5hy5"]
+[ext_resource type="AudioStream" uid="uid://1oy84auqlcvl" path="res://assets/sounds/wood_build/wood_build_6.wav" id="22_nhcap"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8k66v"]
+streams_count = 6
+stream_0/stream = ExtResource("2_t4hxp")
+stream_1/stream = ExtResource("3_jem6j")
+stream_2/stream = ExtResource("4_g4m6m")
+stream_3/stream = ExtResource("5_sjeuo")
+stream_4/stream = ExtResource("6_es47d")
+stream_5/stream = ExtResource("7_blvk2")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_316ki"]
+streams_count = 5
+stream_0/stream = ExtResource("8_fjxi4")
+stream_1/stream = ExtResource("9_5fcfr")
+stream_2/stream = ExtResource("10_t61en")
+stream_3/stream = ExtResource("11_vlr1a")
+stream_4/stream = ExtResource("12_f5hy5")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dv1gt"]
+streams_count = 4
+stream_0/stream = ExtResource("13_nhcap")
+stream_1/stream = ExtResource("14_b4hh1")
+stream_2/stream = ExtResource("15_mu5u1")
+stream_3/stream = ExtResource("16_ttyky")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_b4hh1"]
+streams_count = 6
+stream_0/stream = ExtResource("17_fjxi4")
+stream_1/stream = ExtResource("18_5fcfr")
+stream_2/stream = ExtResource("19_t61en")
+stream_3/stream = ExtResource("20_vlr1a")
+stream_4/stream = ExtResource("21_f5hy5")
+stream_5/stream = ExtResource("22_nhcap")
+
+[node name="AudioRemnant3D" type="Node3D" unique_id=291233633 node_paths=PackedStringArray("mine_rock_sfx", "chop_tree_sfx", "harvest_plant_sfx", "build_bridge_sfx")]
+script = ExtResource("1_11oml")
+mine_rock_sfx = NodePath("MineRockSFX")
+chop_tree_sfx = NodePath("ChopTreeSFX")
+harvest_plant_sfx = NodePath("HarvestPlantSFX")
+build_bridge_sfx = NodePath("BuildBridgeSFX")
+
+[node name="MineRockSFX" type="AudioStreamPlayer3D" parent="." unique_id=1679154872]
+stream = SubResource("AudioStreamRandomizer_8k66v")
+volume_db = -15.0
+unit_size = 8.0
+
+[node name="ChopTreeSFX" type="AudioStreamPlayer3D" parent="." unique_id=1687157167]
+stream = SubResource("AudioStreamRandomizer_316ki")
+volume_db = -15.0
+unit_size = 8.0
+
+[node name="HarvestPlantSFX" type="AudioStreamPlayer3D" parent="." unique_id=1255784828]
+stream = SubResource("AudioStreamRandomizer_dv1gt")
+volume_db = -15.0
+unit_size = 8.0
+
+[node name="BuildBridgeSFX" type="AudioStreamPlayer3D" parent="." unique_id=441983543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40805542, 0)
+stream = SubResource("AudioStreamRandomizer_b4hh1")
+volume_db = -15.0
+unit_size = 8.0

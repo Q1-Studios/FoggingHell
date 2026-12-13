@@ -2,20 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://cm58apebmjltf" path="res://assets/tiles/healplant/HealPlant.glb" id="1_434yg"]
 [ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scenes/Tiles/TileScripts/berry_bush.gd" id="2_r7sg3"]
-[ext_resource type="AudioStream" uid="uid://bdwe8ti1rw0n8" path="res://assets/sounds/weed_harvest/weed_harvest_1.wav" id="3_7turm"]
-[ext_resource type="AudioStream" uid="uid://bh5p58oxhmycm" path="res://assets/sounds/weed_harvest/weed_harvest_2.wav" id="4_qikm5"]
-[ext_resource type="AudioStream" uid="uid://c4akek3jqmsx7" path="res://assets/sounds/weed_harvest/weed_harvest_3.wav" id="5_l1teo"]
-[ext_resource type="AudioStream" uid="uid://c5xdk0kvgjgnb" path="res://assets/sounds/weed_harvest/weed_harvest_4.wav" id="6_dvwhd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_06kps"]
 size = Vector3(0.5732422, 0.84054667, 0.7643204)
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tmjgc"]
-streams_count = 4
-stream_0/stream = ExtResource("3_7turm")
-stream_1/stream = ExtResource("4_qikm5")
-stream_2/stream = ExtResource("5_l1teo")
-stream_3/stream = ExtResource("6_dvwhd")
 
 [node name="HealPlant" type="Node3D" unique_id=459414244]
 
@@ -27,10 +16,5 @@ script = ExtResource("2_r7sg3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealPlant/HealPlant/StaticBody3D" unique_id=1784852192]
 shape = SubResource("BoxShape3D_06kps")
-
-[node name="HarvestSFX" type="AudioStreamPlayer3D" parent="HealPlant/HealPlant/StaticBody3D" unique_id=1247098443]
-stream = SubResource("AudioStreamRandomizer_tmjgc")
-volume_db = -15.0
-unit_size = 8.0
 
 [editable path="HealPlant"]

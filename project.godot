@@ -21,6 +21,7 @@ boot_splash/minimum_display_time=2500
 
 InventoryEnums="*uid://cpnaq82nbp6ft"
 RecipeDictionary="*uid://cerw2k8lbw1nc"
+AudioRemnantSpawner="*uid://bs3bjhcafhv5l"
 
 [display]
 

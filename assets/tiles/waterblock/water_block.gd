@@ -4,14 +4,13 @@ class_name Water
 @export var bridgeScene: PackedScene = preload("res://scenes/Tiles/Bridge.tscn")
 
 @onready var fishing_sfx: AudioStreamPlayer3D = $FishingSFX
-@onready var build_bridge_sfx: AudioStreamPlayer3D = $BuildBridgeSFX
 
 func place_bridge() -> void:
 	var tileRoot = get_parent().get_parent().get_parent()
 	var interactibleScene = tileRoot.get_parent()
 	var item = bridgeScene.instantiate()
 	interactibleScene.add_child(item)
-	build_bridge_sfx.play()
+	AudioRemnantSpawner.play_audio(AudioRemnant.SFX.BUILD_BRIDGE, position)
 	item.global_position = tileRoot.global_position
 	queue_free()
 

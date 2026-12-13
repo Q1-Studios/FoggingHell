@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bs3bjhcafhv5l"]
+
+[ext_resource type="Script" uid="uid://tfldnlh6aunp" path="res://scripts/globals/audio_remnant_spawner.gd" id="1_do082"]
+[ext_resource type="PackedScene" uid="uid://bmxfn8tu8tl5g" path="res://scenes/audio_remnant.tscn" id="2_fwx6w"]
+
+[node name="AudioRemnantSpawner" type="Node" unique_id=893852773]
+script = ExtResource("1_do082")
+audio_remnant_scene = ExtResource("2_fwx6w")
