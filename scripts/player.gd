@@ -93,6 +93,7 @@ func move_player(delta: float) -> void:
 		player_model.set_movement_speed(relative_velocity)
 	else:
 		player_model.set_movement_speed(0)
+		walking_sfx.stop()
 
 	# Rotation
 	if horizontal_velocity > 0:
