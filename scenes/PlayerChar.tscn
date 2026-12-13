@@ -105,6 +105,7 @@ points = PackedVector3Array(-0.0042254045, -0.0011375761, -0.026002288, -0.00515
 [sub_resource type="Shader" id="Shader_5gcru"]
 resource_local_to_scene = true
 code = "shader_type spatial;
+render_mode depth_draw_always; 
 
 uniform sampler2D Texture:source_color,filter_nearest;
 uniform float pixel_count = 64.0;

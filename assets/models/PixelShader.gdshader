@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode depth_draw_always; 
 
 uniform sampler2D Texture:source_color,filter_nearest;
 uniform float pixel_count = 64.0;
@@ -17,5 +18,6 @@ void fragment() {
 	
 	
 	ALBEDO = colorTex;
+	ALPHA=1.0;
 	// Called for every pixel the material is visible on.
 }
