@@ -34,9 +34,9 @@ var player:Player
 @onready var emptySprite = "res://assets/textures/CraftingUI/tile.png"
 @onready var torchSprite = "res://assets/textures/CraftingUI/torch.png"
 @onready var weedSprite = "res://assets/textures/CraftingUI/weed.png"
-#@onready var playerHeadSprite =
-#@onready var playerTorsoSprite =
-#@onready var playerLegsSprite =
+@onready var playerHeadSprite ="res://assets/textures/CraftingUI/head-item.png"
+@onready var playerTorsoSprite ="res://assets/textures/CraftingUI/torso.png"
+@onready var playerLegsSprite ="res://assets/textures/CraftingUI/foot.png"
 
 @onready var spriteArray = []
 
@@ -52,6 +52,7 @@ func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(pickaxeSprite)
 	spriteArray.append(axeSprite)
 	spriteArray.append(hammerSprite)
+	spriteArray.append(fishingRodSprite)
 	spriteArray.append(swordWoodSprite)
 	spriteArray.append(swordIronSprite)
 	spriteArray.append(torchSprite)
@@ -59,9 +60,9 @@ func needToLearnCleanWayToDoThis() -> void:
 	spriteArray.append(reviveSprite)
 	spriteArray.append(healSprite)
 	spriteArray.append(hasteSprite)
-	#spriteArray.append(playerHeadSprite)
-	#spriteArray.append(playerTorsoSprite)
-	#spriteArray.append(playerLegsSprite)
+	spriteArray.append(playerHeadSprite)
+	spriteArray.append(playerTorsoSprite)
+	spriteArray.append(playerLegsSprite)
 	
 
 
@@ -78,6 +79,7 @@ func _ready() -> void:
 	selectArray.append(invSlotOneSelect)
 	selectArray.append(invSlotTwoSelect)
 	selectArray.append(invSlotThreeSelect)
+	
 	iterateDisableVis()
 	invSlotOneSelect.visible = true
 	needToLearnCleanWayToDoThis()
@@ -87,24 +89,25 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	handleInvNav()
-	#setInventorySprites()
+	setInventorySpriteBetter()
+	callPlayerDropFunction()
 	pass
 
 
 func handleInvNav() -> void:
-	if Input.is_action_just_pressed("increaseInvNav"):
+	if Input.is_action_just_pressed("%s_increaseInvNav" % player.playerId):
 		iterateDisableVis()
 		currentInvPos += 1
 		toggleSlateWheelVis(currentInvPos)
 		
-		#setPlayerActiveHand()
+		setPlayerActiveHand()
 		
-	if Input.is_action_just_pressed("decreaseInvNav"):
+	if Input.is_action_just_pressed("%s_decreaseInvNav" % player.playerId):
 		iterateDisableVis()
 		currentInvPos -= 1
 		toggleSlateWheelVis(currentInvPos)
-	
-		#setPlayerActiveHand()
+		
+		setPlayerActiveHand()
 
 func iterateDisableVis() -> void:
 	for item in selectArray:
@@ -115,25 +118,74 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 	match currentWheelPos % INV_NAV_AMOUNT:
 		0:
 			invSlotOneSelect.visible = true
+			invSlotTwoSelect.visible = false
+			invSlotThreeSelect.visible = false
 		1:
+			invSlotTwoSelect.visible = false
 			invSlotTwoSelect.visible = true
+			invSlotThreeSelect.visible = false
 		2:
+			invSlotThreeSelect.visible = false
+			invSlotTwoSelect.visible = false
 			invSlotThreeSelect.visible = true
 
 func setPlayerActiveHand() -> void:
 	if player.inventory_array.size() == 0:
-		player.active_hand == InventoryEnums.ITEMS.EMPTY
-	player.active_hand = player.inventory_array[currentInvPos % INV_NAV_AMOUNT].x
+		player.active_hand = InventoryEnums.ITEMS.EMPTY
+		print("player active hand is: ", player.active_hand)
+		return
+	elif (currentInvPos % INV_NAV_AMOUNT) >= player.inventory_array.size():
+		player.active_hand = InventoryEnums.ITEMS.EMPTY
+		print("player active hand is: ", player.active_hand)
+		return
+	else:
+		player.active_hand = player.inventory_array[currentInvPos % INV_NAV_AMOUNT].x
+		print("else case player active hand is: ", player.active_hand)
+	
 	
 	
 func setPlayer(passedPlayer) -> void:
 	player = passedPlayer
 
 func setInventorySprites() -> void:
-	var itemOneId = int(player.inventory_array[0].x)
-	var itemTwoId = int(player.inventory_array[1].x)
-	var itemThreeId = int(player.inventory_array[2].x)
-	#print(itemThreeId)
-	invSlotOneItem.texture = load(spriteArray[itemOneId])
-	invSlotTwoItem.texture = load(spriteArray[itemTwoId])
-	invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+	for i in range(player.inventory_array.size()):
+		if i == 0:
+			var itemOneId = int(player.inventory_array[0].x)
+			invSlotOneItem.texture = load(spriteArray[itemOneId])
+		elif i == 1:
+			var itemTwoId = int(player.inventory_array[1].x)
+			invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		elif i == 2:
+			var itemThreeId = int(player.inventory_array[2].x)
+			invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+
+
+func setInventorySpriteBetter() -> void:
+	var invSize = player.inventory_array.size()
+	if invSize == 1:
+		var itemOneId = int(player.inventory_array[0].x)
+		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotTwoItem.texture = load(emptySprite)
+		invSlotThreeItem.texture = load(emptySprite)
+	if invSize == 2:
+		var itemOneId = int(player.inventory_array[0].x)
+		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		var itemTwoId = int(player.inventory_array[1].x)
+		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		invSlotThreeItem.texture = load(emptySprite)
+	if invSize == 3:
+		var itemOneId = int(player.inventory_array[0].x)
+		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		var itemTwoId = int(player.inventory_array[1].x)
+		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		var itemThreeId = int(player.inventory_array[2].x)
+		invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+
+
+
+func callPlayerDropFunction():
+	if Input.is_action_just_pressed("%s_drop" % player.playerId):
+		if (currentInvPos % INV_NAV_AMOUNT) >= player.inventory_array.size():
+			pass
+		else:
+			player.dropSpecificItemFromInventory(currentInvPos % INV_NAV_AMOUNT)

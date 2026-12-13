@@ -28,37 +28,34 @@ func collision_logic() -> void:
 	
 	#print(collider)
 	
+	var hut := _find_goal_hut(collider)
+	if hut:
+		hut.repair(parentPlayer)
+		return
+	
 	if parentPlayer.active_hand == null:
 		print("active hand was null (This print is in raycast)")
 		return
 	
-	match parentPlayer.active_hand:
-		InventoryEnums.ITEMS.PICKAXE:
-			if collider is Rock:
-				(collider as Rock).damage_self(DAMAGE_AMOUNT)
-				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.STONE)
-				
-		InventoryEnums.ITEMS.AXE:
-			if collider is OurTree:
-				(collider as OurTree).damage_self(DAMAGE_AMOUNT)
-				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.WOOD)
-				
-		InventoryEnums.ITEMS.BRIDGE:
-			if collider is Water:
-				(collider as Water).place_bridge()
-				collider.queue_free()
-				
-		InventoryEnums.ITEMS.FISHING_POLE:
-				if collider is Water:
-					(collider as Water).fish_4_fish()
-					collider.queue_free()
-		_:
-			if collider is BerryBush:
-				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.BERRY)
-				(collider as BerryBush).damage_self(DAMAGE_AMOUNT)
+	if collider is Interactible:
+		collider = collider as Interactible
+		
+		var active_item = parentPlayer.active_hand;
+		if can_harvest(collider, active_item):
+			print("Start harvesting")
+			collider.damage_self(DAMAGE_AMOUNT)
+			
+		# Handle collision with water
+		if collider is Water:
+			var water = collider as Water
+			if active_item == InventoryEnums.ITEMS.BRIDGE:
+				water.place_bridge()
+			elif active_item == InventoryEnums.ITEMS.FISHING_POLE:
+				water.fish_4_fish()
 
 	if collider is PlayerHead:
 		# pick up player head
+		var player_head = collider as PlayerHead
 		print("Collected a crumbled friend")
 		var success: bool = pickupMultipleItems([
 			InventoryEnums.ITEMS.PLAYER_HEAD,
@@ -66,12 +63,29 @@ func collision_logic() -> void:
 			InventoryEnums.ITEMS.PLAYER_LEGS
 		])
 		if success: 
-			(collider as PlayerHead).pickup()
-	elif is_instance_of(collider, PickupItem):
+			player_head.pickup()
+			
+	elif collider is PickupItem:
 		var item = collider as PickupItem
-		pickupItem(item.get_item_enum())
-		item.queue_free()
-					
+		if pickupItem(item.get_item_enum()):
+			item.queue_free()
+
+func can_harvest(node: Interactible, active_item: InventoryEnums.ITEMS) -> bool:
+	return	(
+		node is BerryBush 
+		or node is Rock && active_item == InventoryEnums.ITEMS.PICKAXE
+		or node is OurTree && active_item == InventoryEnums.ITEMS.AXE	
+	)
+		
+
+func _find_goal_hut(node: Node) -> GoalHut:
+	for i in 5:
+		if node == null:
+			break
+		if node is GoalHut:
+			return node
+		node = node.get_parent()
+	return null
 
 func pickupMultipleItems(pickupEnums: Array[InventoryEnums.ITEMS]) -> bool:
 	if (playerInv.size() + pickupEnums.size()) > INVENTORY_MAX_SIZE:
@@ -87,19 +101,37 @@ func pickupItem(pickupEnum) -> bool:
 	playerInv = parentPlayer.inventory_array
 	currentInvSize = playerInv.size()
 	print("current inv size = ", currentInvSize)
+	
+	# make check whole array, return too early
 	if currentInvSize >= INVENTORY_MAX_SIZE:
+		var tempPosition = 0
+		var replacementTuple = Vector2(pickupEnum, 1.0)
+		for itemTuple in playerInv:
+			if itemTuple.x == pickupEnum:
+				if itemTuple.y < INVENTORY_MAX_STACK_SIZE:
+					print("looking at item ", itemTuple)
+					itemTuple.y = itemTuple.y + 1
+					print("updated item ", itemTuple)
+					replacementTuple = itemTuple
+					playerInv[tempPosition] = replacementTuple
+					return true
+			tempPosition += 1
 		return false
 
-	var itemTuple = Vector2(pickupEnum, 1)
+	var itemTuple = Vector2(pickupEnum, 1.0)
 	var itemTuplePos: int = 0
 	for tuple in playerInv:
-		if tuple.x == pickupEnum and tuple.y < INVENTORY_MAX_STACK_SIZE:
-			print("looking at item ", tuple)
-			tuple.y = tuple.y + 1
-			print("updated item ", tuple)
-			itemTuple = tuple
-			break
+		if tuple.x == pickupEnum:
+			if tuple.y < INVENTORY_MAX_STACK_SIZE:
+				print("looking at item ", tuple)
+				tuple.y = tuple.y + 1
+				print("updated item ", tuple)
+				itemTuple = tuple
+				playerInv[itemTuplePos] = itemTuple
+				return true
+		print("current item tuple pos ",itemTuplePos)
 		itemTuplePos = itemTuplePos + 1
-	playerInv.remove_at(itemTuplePos)
+	
 	playerInv.append(itemTuple)
 	return true
+				

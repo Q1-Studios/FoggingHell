@@ -2,12 +2,13 @@ extends Node3D
 class_name Map
 
 @export_category("Fog")
-@export var fog_spawn_offset_z = 20.0
-@export var fog_spawn_offset_x = 30.0
+@export var fog_spawnOffset_z = 20.0
+@export var fog_spawnOffset_x = 30.0
 @export var fog_movement_speed: float = 0.5
 @export var fog_damage: float = 30.0
 @export var fog_damage_range: float = 1.0
 @export var lightning_offset_z: float = 10.0
+@export var laggingPlayerDistance: float = 5.0
 
 @export_category("Wolphies")
 @export var wolphi_scale: float = 0.4
@@ -23,16 +24,21 @@ class_name Map
 
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 
-var players: Array[Node3D]
-var difficulty: float = 3.0
+var players: Array[CharacterBody3D]
+@export var difficulty: float = 1.0
 var spawned_wolphies: bool = false
+var goal_hut: GoalHut
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for player in get_tree().get_nodes_in_group("Players"):
 		players.append(player as Player)
 		player.pleaseSpawnCraftedItem.connect(spawnItem)
-	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
+	start_level(true)
+
+
+func start_level(is_first: bool) -> void:
+	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs, rng, goal_hut]
 	var level = levelGenerator.generateLevel(difficulty, 0)
 	
 	# Wait one physics frame so StaticBody3D colliders register
@@ -50,19 +56,33 @@ func _ready() -> void:
 	var world_goal: Vector3 = level[4]
 	var blobs: Array = level[5]
 	var rng: RandomNumberGenerator = level[6]
-	var goal_hut: Node3D = level[7]
+	var goal_hut: GoalHut = level[7]
 	
-	$Players/Player.position = world_start + Vector3(2, 0, -2)
-	the_fog.global_position = $Players/Player.position - Vector3(fog_spawn_offset_x, 0, fog_spawn_offset_z)
+	goal_hut.repair_completed.connect(_on_goal_hut_repaired)
+	print("Level difficulty %s mission: %s" % [difficulty, str(mission)])
+	
+	if is_first:
+		for i in players.size():
+			players[i].global_position = world_start + _spawnOffset(i)
+			players[i].velocity = Vector3.ZERO
 
-	fog_movement_timer.autostart = true
-	fog_damage_cooldown_timer.one_shot = true
-	do_the_zeus.autostart = true
+		fog_movement_timer.autostart = true
+		fog_damage_cooldown_timer.one_shot = true
+		do_the_zeus.autostart = true
+	else:
+		teleportLatePlayers(world_start)
+
+	reset_fog(world_start)
 	
-	place_lightning()
-	if not spawned_wolphies:
+	if not is_first or not spawned_wolphies:
 		spawn_wolphies(blobs, world_start, rng)
 		spawned_wolphies = true
+
+
+func _on_goal_hut_repaired(_hut: GoalHut) -> void:
+	difficulty += 1
+	start_level.call_deferred(false)
+	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -126,6 +146,8 @@ func spawn_wolphies(blobs: Array, world_start: Vector3, rng: RandomNumberGenerat
 			chosen_blob_indices.append(index)
 	
 func spawnItem(itemData: Array):
+	if players.is_empty():
+		return
 	var currentPlayer = players[0]
 	for player in players:
 		if player.name == itemData[2]:
@@ -141,6 +163,29 @@ func spawnItem(itemData: Array):
 		item.global_position = currentPlayer.global_position + Vector3.UP * 0.6
 	print(itemData)
 	
+
+func teleportLatePlayers(world_start: Vector3) -> void:
+	var slot: int = 0
+	for player in players:
+		if player.global_position.z >= world_start.z - laggingPlayerDistance:
+			continue
+		player.global_position = world_start + _spawnOffset(slot)
+		player.velocity = Vector3.ZERO
+		slot += 1
+
+
+func _spawnOffset(slot: int) -> Vector3:
+	var side: float = -1.0 if slot % 2 == 0 else 1.0
+	var distance: float = 2.0 + floorf(slot / 2.0)
+	return Vector3(side * distance, 0, -2)
+
+
+func reset_fog(world_start: Vector3) -> void:
+	var spawn_point: Vector3 = world_start + Vector3(2, 0, -2)
+	the_fog.global_position = spawn_point - Vector3(fog_spawnOffset_x, 0, fog_spawnOffset_z)
+	place_lightning()
+
+
 func place_lightning() -> void:
 	var fog_position = the_fog.global_position;
 	var lightning_z = fog_position.z + lightning_offset_z
@@ -158,14 +203,14 @@ func _on_fog_movement_timer_timeout() -> void:
 func _esKrachtSwitchCaseIdToSceneIsShiachAberKeineZeit(itemId) -> PackedScene:
 	match itemId:
 		ItemEnums.ITEMS.HAMMER:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.FISHING_POLE:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.WEAPON_WOOD:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.WEAPON_IRON:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.TORCH:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.BRIDGE:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.REVIVE: return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.FISHING_POLE:  return preload("res://scenes/Items/FishingPole.tscn")
+		ItemEnums.ITEMS.WEAPON_WOOD:  return preload("res://scenes/Items/WeaponWood.tscn")
+		ItemEnums.ITEMS.WEAPON_IRON:  return preload("res://scenes/Items/WeaponIron.tscn")
+		ItemEnums.ITEMS.TORCH:  return preload("res://scenes/Items/Torch.tscn")
+		ItemEnums.ITEMS.BRIDGE:  return preload("res://scenes/Items/Bridge.tscn")
+		ItemEnums.ITEMS.REVIVE: return preload("res://scenes/Items/Revive.tscn")
+		ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Heal.tscn")
+		ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Haste.tscn")
 		_: return preload("res://scenes/Items/Plank.tscn")
 
 

@@ -15,6 +15,7 @@ var fishingRodSelect: Node
 var hammerSelect: Node
 
 var player:Player
+@onready var ring = $TextureRect
 
 var itemIdToCraft: int 
 var selectArray = []
@@ -29,6 +30,7 @@ func _ready() -> void:
 	weaponIronSelect = $TextureRect/WeaponIronSlate/WeaponIronSelect
 	fishingRodSelect = $TextureRect/FishingRodSlate/FishingRodSelect
 	hammerSelect = $TextureRect/HammerSlate/HammerSelect
+	
 	
 	selectArray.append(torchSelect)
 	selectArray.append(bridgeSelect)
@@ -53,20 +55,20 @@ func _process(delta: float) -> void:
 	handleWheelNav()
 
 func toggleWheelVis() -> void:
-	if Input.is_action_just_pressed("openCraftingWheel") and active == false:
+	if Input.is_action_just_pressed("%s_openCraftingWheel" % player.playerId) and active == false:
 		visible = true
 		active = true
-	elif Input.is_action_just_pressed("openCraftingWheel") and active == true:
+	elif Input.is_action_just_pressed("%s_openCraftingWheel" % player.playerId) and active == true:
 		visible = false
 		active = false
 		
 func handleWheelNav() -> void:
-	if Input.is_action_just_pressed("increaseWheelNav") and active == true:
+	if Input.is_action_just_pressed("%s_increaseWheelNav" % player.playerId) and active == true:
 		iterateDisableVis()
 		currentWheelPos += 1
 		#print(currentWheelPos % WHEEL_NAV_AMOUNT)
 		toggleSlateWheelVis(currentWheelPos)
-	if Input.is_action_just_pressed("decreaseWheelNav") and active == true:
+	if Input.is_action_just_pressed("%s_decreaseWheelNav" % player.playerId) and active == true:
 		iterateDisableVis()
 		currentWheelPos -= 1
 		#print(currentWheelPos % WHEEL_NAV_AMOUNT)
@@ -95,7 +97,7 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 			hammerSelect.visible = true
 
 func craftItem() -> void:
-	if Input.is_action_just_pressed("CraftTemp"):
+	if Input.is_action_just_pressed("%s_craft" % player.playerId) and active == true:
 		#print("Craft wheel controls -> current player ", player)
 		player.craft(Vector2(currentWheelPos % WHEEL_NAV_AMOUNT, 1.0))
 

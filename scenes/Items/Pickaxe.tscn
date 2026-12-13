@@ -8,6 +8,7 @@
 [node name="Pickaxe" type="Node3D" unique_id=604941637]
 
 [node name="Pickaxe" type="RigidBody3D" parent="." unique_id=60697372]
+collision_layer = 2
 script = ExtResource("1_1pbj5")
 
 [node name="Pickaxe2" parent="Pickaxe" unique_id=691150549 instance=ExtResource("2_vm60q")]

@@ -8,6 +8,7 @@
 [node name="Coal" type="Node3D" unique_id=604941637]
 
 [node name="Coal" type="RigidBody3D" parent="." unique_id=60697372]
+collision_layer = 2
 script = ExtResource("1_nv7vd")
 
 [node name="Coal2" parent="Coal" unique_id=1962475444 instance=ExtResource("2_nv7vd")]

@@ -30,7 +30,9 @@ signal pleaseSpawnCraftedItem(itemVetor: Array)
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var walking_sfx: AudioStreamPlayer3D = $WalkingSFX
 
-@onready var inventory_array = [Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 3.0)]
+var healthScript:Node
+
+@onready var inventory_array = [Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 5.0), Vector2(InventoryEnums.ITEMS.COAL, 5.0)]
 
 var playerParent = get_parent()
 
@@ -113,9 +115,14 @@ func get_input_dir() -> Vector2:
 	
 func is_sprinting() -> bool:
 	return Input.is_action_pressed("%s_sprint" % playerId)
-
+func heal(heal:int)-> void: 
+	update_health(+heal)
+	if((floor(health)%3)==0): 
+		healthScript.AddHealth()
 func take_damage(dmg: float) -> void:
 	update_health(-dmg)
+	if((floor(health)%3)==0): 
+		healthScript.RemoveHealth()
 	if is_downed():
 		crumble_under_the_pressure()
 		
@@ -126,6 +133,7 @@ func crumble_under_the_pressure() -> void:
 
 func update_health(val: float) -> void:
 	health = clamp(0, health + val, base_health)
+	
 	health_update.emit(health)
 	
 func is_downed() -> bool:
@@ -140,7 +148,7 @@ func get_input_Interaction() -> void:
 
 func print_inventory() -> void:
 	# please add player 2/ general multiplayer support
-	if Input.is_action_just_pressed("inventory"):
+	if Input.is_action_just_pressed("%s_inventory" % playerId):
 		print_inventory_helper()
 
 func print_inventory_helper() -> void:
@@ -158,13 +166,12 @@ func _on_regain_endurance_timer_timeout() -> void:
 	update_endurance(endurance_increase)
 
 func triggerCraft(itemVector) -> void:
-	if Input.is_action_pressed("CraftTemp"):
+	if Input.is_action_pressed("%s_craft" % playerId):
 		craft(itemVector)
 
 #M Button to craft torch
 # itemVector is used on recipe dictionary ->  1:1 match of order and amount as in recipe dict
 func craft(itemVector) -> void:
-	
 	var itemRecipeName = RecipeDictionary.recipe.keys()[itemVector.x]
 	var itemRecipe = RecipeDictionary.recipe[itemRecipeName]
 	var inventoryDuplicate = inventory_array.duplicate()
@@ -175,36 +182,50 @@ func craft(itemVector) -> void:
 		for itemTupleRecipe in itemRecipe:
 			if itemTupleInventory.x == itemTupleRecipe.x:
 				if itemTupleInventory.y >= itemTupleRecipe.y:
+					#print("Position in inventory ", positionInArray, " we have enough items")
 					if itemTupleInventory.y == itemTupleRecipe.y:
 						positionInArray = removeSpecificVector(inventoryDuplicate, itemTupleInventory) #position of tuple to be removed in duplicate inv array with which we then overwrite our inv with
 						inventoryDuplicate.remove_at(positionInArray)
-						print_inventory_helper()
+						
 					else:
 						var currentTuple = inventoryDuplicate[positionInArray]
 						currentTuple.y = currentTuple.y - itemTupleRecipe.y
 						inventoryDuplicate[positionInArray] = currentTuple
 					
-					itemRecipeDuplicate.remove_at(0)
+					#print_inventory_helper()
+					var removedRecipeVector = itemRecipeDuplicate.pop_at(0)
+					#print("Popped Item", removedRecipeVector)
+		positionInArray += 1
 			
 	if itemRecipeDuplicate.is_empty():
 		inventory_array = inventoryDuplicate
-		var signalVector = [itemVector[0], itemVector[1], name]
+		var itemId = remapRecipeToItem(itemRecipeName)
+		var signalVector = [itemId, itemVector[1], name]
 		emit_signal("pleaseSpawnCraftedItem", signalVector)
-		print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
+		#print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
 
+func remapRecipeToItem(itemRecipeName):
+	for enumName in InventoryEnums.ITEMS:
+		if enumName.match(itemRecipeName):
+			print("crafted Item", InventoryEnums.ITEMS[enumName])
+			return InventoryEnums.ITEMS[enumName]
+	
 func removeSpecificVector(duplicateInv, item) -> int:
 	var positionInArray = 0
 	for itemTuple in duplicateInv:
 		if itemTuple.x == item.x:
 			return positionInArray
 		positionInArray += 1
+	print("RemoveSpecificVector got fucked and is in should never happen state")
 	return -1 # Idk how we even got here, should not be the case that i dont find the item ID
 
 func dropSpecificItemFromInventory(inventorySlot) -> void:
 	var poppedVector = inventory_array.pop_at(inventorySlot)
+	print(poppedVector.x)
 	for iteration in range(poppedVector.y):
-		# needs to call the spawning mechanism in interactible.spawnItem(itemScene)
-		pass
+		var signalVector = [poppedVector.x, 1.0, name]
+		emit_signal("pleaseSpawnCraftedItem", signalVector)
+
 	
 func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
 	var item = inventory_array[inventorySlot]

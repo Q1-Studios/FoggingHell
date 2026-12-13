@@ -8,6 +8,7 @@
 [node name="Plank" type="Node3D" unique_id=1014208057]
 
 [node name="Plank" type="RigidBody3D" parent="." unique_id=788947838]
+collision_layer = 2
 script = ExtResource("1_p7tvc")
 
 [node name="Wood" parent="Plank" unique_id=1701801810 instance=ExtResource("2_f81dn")]

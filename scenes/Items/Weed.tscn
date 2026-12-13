@@ -8,6 +8,7 @@
 [node name="Weed" type="Node3D" unique_id=604941637]
 
 [node name="Weed" type="RigidBody3D" parent="." unique_id=60697372]
+collision_layer = 2
 script = ExtResource("1_aee76")
 
 [node name="Weed2" parent="Weed" unique_id=1216982179 instance=ExtResource("2_aee76")]

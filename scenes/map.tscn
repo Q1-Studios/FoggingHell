@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://blejmfofvydob" path="res://scripts/map/map.gd" id="1_0cso3"]
 [ext_resource type="PackedScene" uid="uid://6fo3crwy1qqg" path="res://scenes/mapGeneration.tscn" id="1_4xfga"]
 [ext_resource type="Script" uid="uid://bl5dcn2stjfdl" path="res://scripts/LevelGenerator.gd" id="1_gldc4"]
-[ext_resource type="PackedScene" uid="uid://c37y4e1mte5kw" path="res://scenes/player.tscn" id="2_paxxb"]
 [ext_resource type="PackedScene" uid="uid://3o6dh88un3n" path="res://scenes/mainCamera.tscn" id="4_2klcf"]
 [ext_resource type="AudioStream" uid="uid://w32mn20o1rg2" path="res://assets/music/main_theme.ogg" id="6_2lpho"]
 [ext_resource type="PackedScene" uid="uid://dk63ruiddeqe5" path="res://scenes/fogTest.tscn" id="7_nakos"]
@@ -20,6 +19,7 @@
 [ext_resource type="Material" uid="uid://dm4mur32dghib" path="res://assets/tiles/cliffs/IndestructibleStone.tres" id="13_gw3fx"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_sblvu"]
+geometry_parsed_geometry_type = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c00ee"]
 transparency = 1
@@ -107,10 +107,6 @@ fov = 80.0
 camera_offset = Vector3(10, 0, 0)
 
 [node name="Players" type="Node3D" parent="." unique_id=31263757]
-
-[node name="Player" parent="Players" unique_id=18095332 instance=ExtResource("2_paxxb")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 3, -12.812)
-active_hand = 9
 
 [node name="Items" type="Node3D" parent="." unique_id=869567165]
 
