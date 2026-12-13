@@ -116,6 +116,7 @@ func pickupItem(pickupEnum) -> bool:
 					playerInv[tempPosition] = replacementTuple
 					return true
 			tempPosition += 1
+		return false
 
 	var itemTuple = Vector2(pickupEnum, 1.0)
 	var itemTuplePos: int = 0
