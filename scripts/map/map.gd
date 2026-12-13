@@ -2,7 +2,7 @@ extends Node3D
 class_name Map
 
 @export_category("Fog")
-@export var fog_spawnOffset_z = 10.0
+@export var fog_spawnOffset_z = 15.0
 @export var fog_spawnOffset_x = 30.0
 @export var fog_movement_speed: float = 0.7
 @export var fog_damage: float = 30.0
@@ -203,14 +203,15 @@ func reset_tools(world_start: Vector3) -> void:
 		if int(player.active_hand) in LEVEL_TOOLS:
 			player.active_hand = ItemEnums.ITEMS.EMPTY
 
-	_spawn_item_at(AXE_SCENE, world_start + AXE_OFFSET)
-	_spawn_item_at(PICKAXE_SCENE, world_start + PICKAXE_OFFSET)
+	_spawn_item_at(AXE_SCENE, world_start + AXE_OFFSET, PI/2)
+	_spawn_item_at(PICKAXE_SCENE, world_start + PICKAXE_OFFSET, PI/2)
 
 
-func _spawn_item_at(scene: PackedScene, pos: Vector3) -> void:
+func _spawn_item_at(scene: PackedScene, pos: Vector3, y_rotation: float = 0.0) -> void:
 	var item: Node3D = scene.instantiate()
 	levelGenerator.add_child(item)
 	item.global_position = pos + Vector3.UP * 0.6
+	item.rotation.y = y_rotation
 
 
 func reset_fog(world_start: Vector3) -> void:
