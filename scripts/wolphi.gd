@@ -9,7 +9,7 @@ class_name Wolphi
 
 @export_category("Attack")
 @export var DAMAGE: float = 34.0
-@export var ATTACK_RANGE: float = 2.0
+@export var ATTACK_RANGE: float = 3.5
 @export var ATTACK_COOLDOWN_SEC: float = 0.75
 
 @export_category("Health")
@@ -19,6 +19,7 @@ class_name Wolphi
 @onready var player_detection_cast: ShapeCast3D = $PlayerDetectionCast
 @onready var attack_cooldown_timer: Timer = $AttackCooldown
 @onready var fleeing_cooldown_timer: Timer = $FleeingCooldown
+@onready var collision_cooldown_timer: Timer = $CollisionCooldown
 @onready var wolphi_model: WolphiModel = $Wolf
 
 enum { PATROLLING, CHASING, ATTACKING, FLEEING }
@@ -52,14 +53,11 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	
+		
 	#check if player is in target	
 	target_player = get_target_player()
-	
-	if not current_state == ATTACKING:
-		wolphi_model.stop_attacking()
 		
-	if patrol_vector == Vector3.ZERO:
+	if velocity.x == 0.0 and velocity.z == 0.0:
 		patrol_vector = get_initial_patrol_vector()
 	
 	match current_state:
@@ -99,7 +97,8 @@ func chase_player(delta: float) -> void:
 	# Navigation
 	navgiation_agent.target_position = target_player.global_position
 	var next_nav_point = navgiation_agent.get_next_path_position()
-	velocity = (next_nav_point - global_position).normalized() * CHASE_SPEED
+	var chase_velocity = (next_nav_point - global_position).normalized() * CHASE_SPEED
+	velocity = Vector3(chase_velocity.x, velocity.y, chase_velocity.z)
 	
 	# Rotation
 	rotation.y = lerp_angle(rotation.y, atan2(-velocity.x, -velocity.z), delta * ROTATION_SPEED)
@@ -122,16 +121,14 @@ func attack_player(_delta: float) -> void:
 	target_player.take_damage(DAMAGE)
 	attack_cooldown_timer.start(ATTACK_COOLDOWN_SEC)
 
-
 func flee_from_player(delta: float) -> void:
 	velocity = patrol_vector * CHASE_SPEED
 	rotation.y = lerp_angle(rotation.y, atan2(-velocity.x, -velocity.z), delta * ROTATION_SPEED)
 	move_and_slide()
 		
 func set_fleeing() -> void:
-	current_state = FLEEING
-	var direction: Vector3 = Vector3(-velocity.x, 0, -velocity.z).normalized()
-	patrol_vector = direction.normalized()
+	current_state = FLEEING 
+	patrol_vector = Vector3(-velocity.x, 0, -velocity.z).normalized()
 	fleeing_cooldown_timer.start(FLEEING_COOLDOWN_SEC)
 
 func get_target_player() -> Player:
@@ -190,13 +187,19 @@ func is_target_player_within_attack_range() -> bool:
 	if not target_player or not is_instance_valid(target_player):
 		return false
 	
-	return global_position.distance_to(target_player.global_position) <= ATTACK_RANGE
+	var is_in_range: bool = global_position.distance_to(target_player.global_position) <= ATTACK_RANGE
+	return is_in_range
 	
 func _on_collision_detection_area_body_entered(body: Node3D) -> void:
+	if not collision_cooldown_timer.is_stopped():
+		print("Wolphi cooldown stopped")
+		return
+	
 	if current_state == PATROLLING or current_state == FLEEING:
 		if body is Player and not (body as Player).is_downed():
 			return;
 		patrol_vector = patrol_vector * -1
+		collision_cooldown_timer.start()
 
 func _on_fleeing_cooldown_timeout() -> void:
 	current_state = PATROLLING

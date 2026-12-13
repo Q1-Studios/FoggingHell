@@ -5,14 +5,14 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glpe5"]
 radius = 1.1972656
-height = 4.0893555
+height = 3.9831543
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_755td"]
 size = Vector3(10, 1, 15)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y3w5i"]
 radius = 1.0185547
-height = 3.5226345
+height = 3.35995
 
 [node name="Wolphi" type="CharacterBody3D" unique_id=467078727]
 collision_layer = 15
@@ -23,7 +23,7 @@ script = ExtResource("1_74e6u")
 transform = Transform3D(-0.5, 0, 7.54979e-08, 0, 0.5, 0, -7.54979e-08, 0, -0.5, 0, 0.90726423, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1173313332]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 4.5664315e-08, 0.9076491, 0.658586)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 4.7985417e-08, 0.9076491, 0.7116866)
 shape = SubResource("CapsuleShape3D_glpe5")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=131574243]
@@ -36,13 +36,17 @@ shape = SubResource("BoxShape3D_755td")
 collision_mask = 15
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionDetectionArea" unique_id=358830390]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.67555493, 0.30490243)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.67555493, 0.38624465)
 shape = SubResource("CapsuleShape3D_y3w5i")
 
 [node name="AttackCooldown" type="Timer" parent="." unique_id=2053106531]
 one_shot = true
 
 [node name="FleeingCooldown" type="Timer" parent="." unique_id=89201545]
+
+[node name="CollisionCooldown" type="Timer" parent="." unique_id=433228251]
+wait_time = 0.3
+one_shot = true
 
 [connection signal="body_entered" from="CollisionDetectionArea" to="." method="_on_collision_detection_area_body_entered"]
 [connection signal="timeout" from="FleeingCooldown" to="." method="_on_fleeing_cooldown_timeout"]

@@ -17,8 +17,5 @@ func _ready() -> void:
 func start_attacking() -> void:
 	animation_tree[ATTACK_REQUEST_PARAMETER] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 	
-func stop_attacking() -> void:
-	animation_tree[ATTACK_REQUEST_PARAMETER] = AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT
-	
 func set_movement_speed(val: float) -> void:
 	animation_tree[MOVEMENT_BLEND_PARAMETER] = clamp(0, val * 2, 2) - 1

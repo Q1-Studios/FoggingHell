@@ -349,7 +349,6 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_05oaj"]
 resource_name = "attack"
-loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -545,8 +544,11 @@ mix_mode = 1
 
 [sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_pd7gv"]
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_j7ab6"]
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_j7ab6"]
-nodes/output/position = Vector2(450, 170)
+graph_offset = Vector2(-434.1304, -105.24988)
+nodes/output/position = Vector2(770, 110)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_05oaj")
 nodes/Animation/position = Vector2(-490, 10)
 "nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_j7ab6")
@@ -556,10 +558,12 @@ nodes/Animation/position = Vector2(-490, 10)
 nodes/Idle2Walk2Run/node = SubResource("AnimationNodeBlend3_pd7gv")
 nodes/Idle2Walk2Run/position = Vector2(-110, 110)
 nodes/Attack/node = SubResource("AnimationNodeOneShot_mg4q7")
-nodes/Attack/position = Vector2(130, 200)
+nodes/Attack/position = Vector2(330, 120)
 "nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_l2cn6")
 "nodes/Animation 4/position" = Vector2(-190, 470)
-node_connections = [&"output", 0, &"Attack", &"Idle2Walk2Run", 0, &"Animation", &"Idle2Walk2Run", 1, &"Animation 2", &"Idle2Walk2Run", 2, &"Animation 3", &"Attack", 0, &"Idle2Walk2Run", &"Attack", 1, &"Animation 4"]
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_j7ab6")
+nodes/TimeScale/position = Vector2(50, 380)
+node_connections = [&"output", 0, &"Attack", &"Idle2Walk2Run", 0, &"Animation", &"Idle2Walk2Run", 1, &"Animation 2", &"Idle2Walk2Run", 2, &"Animation 3", &"Attack", 0, &"Idle2Walk2Run", &"Attack", 1, &"TimeScale", &"TimeScale", 0, &"Animation 4"]
 
 [node name="Wolf" type="Node3D" unique_id=351359260]
 script = ExtResource("1_j7ab6")
@@ -594,3 +598,5 @@ parameters/Idle2Walk2Run/blend_amount = 1.0
 parameters/Attack/active = false
 parameters/Attack/internal_active = false
 parameters/Attack/request = 0
+parameters/Attack/observer = null
+parameters/TimeScale/scale = 1.0
