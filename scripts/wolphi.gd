@@ -3,13 +3,13 @@ class_name Wolphi
 
 @export_category("Movement")
 @export var PATROL_SPEED: float = 2.0
-@export var CHASE_SPEED: float = 6.0
+@export var CHASE_SPEED: float = 5.0
 @export var ROTATION_SPEED: float = 8.0
 @export var FLEEING_COOLDOWN_SEC: float = 3.0
 
 @export_category("Attack")
 @export var DAMAGE: float = 34.0
-@export var ATTACK_RANGE: float = 3.5
+@export var ATTACK_RANGE: float = 2.0
 @export var ATTACK_COOLDOWN_SEC: float = 0.75
 
 @export_category("Health")
@@ -192,7 +192,6 @@ func is_target_player_within_attack_range() -> bool:
 	
 func _on_collision_detection_area_body_entered(body: Node3D) -> void:
 	if not collision_cooldown_timer.is_stopped():
-		print("Wolphi cooldown stopped")
 		return
 	
 	if current_state == PATROLLING or current_state == FLEEING:
