@@ -158,14 +158,14 @@ func _on_fog_movement_timer_timeout() -> void:
 func _esKrachtSwitchCaseIdToSceneIsShiachAberKeineZeit(itemId) -> PackedScene:
 	match itemId:
 		ItemEnums.ITEMS.HAMMER:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.FISHING_POLE:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.WEAPON_WOOD:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.WEAPON_IRON:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.TORCH:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.BRIDGE:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.REVIVE: return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.FISHING_POLE:  return preload("res://scenes/Items/FishingPole.tscn")
+		ItemEnums.ITEMS.WEAPON_WOOD:  return preload("res://scenes/Items/WeaponWood.tscn")
+		ItemEnums.ITEMS.WEAPON_IRON:  return preload("res://scenes/Items/WeaponIron.tscn")
+		ItemEnums.ITEMS.TORCH:  return preload("res://scenes/Items/Torch.tscn")
+		ItemEnums.ITEMS.BRIDGE:  return preload("res://scenes/Items/Bridge.tscn")
+		ItemEnums.ITEMS.REVIVE: return preload("res://scenes/Items/Revive.tscn")
+		ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Heal.tscn")
+		ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Haste.tscn")
 		_: return preload("res://scenes/Items/Plank.tscn")
 
 
