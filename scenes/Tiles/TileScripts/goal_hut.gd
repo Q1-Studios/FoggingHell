@@ -22,6 +22,8 @@ var completed = false
 
 @onready var mission_label: Label3D = $MissionLabel
 
+@onready var success_jingle: AudioStreamPlayer = $SuccessJingle
+
 func _ready() -> void:
 	for i in cabins.size():
 		if cabinColliders[i]:
@@ -87,6 +89,7 @@ func repair(player: Player) -> void:
 		completed = true
 		set_stage(STAGE_DONE)
 		print("Hut repaired!")
+		success_jingle.play()
 		repair_completed.emit(self)
 
 func _get_mission_text(mission: Dictionary) -> String:
