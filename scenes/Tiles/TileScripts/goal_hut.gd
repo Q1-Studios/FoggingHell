@@ -20,6 +20,7 @@ var completed = false
 	$Cabin3.find_children("*", "CollisionShape3D", true, false)[0]
 ]
 
+@onready var mission_label: Label3D = $MissionLabel
 
 func _ready() -> void:
 	for i in cabins.size():
@@ -36,7 +37,7 @@ func set_mission(mission: Array) -> void:
 	started = false
 	completed = false
 	set_stage(STAGE_BROKEN)
-
+	mission_label.text = _get_mission_text(remaining)
 
 func set_stage(stage: int) -> void:
 	for i in cabins.size():
@@ -75,6 +76,8 @@ func repair(player: Player) -> void:
 		player.active_hand = InventoryEnums.ITEMS.EMPTY
 
 	print("Hut: handed in ", handed_in, ". missing ", remaining)
+	
+	mission_label.text = _get_mission_text(remaining)
 
 	if not started:
 		started = true
@@ -86,6 +89,18 @@ func repair(player: Player) -> void:
 		print("Hut repaired!")
 		repair_completed.emit(self)
 
+func _get_mission_text(mission: Dictionary) -> String:
+	var lines := PackedStringArray()
+	for item_type in mission:
+		var item_name = InventoryEnums.ITEMS.find_key(item_type)
+		if item_name == null:
+			item_name = "UNKNOWN"
+		var value: int = mission[item_type]
+		if value <= 0:
+			continue
+		lines.append("%d x %s" % [value, item_name])
+		
+	return "\n".join(lines)
 
 func _isDone() -> bool:
 	for count in remaining.values():
