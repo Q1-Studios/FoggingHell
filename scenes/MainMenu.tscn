@@ -620,6 +620,7 @@ albedo_texture = SubResource("ViewportTexture_sxpsc")
 resource_name = "area"
 script/source = "extends Area3D
 
+@onready var readying_sfx: AudioStreamPlayer = $ReadyingSFX
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -631,10 +632,15 @@ var shitfckcounter = 0
 func _process(delta: float) -> void:
 	if shitfckcounter == 0:
 		$SubViewport/Label.text = \"Quit Game? :(\"
+		readying_sfx.stop()
+		readying_sfx.volume_db = -15
 	else:
 		$SubViewport/Label.text = \"(Quit Game.)\"+ str(shitfckcounter)+\"/2 Players\"
 	if shitfckcounter >=2:
 		$SubViewport/ProgressBar.value += delta*progressbarspeed
+		if not readying_sfx.playing:
+			readying_sfx.play()
+			readying_sfx.volume_db += delta * progressbarspeed / 5
 	else:
 		$SubViewport/ProgressBar.value -= delta*progressbarspeed
 	if $SubViewport/ProgressBar.value >=100.0:
@@ -1149,7 +1155,7 @@ show_percentage = false
 
 [node name="ReadyingSFX" type="AudioStreamPlayer" parent="Area3D" unique_id=844850283]
 stream = ExtResource("30_6nvsv")
-volume_db = -10.0
+volume_db = -15.0
 
 [node name="Area3D2" type="Area3D" parent="." unique_id=2139277446]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -7.585, -0.029707849, -13.532095)
@@ -1195,6 +1201,10 @@ vertical_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Area3D2" unique_id=1707487619]
 libraries/ = SubResource("AnimationLibrary_hn8mj")
 autoplay = &"start"
+
+[node name="ReadyingSFX" type="AudioStreamPlayer" parent="Area3D2" unique_id=298045167]
+stream = ExtResource("30_6nvsv")
+volume_db = -10.0
 
 [node name="Plane_0032" parent="." unique_id=369243023 instance=ExtResource("27_fnwml")]
 transform = Transform3D(1.3304607, -1.4932764, 6.5273184e-08, 0, -8.742278e-08, -2, 1.4932764, 1.3304607, -5.815628e-08, 0.4513054, 0.96, -1.5414829)
