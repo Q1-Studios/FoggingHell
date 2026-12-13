@@ -1,7 +1,7 @@
 extends "res://scripts/interactible.gd"
 class_name BerryBush
 
-@export var berryScene: PackedScene
+@export var berryScene: PackedScene = preload("res://scenes/Items/berry.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

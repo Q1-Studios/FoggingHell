@@ -63,9 +63,12 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export_group("Scenes")
 @export var treeScene = preload("res://scenes/Tiles/Tree.tscn")
 @export var rockScene = preload("res://scenes/Tiles/Rock.tscn")
-@export var coalScene = preload("res://scenes/Tiles/Rock.tscn")
-@export var ironScene = preload("res://scenes/Tiles/Rock.tscn")
+@export var coalScene = preload("res://scenes/Tiles/Coal.tscn")
+@export var ironScene = preload("res://scenes/Tiles/Iron.tscn")
 @export var berryBushScene = preload("res://scenes/Tiles/BerryBush.tscn")
+@export var waterScene = preload("res://scenes/Tiles/Water.tscn")
+@export var healScene = preload("res://scenes/Tiles/HealPlant.tscn")
+@export var bridgeScene = preload("res://scenes/Tiles/Bridge.tscn")
 
 var width: int = 30
 var length: int = 120
@@ -666,7 +669,7 @@ func placeTiles() -> void:
 				grid_map.set_cell_item(cell, safe_id if safe[i] else floor_id)
 			
 			match t:
-				Tile.WATER: grid_map.set_cell_item(cell, ids[t])
+				Tile.WATER: _instantiate(cell + Vector3i.DOWN, waterScene)
 				Tile.HUT: continue
 				Tile.FLOOR: continue
 				Tile.TREE: _instantiate(cell, treeScene)
@@ -674,6 +677,8 @@ func placeTiles() -> void:
 				Tile.BUSH: _instantiate(cell, berryBushScene)
 				Tile.COAL: _instantiate(cell, coalScene)
 				Tile.IRON: _instantiate(cell, ironScene)
+				Tile.HEALING: _instantiate(cell, healScene)
+				
 					
 				
 				

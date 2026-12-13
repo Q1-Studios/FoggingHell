@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c2v6415fjg65i"]
+
+[ext_resource type="PackedScene" uid="uid://cukiwdit6uaad" path="res://assets/tiles/plankonwater/PlankOnWater.glb" id="1_sblvu"]
+[ext_resource type="PackedScene" uid="uid://edjtbo8ottoe" path="res://assets/tiles/waterblock/WaterBlock.glb" id="2_bb8sg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5wf2k"]
+
+[node name="Bridge" type="Node3D" unique_id=54586681]
+
+[node name="PlankOnWater" parent="." unique_id=969832909 instance=ExtResource("1_sblvu")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="PlankOnWater/PlankOnWater" parent_id_path=PackedInt32Array(969832909, 2143675442) index="0" unique_id=1847790521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlankOnWater/PlankOnWater/StaticBody3D" unique_id=252445743]
+transform = Transform3D(1, 0, 0, 0, 1.1951998, 0, 0, 0, 1, 0, -0.4653741, 0)
+shape = SubResource("BoxShape3D_5wf2k")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="PlankOnWater/PlankOnWater/StaticBody3D/CollisionShape3D" unique_id=1623882183]
+
+[node name="WaterBlock2" parent="PlankOnWater" unique_id=1857328335 instance=ExtResource("2_bb8sg")]
+
+[editable path="PlankOnWater"]
+[editable path="PlankOnWater/WaterBlock2"]

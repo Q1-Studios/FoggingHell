@@ -9,7 +9,6 @@ size = Vector3(0.9834639, 1.8802639, 0.9983196)
 [node name="Iron" type="Node3D" unique_id=1055253013]
 
 [node name="IronOre" parent="." unique_id=650051862 instance=ExtResource("1_senda")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28.5)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="IronOre/iron" parent_id_path=PackedInt32Array(650051862, 1306692628) index="0" unique_id=963167562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040287197, 0.5609356, -0.006009102)
