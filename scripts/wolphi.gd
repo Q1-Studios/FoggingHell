@@ -3,7 +3,7 @@ class_name Wolphi
 
 @export_category("Movement")
 @export var PATROL_SPEED: float = 2.0
-@export var CHASE_SPEED: float = 6.0
+@export var CHASE_SPEED: float = 5.0
 @export var ROTATION_SPEED: float = 8.0
 @export var FLEEING_COOLDOWN_SEC: float = 3.0
 
