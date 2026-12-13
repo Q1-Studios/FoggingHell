@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxw776ouydrk1"]
 
 [ext_resource type="PackedScene" uid="uid://cm58apebmjltf" path="res://assets/tiles/healplant/HealPlant.glb" id="1_434yg"]
-[ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scripts/berry_bush.gd" id="2_r7sg3"]
+[ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scenes/Tiles/TileScripts/berry_bush.gd" id="2_r7sg3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_06kps"]
 size = Vector3(0.5732422, 0.84054667, 0.7643204)

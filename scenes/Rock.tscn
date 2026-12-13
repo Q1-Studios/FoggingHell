@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcrbdomcvobqm"]
 
-[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scripts/rock.gd" id="1_bpoff"]
+[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="1_bpoff"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wmx41"]
 

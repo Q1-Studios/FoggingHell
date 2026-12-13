@@ -1,4 +1,4 @@
-extends "res://scripts/interactible.gd"
+extends "res://scenes/Tiles/TileScripts/interactible.gd"
 class_name BerryBush
 
 @export var berryScene: PackedScene = preload("res://scenes/Items/berry.tscn")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://tv5u0snrkb8w"]
 
 [ext_resource type="PackedScene" uid="uid://bkhkua5yv7l3j" path="res://assets/tiles/ironore/IronOre.glb" id="1_senda"]
-[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scripts/rock.gd" id="2_kqcac"]
+[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="2_kqcac"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_326jk"]
 size = Vector3(0.9834639, 1.8802639, 0.9983196)

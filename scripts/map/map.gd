@@ -64,7 +64,7 @@ func spawn_wolphies(blobs: Array, rng: RandomNumberGenerator) -> void:
 	print("Spawning wolphies for seed " + str(rng.seed))
 	var blobs_size: int = blobs.size()
 	var chosen_blob_indices: Array[int] = []
-	var chosen_blobs_count = rng.randi_range(1, blobs_size)
+	var chosen_blobs_count = rng.randi_range(1, blobs_size-1)
 	
 	print(str("Choosing ", chosen_blobs_count, " blobs from ", blobs_size, " for spawning"))
 	# select random blob indices
@@ -83,7 +83,7 @@ func spawn_wolphies(blobs: Array, rng: RandomNumberGenerator) -> void:
 				continue;
 			
 			#Spawning wolphi
-			var tile: Vector3 = tiles[rng.randi_range(0, tiles.size())]
+			var tile: Vector3 = tiles[rng.randi_range(0, tiles.size()-1)]
 			var wolphi: Wolphi = WOLPHI_SCENE.instantiate()
 			add_child(wolphi)
 			print("Spawned wolphi at " + str(tile))

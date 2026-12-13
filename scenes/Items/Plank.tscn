@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c56sujjlvsgrk"]
 
-[ext_resource type="Script" uid="uid://bb88q40hs7cv2" path="res://scripts/plank.gd" id="1_p7tvc"]
+[ext_resource type="Script" uid="uid://bb88q40hs7cv2" path="res://scenes/Items/itemScripts/plank.gd" id="1_p7tvc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgd6w"]
 albedo_color = Color(0.73552793, 0.34339428, 0.09129994, 1)

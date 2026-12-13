@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://x4i40vjb1kl2"]
 
-[ext_resource type="Script" uid="uid://b8xj0u04ugjav" path="res://scripts/cobble.gd" id="1_6ld7e"]
+[ext_resource type="Script" uid="uid://b8xj0u04ugjav" path="res://scenes/Items/itemScripts/cobble.gd" id="1_6ld7e"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eiqnj"]
 albedo_color = Color(0.4827509, 0.0004963243, 0.5629755, 1)

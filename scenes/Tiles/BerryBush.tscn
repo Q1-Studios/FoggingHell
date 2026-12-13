@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dq7sjbvchxqyr"]
 
-[ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scripts/berry_bush.gd" id="1_pdbt5"]
+[ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scenes/Tiles/TileScripts/berry_bush.gd" id="1_pdbt5"]
 [ext_resource type="PackedScene" uid="uid://5dfsjbmhax6n" path="res://assets/tiles/berrybush/berrybush.glb" id="2_8pl4v"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sq1v2"]
