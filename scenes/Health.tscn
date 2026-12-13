@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://do3af4ndctid4"]
+
+[ext_resource type="Texture2D" uid="uid://cejb5jtd6lmb1" path="res://assets/textures/CraftingUI/empty.png" id="1_fhgk0"]
+[ext_resource type="Script" uid="uid://bt28kjtvmnpqs" path="res://scenes/health.gd" id="1_ha6pp"]
+[ext_resource type="Texture2D" uid="uid://dxcfqx6qr454d" path="res://assets/textures/CraftingUI/full.png" id="2_ha6pp"]
+
+[node name="Health" type="Control" unique_id=248922419]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ha6pp")
+
+[node name="Health1" type="TextureRect" parent="." unique_id=570122997]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HeartFull" type="TextureRect" parent="Health1" unique_id=2018181573]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -21.0
+offset_right = 82.0
+offset_bottom = 67.0
+texture = ExtResource("1_fhgk0")
+
+[node name="Empty" type="TextureRect" parent="Health1" unique_id=556131552]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -20.0
+offset_right = 82.0
+offset_bottom = 68.0
+texture = ExtResource("2_ha6pp")
+
+[node name="Health2" type="TextureRect" parent="." unique_id=2138813941]
+layout_mode = 0
+offset_left = 41.0
+offset_right = 105.0
+offset_bottom = 64.0
+
+[node name="Full" type="TextureRect" parent="Health2" unique_id=1872406709]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -21.0
+offset_right = 82.0
+offset_bottom = 67.0
+texture = ExtResource("1_fhgk0")
+
+[node name="Empty" type="TextureRect" parent="Health2" unique_id=496297753]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -20.0
+offset_right = 82.0
+offset_bottom = 68.0
+texture = ExtResource("2_ha6pp")
+
+[node name="Health3" type="TextureRect" parent="." unique_id=1258624816]
+layout_mode = 0
+offset_left = 82.0
+offset_right = 146.0
+offset_bottom = 64.0
+
+[node name="Full" type="TextureRect" parent="Health3" unique_id=1672347515]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -21.0
+offset_right = 82.0
+offset_bottom = 67.0
+texture = ExtResource("1_fhgk0")
+
+[node name="Empty" type="TextureRect" parent="Health3" unique_id=1283698380]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -20.0
+offset_right = 82.0
+offset_bottom = 68.0
+texture = ExtResource("2_ha6pp")
