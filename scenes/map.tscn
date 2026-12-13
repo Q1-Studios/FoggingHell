@@ -20,6 +20,7 @@
 [ext_resource type="Material" uid="uid://dm4mur32dghib" path="res://assets/tiles/cliffs/IndestructibleStone.tres" id="13_gw3fx"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_sblvu"]
+geometry_parsed_geometry_type = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c00ee"]
 transparency = 1
