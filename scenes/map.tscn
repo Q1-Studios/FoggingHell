@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c37y4e1mte5kw" path="res://scenes/player.tscn" id="2_paxxb"]
 [ext_resource type="PackedScene" uid="uid://3o6dh88un3n" path="res://scenes/mainCamera.tscn" id="4_2klcf"]
 [ext_resource type="AudioStream" uid="uid://w32mn20o1rg2" path="res://assets/music/main_theme.ogg" id="6_2lpho"]
-[ext_resource type="PackedScene" uid="uid://dk63ruiddeqe5" path="res://scenes/fogTest.tscn" id="6_2lpho"]
+[ext_resource type="PackedScene" uid="uid://dk63ruiddeqe5" path="res://scenes/fogTest.tscn" id="7_nakos"]
 
 [node name="Map" type="Node3D" unique_id=227942249]
 script = ExtResource("1_0cso3")
@@ -39,7 +39,8 @@ color = Color(1, 0, 0, 1)
 stream = ExtResource("6_2lpho")
 volume_db = -15.0
 autoplay = true
-[node name="FogTest" parent="." unique_id=470453600 instance=ExtResource("6_2lpho")]
+
+[node name="FogTest" parent="." unique_id=470453600 instance=ExtResource("7_nakos")]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0, -5, 0)
 
 [node name="FogMovementTimer" type="Timer" parent="." unique_id=36012112]
