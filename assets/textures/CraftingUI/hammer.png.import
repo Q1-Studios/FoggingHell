@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3lnqcwxm356u"
-path="res://.godot/imported/hammer.png-7bf7cdbd2c7d8d7d1dcd3d05129f3a79.ctex"
+path="res://.godot/imported/Hammer.png-e08039a4fa0107c454410a1c389d1006.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/CraftingUI/hammer.png"
-dest_files=["res://.godot/imported/hammer.png-7bf7cdbd2c7d8d7d1dcd3d05129f3a79.ctex"]
+source_file="res://assets/textures/CraftingUI/Hammer.png"
+dest_files=["res://.godot/imported/Hammer.png-e08039a4fa0107c454410a1c389d1006.ctex"]
 
 [params]
 
