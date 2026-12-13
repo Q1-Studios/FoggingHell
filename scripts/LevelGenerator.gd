@@ -72,7 +72,7 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	
 	
 	var mission = [
-		Vector2(InventoryEnums.ITEMS.HAMMER, 1),
+		Vector2(InventoryEnums.ITEMS.HAMMER, 0),
 		Vector2(InventoryEnums.ITEMS.WOOD, rng.randi_range(1, 3*int(difficulty))),
 		Vector2(InventoryEnums.ITEMS.STONE, rng.randi_range(0, 3*int(difficulty))),
 		Vector2(InventoryEnums.ITEMS.BERRY, berriegoal),

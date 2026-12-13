@@ -24,7 +24,7 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export_range(0.0, 0.3) var lake_coverage_max = 0.08
 @export var min_lake_size = 6
 @export var river_count_min = 1
-@export var river_count_max = 3
+@export var river_count_max = 2
 @export var river_width_min = 1
 @export var river_width_max = 3
 @export var river_wobble = 6.0
@@ -42,9 +42,9 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export_range(0.0, 1.0) var zone_split_b = 0.62 # B < split -> tree/stone, else bush/grassland
 @export_range(0.0, 0.5) var zoneBlendRange = 0.05 # width of the blended border
 # D threshold, lower = denser
-@export_range(0.0, 1.0) var tree_density = 0.4
-@export_range(0.0, 1.0) var stone_density = 0.6
-@export_range(0.0, 1.0) var bush_density = 0.6
+@export_range(0.0, 1.0) var tree_density = 0.5
+@export_range(0.0, 1.0) var stone_density = 0.7
+@export_range(0.0, 1.0) var bush_density = 0.7
 @export_range(0.0, 1.0) var grassland_density = 0.9
 
 @export_group("Rare resources")
@@ -71,7 +71,7 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export var bridgeScene = preload("res://scenes/Tiles/Bridge.tscn")
 
 var width: int = 30
-var length: int = 120
+var length: int = 60
 
 var hut_position: Vector3i
 var start_position: Vector3i

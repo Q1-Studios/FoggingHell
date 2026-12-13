@@ -82,7 +82,6 @@ func handleWheelNav() -> void:
 func _get_crafting_recipe(recipe: Array) -> String:
 	var lines := PackedStringArray()
 	for vector: Vector2 in recipe:
-		print("Ingredient ", vector)
 		var item_name = InventoryEnums.ITEMS.find_key(vector.x as int)
 		if item_name == null:
 			item_name = "UNKNOWN"

@@ -2,15 +2,30 @@
 
 [ext_resource type="PackedScene" uid="uid://gagogpealg5d" path="res://assets/tiles/coalore/CoalOre.glb" id="1_cv85j"]
 [ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="2_a6tew"]
+[ext_resource type="AudioStream" uid="uid://bc7f5dkn7mcxu" path="res://assets/sounds/rock_chop/rock_chop_1.wav" id="3_2j2b4"]
+[ext_resource type="AudioStream" uid="uid://dt06pdvrcytoy" path="res://assets/sounds/rock_chop/rock_chop_2.wav" id="4_pvdk0"]
+[ext_resource type="AudioStream" uid="uid://4i88cemlwuso" path="res://assets/sounds/rock_chop/rock_chop_3.wav" id="5_e4igc"]
+[ext_resource type="AudioStream" uid="uid://ct7ml21rej035" path="res://assets/sounds/rock_chop/rock_chop_4.wav" id="6_gbut7"]
+[ext_resource type="AudioStream" uid="uid://b7b1gs0p5htpm" path="res://assets/sounds/rock_chop/rock_chop_5.wav" id="7_jx7xm"]
+[ext_resource type="AudioStream" uid="uid://chr68admbk0si" path="res://assets/sounds/rock_chop/rock_chop_6.wav" id="8_vthok"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bk4hr"]
 size = Vector3(1.0349984, 1.4133664, 1.0190964)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_arqdp"]
+streams_count = 6
+stream_0/stream = ExtResource("3_2j2b4")
+stream_1/stream = ExtResource("4_pvdk0")
+stream_2/stream = ExtResource("5_e4igc")
+stream_3/stream = ExtResource("6_gbut7")
+stream_4/stream = ExtResource("7_jx7xm")
+stream_5/stream = ExtResource("8_vthok")
 
 [node name="Coal" type="Node3D" unique_id=638906192]
 
 [node name="CoalOre" parent="." unique_id=2013779343 instance=ExtResource("1_cv85j")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="CoalOre/coal" parent_id_path=PackedInt32Array(2013779343, 1988663093) index="0" unique_id=259713439]
+[node name="StaticBody3D" type="StaticBody3D" parent="CoalOre/coal" parent_id_path=PackedInt32Array(2013779343, 1603968524) index="0" unique_id=259713439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011505246, 0.64757407, 0.010160446)
 script = ExtResource("2_a6tew")
 
@@ -18,5 +33,10 @@ script = ExtResource("2_a6tew")
 shape = SubResource("BoxShape3D_bk4hr")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="CoalOre/coal/StaticBody3D/CollisionShape3D" unique_id=163652416]
+
+[node name="ChopSFX" type="AudioStreamPlayer3D" parent="CoalOre/coal/StaticBody3D" unique_id=862372470]
+stream = SubResource("AudioStreamRandomizer_arqdp")
+volume_db = -15.0
+unit_size = 8.0
 
 [editable path="CoalOre"]
