@@ -37,33 +37,25 @@ func collision_logic() -> void:
 		print("active hand was null (This print is in raycast)")
 		return
 	
-	# TEMP
-	if( is_instance_of(collider, Interactible)):
+	if collider is Interactible:
 		collider = collider as Interactible
-		collider.damage_self(DAMAGE_AMOUNT)
-	
-	#match parentPlayer.active_hand:
-	#	InventoryEnums.ITEMS.PICKAXE:
-	#		if collider is Rock:
-	#			(collider as Rock).damage_self(DAMAGE_AMOUNT)
-	#			#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.STONE)
-	#			
-	#	InventoryEnums.ITEMS.AXE:
-	#		if collider is OurTree:
-	#			(collider as OurTree).damage_self(DAMAGE_AMOUNT)
-	#			#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.WOOD)
-	#	InventoryEnums.ITEMS.FISHING_POLE:
-	#				if collider is Water:
-	#					(collider as Water).fish_4_fish()
-	#					collider.queue_free()
-	#			
-	#	_:
-	#		if collider is BerryBush:
-	#			#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.BERRY)
-	#			(collider as BerryBush).damage_self(DAMAGE_AMOUNT)
+		
+		var active_item = parentPlayer.active_hand;
+		if can_harvest(collider, active_item):
+			print("Start harvesting")
+			collider.damage_self(DAMAGE_AMOUNT)
+			
+		# Handle collision with water
+		if collider is Water:
+			var water = collider as Water
+			if active_item == InventoryEnums.ITEMS.BRIDGE:
+				water.place_bridge()
+			elif active_item == InventoryEnums.ITEMS.FISHING_POLE:
+				water.fish_4_fish()
 
 	if collider is PlayerHead:
 		# pick up player head
+		var player_head = collider as PlayerHead
 		print("Collected a crumbled friend")
 		var success: bool = pickupMultipleItems([
 			InventoryEnums.ITEMS.PLAYER_HEAD,
@@ -71,13 +63,20 @@ func collision_logic() -> void:
 			InventoryEnums.ITEMS.PLAYER_LEGS
 		])
 		if success: 
-			(collider as PlayerHead).pickup()
-	elif is_instance_of(collider, PickupItem):
+			player_head.pickup()
+			
+	elif collider is PickupItem:
 		var item = collider as PickupItem
-		
 		if pickupItem(item.get_item_enum()):
 			item.queue_free()
-					
+
+func can_harvest(node: Interactible, active_item: InventoryEnums.ITEMS) -> bool:
+	return	(
+		node is BerryBush 
+		or node is Rock && active_item == InventoryEnums.ITEMS.PICKAXE
+		or node is OurTree && active_item == InventoryEnums.ITEMS.AXE	
+	)
+		
 
 func _find_goal_hut(node: Node) -> GoalHut:
 	for i in 5:

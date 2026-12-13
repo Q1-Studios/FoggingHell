@@ -9,6 +9,7 @@ func place_bridge() -> void:
 	var item = bridgeScene.instantiate()
 	interactibleScene.add_child(item)
 	item.global_position = tileRoot.global_position
+	queue_free()
 
 func fish_4_fish() -> void:
 	print("Fischi, Fischi, Fischi...")
