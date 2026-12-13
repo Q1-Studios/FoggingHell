@@ -1,11 +1,13 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b83mcqvyytv5l"]
 
 [ext_resource type="Shader" uid="uid://v31i1amh2mp1" path="res://assets/models/PixelShader.gdshader" id="1_2t83d"]
+[ext_resource type="Material" uid="uid://3vd3beopoa0" path="res://assets/models/XRay.tres" id="1_53n3n"]
 [ext_resource type="Texture2D" uid="uid://dk67b4oxytchp" path="res://assets/textures/backpack.png" id="2_2t83d"]
 
 [resource]
-render_priority = 0
+render_priority = 2
+next_pass = ExtResource("1_53n3n")
 shader = ExtResource("1_2t83d")
 shader_parameter/Texture = ExtResource("2_2t83d")
 shader_parameter/pixel_count = 64.0
-shader_parameter/tint = Color(0.8592581, 0, 0.2084023, 1)
+shader_parameter/tint = Color(0.74682623, 0, 0.1756165, 1)

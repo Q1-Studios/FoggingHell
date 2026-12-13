@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://br0mwq6st0q1h"]
 
 [ext_resource type="PackedScene" uid="uid://edjtbo8ottoe" path="res://assets/tiles/waterblock/WaterBlock.glb" id="1_3s4rr"]
+[ext_resource type="Script" uid="uid://3g60y2ssb0xf" path="res://assets/tiles/waterblock/water_block.gd" id="2_1kd0u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1kd0u"]
 size = Vector3(1, 2.2000475, 1)
@@ -10,8 +11,10 @@ size = Vector3(1, 2.2000475, 1)
 [node name="WaterBlock" parent="." unique_id=1857328335 instance=ExtResource("1_3s4rr")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(1857328335, 718210443) index="0" unique_id=1380534846]
+[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(1857328335, 155279166) index="0" unique_id=1380534846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40805542, 0)
+collision_layer = 3
+script = ExtResource("2_1kd0u")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WaterBlock/WaterModel/StaticBody3D" unique_id=2087879153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6919683, 0)

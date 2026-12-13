@@ -17,8 +17,8 @@ config/icon="res://assets/sprites/icon.svg"
 
 [autoload]
 
-RecipeDictionary="*uid://cerw2k8lbw1nc"
 InventoryEnums="*uid://cpnaq82nbp6ft"
+RecipeDictionary="*uid://cerw2k8lbw1nc"
 
 [display]
 

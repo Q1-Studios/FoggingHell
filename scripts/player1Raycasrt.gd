@@ -43,6 +43,15 @@ func collision_logic() -> void:
 				(collider as OurTree).damage_self(DAMAGE_AMOUNT)
 				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.WOOD)
 				
+		InventoryEnums.ITEMS.BRIDGE:
+			if collider is Water:
+				(collider as Water).place_bridge()
+				collider.queue_free()
+				
+		InventoryEnums.ITEMS.FISHING_POLE:
+				if collider is Water:
+					(collider as Water).fish_4_fish()
+					collider.queue_free()
 		_:
 			if collider is BerryBush:
 				#emit_signal("damageResource", DAMAGE_AMOUNT, InventoryEnums.ITEMS.BERRY)

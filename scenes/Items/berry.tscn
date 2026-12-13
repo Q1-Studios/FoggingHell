@@ -1,22 +1,17 @@
 [gd_scene format=3 uid="uid://ct86bualbcfn7"]
 
-[ext_resource type="Script" uid="uid://b8xj0u04ugjav" path="res://scenes/Items/itemScripts/cobble.gd" id="1_q3b2i"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1kxkh"]
-albedo_color = Color(1, 0.26666668, 0.14117648, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_mpka2"]
-material = SubResource("StandardMaterial3D_1kxkh")
+[ext_resource type="Script" uid="uid://c336iaa1aasb1" path="res://scenes/Items/itemScripts/berry.gd" id="1_w8mp5"]
+[ext_resource type="PackedScene" uid="uid://34rnu7wamw21" path="res://assets/models/items/Berry.glb" id="2_w8mp5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1kxkh"]
 
 [node name="Berry" type="Node3D" unique_id=604941637]
 
 [node name="Berry" type="RigidBody3D" parent="." unique_id=60697372]
-script = ExtResource("1_q3b2i")
+script = ExtResource("1_w8mp5")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Berry" unique_id=1014840701]
-mesh = SubResource("SphereMesh_mpka2")
+[node name="Berry" parent="Berry" unique_id=1715632361 instance=ExtResource("2_w8mp5")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.35923755, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Berry" unique_id=744589434]
 shape = SubResource("BoxShape3D_1kxkh")

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://3vd3beopoa0"]
+
+[ext_resource type="Shader" uid="uid://0tf34ivuuv30" path="res://assets/models/XRay.gdshader" id="1_seqoq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_seqoq")
+shader_parameter/Tint = Color(0.96818835, 0.9501073, 0.9837759, 1)

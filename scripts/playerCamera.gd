@@ -38,8 +38,11 @@ func _physics_process(_delta: float) -> void:
 	
 	var camera_position = Vector3(pos_x, global_position.y, pos_z) - camera_offset
 	global_position = global_position.lerp(camera_position, lerp_speed)
-	
+
+@export var disableInvAndCraftOverrideHack:bool = false	
 func spawnInvAndCraft() -> void:
+	if disableInvAndCraftOverrideHack:
+		return
 	var counter = 0
 	for currPlayer in players:
 		var newInv = invScene.instantiate()

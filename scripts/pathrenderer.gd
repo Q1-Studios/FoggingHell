@@ -1,4 +1,3 @@
-@tool
 extends Node3D
 
 @export var bake_interval: float = 0.1
@@ -13,7 +12,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-var t: float = 0.0
+var t: float = 5000000.0
 func _process(delta: float) -> void:
 	if t<pollrate:
 		t+=delta
