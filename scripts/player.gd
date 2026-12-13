@@ -29,6 +29,7 @@ signal pleaseSpawnCraftedItem(itemVetor: Array)
 @onready var player_model: PlayerModel = $Rotation/PlayerChar
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var walking_sfx: AudioStreamPlayer3D = $WalkingSFX
+@onready var drop_item_sfx: AudioSteamPlayer3D = $DropItemSFX
 
 var healthScript:Node
 
@@ -221,6 +222,7 @@ func removeSpecificVector(duplicateInv, item) -> int:
 
 func dropSpecificItemFromInventory(inventorySlot) -> void:
 	var poppedVector = inventory_array.pop_at(inventorySlot)
+	drop_item_sfx.play()
 	print(poppedVector.x)
 	for iteration in range(poppedVector.y):
 		var signalVector = [poppedVector.x, 1.0, name]
