@@ -4,7 +4,7 @@ class_name Player
 signal health_update(health: float)
 signal endurance_update(endurance: float)
 
-signal pleaseSpawnCraftedItem(itemVetor: Vector2)
+signal pleaseSpawnCraftedItem(itemVetor: Array)
 
 @export_category("Misc")
 @export var player_number: int = 1;
@@ -38,7 +38,6 @@ var playerParent = get_parent()
 var playerId: String = str("player", player_number);
 var health: float
 var endurance: float
-
 
 func _ready() -> void:
 	(player_model.backpack as Backpack).set_color(color)
@@ -189,7 +188,8 @@ func craft(itemVector) -> void:
 			
 	if itemRecipeDuplicate.is_empty():
 		inventory_array = inventoryDuplicate
-		emit_signal("pleaseSpawnCraftedItem", itemVector)
+		var signalVector = [itemVector[0], itemVector[1], name]
+		emit_signal("pleaseSpawnCraftedItem", signalVector)
 		print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
 
 func removeSpecificVector(duplicateInv, item) -> int:

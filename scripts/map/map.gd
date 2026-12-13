@@ -19,8 +19,13 @@ class_name Map
 
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 
+var players: Array[Node3D]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	for player in get_tree().get_nodes_in_group("Players"):
+		players.append(player as Player)
+		player.pleaseSpawnCraftedItem.connect(spawnItem)
 	# [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
 	var level =  await levelGenerator.generateLevel(3.0, 0)
 	
@@ -100,6 +105,35 @@ func spawn_wolphies(blobs: Array, rng: RandomNumberGenerator) -> void:
 			wolphi.scale = Vector3.ONE * wolphi_scale
 			wolphi.global_position = tile
 	
+func spawnItem(itemData: Array):
+	var currentPlayer = players[0]
+	for player in players:
+		if player.name == itemData[2]:
+			currentPlayer = player
+	
+	
+	var itemId = itemData[0]
+	var count = itemData[1]
+	
+	for i in range(count):
+		var item = _esKrachtSwitchCaseIdToSceneIsShiachAberKeineZeit(itemId).instantiate()
+		levelGenerator.add_child(item)
+		item.global_position = currentPlayer.global_position + Vector3.UP * 0.6
+	print(itemData)
 
 func _on_fog_movement_timer_timeout() -> void:
 	the_fog.global_position.z += fog_movement_speed
+	
+	
+func _esKrachtSwitchCaseIdToSceneIsShiachAberKeineZeit(itemId) -> PackedScene:
+	match itemId:
+		ItemEnums.ITEMS.HAMMER:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.FISHING_POLE:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.WEAPON_WOOD:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.WEAPON_IRON:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.TORCH:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.BRIDGE:  return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.REVIVE: return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Plank.tscn")
+		ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Plank.tscn")
+		_: return preload("res://scenes/Items/Plank.tscn")

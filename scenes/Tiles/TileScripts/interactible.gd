@@ -10,10 +10,7 @@ func takeDamage(damage_amount, itemScene) -> void:
 	print(health)
 	if health == 0:
 		var tileRoot = get_parent().get_parent().get_parent()
-		var interactibleScene = tileRoot.get_parent()
-		var item = itemScene.instantiate()
-		interactibleScene.add_child(item)
-		item.global_position = tileRoot.global_position + Vector3.UP * drop_height
+		spawnItem(itemScene)
 		tileRoot.queue_free()
 
 func spawnItem(itemScene) -> void:
