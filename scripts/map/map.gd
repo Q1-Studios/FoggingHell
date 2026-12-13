@@ -2,8 +2,8 @@ extends Node3D
 class_name Map
 
 @export_category("Fog")
-@export var fog_spawn_offset_z = 20.0
-@export var fog_spawn_offset_x = 30.0
+@export var fog_spawnOffset_z = 20.0
+@export var fog_spawnOffset_x = 30.0
 @export var fog_movement_speed: float = 0.5
 @export var fog_damage: float = 30.0
 @export var fog_damage_range: float = 1.0
@@ -24,7 +24,7 @@ class_name Map
 
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
 
-var players: Array[Node3D]
+var players: Array[CharacterBody3D]
 @export var difficulty: float = 1.0
 var spawned_wolphies: bool = false
 var goal_hut: GoalHut
@@ -62,7 +62,9 @@ func start_level(is_first: bool) -> void:
 	print("Level difficulty %s mission: %s" % [difficulty, str(mission)])
 	
 	if is_first:
-		$Players/Player.position = world_start + Vector3(2, 0, -2)
+		for i in players.size():
+			players[i].global_position = world_start + _spawnOffset(i)
+			players[i].velocity = Vector3.ZERO
 
 		fog_movement_timer.autostart = true
 		fog_damage_cooldown_timer.one_shot = true
@@ -144,6 +146,8 @@ func spawn_wolphies(blobs: Array, world_start: Vector3, rng: RandomNumberGenerat
 			chosen_blob_indices.append(index)
 	
 func spawnItem(itemData: Array):
+	if players.is_empty():
+		return
 	var currentPlayer = players[0]
 	for player in players:
 		if player.name == itemData[2]:
@@ -165,14 +169,20 @@ func teleportLatePlayers(world_start: Vector3) -> void:
 	for player in players:
 		if player.global_position.z >= world_start.z - laggingPlayerDistance:
 			continue
-		player.global_position = world_start + Vector3(-2 - slot, 0, -2)
+		player.global_position = world_start + _spawnOffset(slot)
 		player.velocity = Vector3.ZERO
 		slot += 1
 
 
+func _spawnOffset(slot: int) -> Vector3:
+	var side: float = -1.0 if slot % 2 == 0 else 1.0
+	var distance: float = 2.0 + floorf(slot / 2.0)
+	return Vector3(side * distance, 0, -2)
+
+
 func reset_fog(world_start: Vector3) -> void:
 	var spawn_point: Vector3 = world_start + Vector3(2, 0, -2)
-	the_fog.global_position = spawn_point - Vector3(fog_spawn_offset_x, 0, fog_spawn_offset_z)
+	the_fog.global_position = spawn_point - Vector3(fog_spawnOffset_x, 0, fog_spawnOffset_z)
 	place_lightning()
 
 

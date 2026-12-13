@@ -28,6 +28,9 @@ func _ready() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
+	if players.is_empty():
+		return # Dispatch amount of Y compute groups (536870913) is larger than device limit (65535)
+
 	var pos_x: float = 0.0
 	var pos_z: float = 0.0
 	
