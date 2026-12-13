@@ -205,8 +205,6 @@ func dropSpecificItemFromInventory(inventorySlot) -> void:
 		# needs to call the spawning mechanism in interactible.spawnItem(itemScene)
 		pass
 	
-
-	
 func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
 	var item = inventory_array[inventorySlot]
 	item.y -= 1

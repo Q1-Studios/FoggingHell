@@ -1,2 +1,5 @@
-class_name Pickup
+@abstract 
+class_name PickupItem 
 extends Node3D
+	
+@abstract func get_item_enum() -> InventoryEnums.ITEMS

@@ -57,22 +57,11 @@ func collision_logic() -> void:
 		])
 		if success: 
 			(collider as PlayerHead).pickup()
-	elif is_instance_of(collider, Pickup):
-		match collider.name:
-			"Plank":
-				print("collected plank")
-				if pickupItem(InventoryEnums.ITEMS.WOOD):
-					collider.queue_free()
-				
-			"Cobble":
-				print("collected cobble")
-				if pickupItem(InventoryEnums.ITEMS.STONE):
-					collider.queue_free()
-				
-			"Berry":
-				print("collected berry")
-				if pickupItem(InventoryEnums.ITEMS.BERRY):
-					collider.queue_free()
+	elif is_instance_of(collider, PickupItem):
+		var item = collider as PickupItem
+		pickupItem(item.get_item_enum())
+		item.queue_free()
+					
 
 func pickupMultipleItems(pickupEnums: Array[InventoryEnums.ITEMS]) -> bool:
 	if (playerInv.size() + pickupEnums.size()) > INVENTORY_MAX_SIZE:
