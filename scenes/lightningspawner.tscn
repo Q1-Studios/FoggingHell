@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://civeawcseuhgn"]
+
+[ext_resource type="Script" uid="uid://bbdwbfa2363jf" path="res://scripts/pathrenderer.gd" id="1_lgl3i"]
+[ext_resource type="Script" uid="uid://cmm2u7vuvqnv4" path="res://scripts/boltgen.gd" id="2_iq2d1"]
+[ext_resource type="PackedScene" uid="uid://bn0rsf1whbtv3" path="res://assets/models/sublightningbolt.tscn" id="3_7j3yo"]
+[ext_resource type="PackedScene" uid="uid://kgnip53jj18u" path="res://assets/models/testmarker.tscn" id="4_k0xlp"]
+[ext_resource type="PackedScene" uid="uid://ds0lvsxi28oj8" path="res://assets/models/oaschwuerfl.tscn" id="5_abmhb"]
+
+[sub_resource type="Curve3D" id="Curve3D_uapra"]
+bake_interval = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_n1psn"]
+
+[sub_resource type="Curve3D" id="Curve3D_2cfcp"]
+bake_interval = 0.1
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -6.97, 8.435, 7.565, 0, 0, 0, 0, 0, 0, 9.755, 0, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="LIGHTNINGSPAWNER" type="Node3D" unique_id=602119527]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, 0)
+
+[node name="Pathrenderer" type="Node3D" parent="." unique_id=1605074664 node_paths=PackedStringArray("childHolder")]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, 0)
+script = ExtResource("1_lgl3i")
+childHolder = NodePath("Elements")
+pollrate = 0.1
+
+[node name="Node3D" type="Path3D" parent="Pathrenderer" unique_id=1846757299 node_paths=PackedStringArray("strikeTarget", "originMarker")]
+curve = SubResource("Curve3D_uapra")
+script = ExtResource("2_iq2d1")
+strikeTarget = NodePath("Target")
+originMarker = NodePath("Origin")
+lightningSegments = 15
+rate = 25.0
+subLightningProbability = 0.8
+subLightning = ExtResource("3_7j3yo")
+testlocationroot = ExtResource("4_k0xlp")
+testlocationthing = ExtResource("5_abmhb")
+
+[node name="Origin" type="Marker3D" parent="Pathrenderer/Node3D" unique_id=100989016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.729, 6.031, 12.926)
+gizmo_extents = 4.78
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pathrenderer/Node3D/Origin" unique_id=194262304]
+visible = false
+mesh = SubResource("BoxMesh_n1psn")
+
+[node name="Target" type="Marker3D" parent="Pathrenderer/Node3D" unique_id=2090874724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.429, -0.491, 12.434)
+gizmo_extents = 4.78
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pathrenderer/Node3D/Target" unique_id=315929532]
+visible = false
+mesh = SubResource("BoxMesh_n1psn")
+
+[node name="Elements" type="Node3D" parent="Pathrenderer" unique_id=1824671705]
+
+[node name="Path3D" type="Path3D" parent="Pathrenderer" unique_id=657023996]
+visible = false
+curve = SubResource("Curve3D_2cfcp")
