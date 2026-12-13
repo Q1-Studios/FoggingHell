@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ubcpnscis6k"
-path="res://.godot/imported/grassfloorthing.glb-15e8a9920163fa7c85f5f4056cac5143.scn"
+path="res://.godot/imported/grassfloorthing.glb-b62820572bcd77642ad89a108679fe75.scn"
 
 [deps]
 
-source_file="res://assets/grassfloorthing.glb"
-dest_files=["res://.godot/imported/grassfloorthing.glb-15e8a9920163fa7c85f5f4056cac5143.scn"]
+source_file="res://assets/models/grassfloorthing.glb"
+dest_files=["res://.godot/imported/grassfloorthing.glb-b62820572bcd77642ad89a108679fe75.scn"]
 
 [params]
 

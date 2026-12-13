@@ -1,16 +1,16 @@
 [gd_scene format=4 uid="uid://oedttxc3qo0l"]
 
 [ext_resource type="Script" uid="uid://cbswo8l6deg2r" path="res://scripts/playerModel.gd" id="1_3re2q"]
-[ext_resource type="Material" uid="uid://bel13j51qgebt" path="res://assets/Shader/Foot.tres" id="2_ffv42"]
-[ext_resource type="Material" uid="uid://c4tyjhn84iask" path="res://assets/Shader/Arm.tres" id="3_qwgns"]
+[ext_resource type="Material" uid="uid://bel13j51qgebt" path="res://assets/shaders/Foot.tres" id="2_ffv42"]
+[ext_resource type="Material" uid="uid://c4tyjhn84iask" path="res://assets/shaders/Arm.tres" id="3_qwgns"]
 [ext_resource type="Script" uid="uid://jcctltul6h33" path="res://scripts/backpack.gd" id="4_3re2q"]
-[ext_resource type="Material" uid="uid://ddcp1dfjh6ai0" path="res://assets/Shader/Head.tres" id="5_8i2et"]
+[ext_resource type="Material" uid="uid://ddcp1dfjh6ai0" path="res://assets/shaders/Head.tres" id="5_8i2et"]
 [ext_resource type="Script" uid="uid://ccvne8h6vxgl3" path="res://scripts/head.gd" id="5_ffv42"]
 [ext_resource type="Material" uid="uid://3vd3beopoa0" path="res://assets/models/XRay.tres" id="5_qwgns"]
 [ext_resource type="Material" uid="uid://b4efxr56xcdr0" path="res://assets/models/Material.003.tres" id="6_gqpl7"]
-[ext_resource type="Material" uid="uid://dwrnat3u2lw8i" path="res://assets/Shader/Torso.tres" id="7_noo1q"]
+[ext_resource type="Material" uid="uid://dwrnat3u2lw8i" path="res://assets/shaders/Torso.tres" id="7_noo1q"]
 [ext_resource type="Texture2D" uid="uid://da4aamebh5r1d" path="res://assets/textures/CraftingUI/player-arrow.png" id="10_8i2et"]
-[ext_resource type="Script" uid="uid://c4q0crxcqlmuy" path="res://scenes/player_icon.gd" id="11_gqpl7"]
+[ext_resource type="Script" uid="uid://c4q0crxcqlmuy" path="res://scripts/player_icon.gd" id="11_gqpl7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0tl2j"]
 resource_name = "Material.006"

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://7d0dnxieng2k"
-path="res://.godot/imported/credits.glb-296a99f9605cf3f5883c9c7a5d2ae646.scn"
+path="res://.godot/imported/credits.glb-cc43c06543f46a1aae4d419efe839609.scn"
 
 [deps]
 
-source_file="res://assets/credits.glb"
-dest_files=["res://.godot/imported/credits.glb-296a99f9605cf3f5883c9c7a5d2ae646.scn"]
+source_file="res://assets/models/credits.glb"
+dest_files=["res://.godot/imported/credits.glb-cc43c06543f46a1aae4d419efe839609.scn"]
 
 [params]
 
