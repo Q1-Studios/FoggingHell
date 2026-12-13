@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dysihqjao4mve" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://y2vkc73hp406" path="res://scripts/player1Raycasrt.gd" id="2_g2els"]
 [ext_resource type="PackedScene" uid="uid://oedttxc3qo0l" path="res://scenes/PlayerChar.tscn" id="3_qhqgy"]
-[ext_resource type="AudioStream" uid="uid://cwak3u35i3e1w" path="res://assets/sounds/walking_loop.ogg" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://cwak3u35i3e1w" path="res://assets/sounds/walking/walking_loop.ogg" id="4_dqkch"]
 [ext_resource type="AudioStream" uid="uid://cgwmypd2tad5r" path="res://assets/sounds/drop/drop_1.wav" id="5_y4r1p"]
 [ext_resource type="AudioStream" uid="uid://cendxdoirv7s0" path="res://assets/sounds/drop/drop_2.wav" id="6_d2wvv"]
 [ext_resource type="AudioStream" uid="uid://47bp4u6qwmdu" path="res://assets/sounds/drop/drop_3.wav" id="7_3v2ag"]
@@ -17,7 +17,14 @@
 [ext_resource type="AudioStream" uid="uid://cdm0drh66af21" path="res://assets/sounds/eat/eat_2.wav" id="15_fulsm"]
 [ext_resource type="AudioStream" uid="uid://cv5qpiggcqp2d" path="res://assets/sounds/eat/eat_3.wav" id="16_4r5pv"]
 [ext_resource type="AudioStream" uid="uid://cts7vv40v27fy" path="res://assets/sounds/eat/eat_4.wav" id="17_60mlk"]
-[ext_resource type="AudioStream" uid="uid://c8dj25qxrvvnv" path="res://assets/sounds/crafting_complete.wav" id="18_fulsm"]
+[ext_resource type="AudioStream" uid="uid://c8dj25qxrvvnv" path="res://assets/sounds/crafting_complete/crafting_complete.wav" id="18_fulsm"]
+[ext_resource type="AudioStream" uid="uid://68ey7llrgid1" path="res://assets/sounds/damage/damage_2.wav" id="19_ke2ow"]
+[ext_resource type="AudioStream" uid="uid://c24q2xvgoabbx" path="res://assets/sounds/damage/damage_3.wav" id="20_ujl30"]
+[ext_resource type="AudioStream" uid="uid://dxacc1h3rxq36" path="res://assets/sounds/damage/damage_4.wav" id="21_31cv2"]
+[ext_resource type="AudioStream" uid="uid://cetq85nq1dum" path="res://assets/sounds/damage/damage_5.wav" id="22_pf23h"]
+[ext_resource type="AudioStream" uid="uid://60qxq36huhti" path="res://assets/sounds/damage/damage_6.wav" id="23_dt7fs"]
+[ext_resource type="AudioStream" uid="uid://badah3xpwan8c" path="res://assets/sounds/damage/damage_7.wav" id="24_wqfne"]
+[ext_resource type="AudioStream" uid="uid://dboxeo2md7byn" path="res://assets/sounds/damage/damage_8.wav" id="25_wnwbv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
 radius = 1.8476563
@@ -44,6 +51,17 @@ stream_0/stream = ExtResource("14_qfm1y")
 stream_1/stream = ExtResource("15_fulsm")
 stream_2/stream = ExtResource("16_4r5pv")
 stream_3/stream = ExtResource("17_60mlk")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4r5pv"]
+streams_count = 8
+stream_0/stream = ExtResource("19_ke2ow")
+stream_1/stream = ExtResource("19_ke2ow")
+stream_2/stream = ExtResource("20_ujl30")
+stream_3/stream = ExtResource("21_31cv2")
+stream_4/stream = ExtResource("22_pf23h")
+stream_5/stream = ExtResource("23_dt7fs")
+stream_6/stream = ExtResource("24_wqfne")
+stream_7/stream = ExtResource("25_wnwbv")
 
 [node name="Player" type="CharacterBody3D" unique_id=966253049 groups=["Players"]]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
@@ -89,5 +107,11 @@ unit_size = 8.0
 
 [node name="CraftCompleteSFX" type="AudioStreamPlayer3D" parent="." unique_id=335638877]
 stream = ExtResource("18_fulsm")
+volume_db = -10.0
+unit_size = 8.0
+
+[node name="DamageSFX" type="AudioStreamPlayer3D" parent="." unique_id=1569332164]
+transform = Transform3D(3.333333, 0, 0, 0, 3.333333, 0, 0, 0, 3.333333, 0, 0, 0)
+stream = SubResource("AudioStreamRandomizer_4r5pv")
 volume_db = -10.0
 unit_size = 8.0

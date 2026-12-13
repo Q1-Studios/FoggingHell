@@ -35,6 +35,7 @@ var hearts: int = 3
 @onready var player_crumble_sfx: AudioStreamPlayer3D = $PlayerCrumbleSFX
 @onready var eating_sfx: AudioStreamPlayer3D = $EatingSFX
 @onready var craft_complete_sfx: AudioStreamPlayer3D = $CraftCompleteSFX
+@onready var damage_sfx: AudioStreamPlayer3D = $DamageSFX
 
 var healthScript:Node
 
@@ -143,6 +144,7 @@ func heal(heal:int)-> void:
 
 func take_damage(dmg: float) -> void:
 	update_health(-dmg)
+	
 	if health < base_health/3*2 and hearts > 2:
 		healthScript.RemoveHealth()
 		hearts -= 1
@@ -157,6 +159,8 @@ func take_damage(dmg: float) -> void:
 		
 	if is_downed():
 		crumble_under_the_pressure()
+	else:
+		damage_sfx.play()
 		
 func crumble_under_the_pressure() -> void:
 	print("Player %s is crumbeling" % player_number)
