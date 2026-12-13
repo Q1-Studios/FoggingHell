@@ -99,6 +99,8 @@ var _overlap_grid = PackedInt32Array()
 var _overlap_safe = PackedByteArray()
 var _overlap_start: Vector3i
 
+var _instances = {} # scene instance placed on cell
+
 @onready var grid_map: GridMap = $GridMap
 
 
@@ -136,11 +138,18 @@ func _setOverlap(previous: Node, overlap: int) -> void:
 	_overlap_start = Vector3i(previous.hut_position.x, 1, previous.hut_position.z - from)
 
 
-func release_tail(rows: int) -> void:
-	for z in range(maxi(length - rows, 0), length):
+func hand_over_tail(rows: int, next_map: Node) -> void:
+	var from: int = maxi(length - rows, 0)
+	for z in range(from, length):
 		for x in width:
 			grid_map.set_cell_item(Vector3i(x, 0, z), GridMap.INVALID_CELL_ITEM)
 			grid_map.set_cell_item(Vector3i(x, 1, z), GridMap.INVALID_CELL_ITEM)
+			var key = Vector2i(x, z)
+			var node = _instances.get(key)
+			_instances.erase(key)
+			if is_instance_valid(node): # AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+				node.reparent(next_map)
+				next_map._instances[Vector2i(x, z - from)] = node
 
 
 
@@ -644,6 +653,10 @@ func _mergeTileLists() -> void:
 
 func placeTiles() -> void:
 	grid_map.clear()
+	for node in _instances.values():
+		if is_instance_valid(node):
+			node.queue_free()
+	_instances.clear()
 	var lib = grid_map.mesh_library
 	
 	var floor_id = lib.find_item_by_name("GrassBlockModel")
@@ -687,10 +700,13 @@ func placeTiles() -> void:
 				
 			
 func _instantiate(cell, scene) -> void:
+	if cell.z < overlap_rows: # reuse cells form previous map
+		return
 	var instance = scene.instantiate()
 	add_child(instance)
 	instance.global_position = cell_to_world(cell + Vector3i.UP)
 	instance.rotation.y = randi_range(1, 4)*PI
+	_instances[Vector2i(cell.x, cell.z)] = instance
 
 func mapToString() -> String:
 	var chars = {

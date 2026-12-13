@@ -21,7 +21,7 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	var previous = maps.back() if not maps.is_empty() else null
 	var level = map.new_level(difficulty, seed, previous, overlap_rows if previous else 0)
 	if previous:
-		previous.release_tail(overlap_rows) 
+		previous.hand_over_tail(overlap_rows, map)
 		
 	# Add NavigationRegion3D as parent and bake
 	var nav_region := NavigationRegion3D.new()
@@ -53,17 +53,19 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	
 	
 	var hut = preload("res://scenes/Tiles/Hut.tscn")
-	var instance = hut.instantiate()
-	var children = instance.get_children()
-	for child: Node3D in children:
-		child.visible = false
-	children[len(children)-1].visible = true
-	add_child(instance)
-	instance.global_position = map.cell_to_world(start_pos)
-	
-	
+	var instance: Node3D
+
+	if previous == null: # else -> starting hut is previous hut
+		instance = hut.instantiate()
+		var children = instance.get_children()
+		for child: Node3D in children:
+			child.visible = false
+		children[len(children)-1].visible = true
+		map.add_child(instance)
+		instance.global_position = map.cell_to_world(start_pos)
+
 	instance = hut.instantiate()
-	add_child(instance)
+	map.add_child(instance)
 	instance.global_position = map.cell_to_world(hut_pos)
 	
 	
