@@ -1,161 +1,42 @@
 [gd_scene format=4 uid="uid://q04n8hda6728"]
 
-[ext_resource type="Script" uid="uid://1caop5duijju" path="res://scripts/wolphi.gd" id="1_gr43c"]
-[ext_resource type="PackedScene" uid="uid://cxblkljvm3rws" path="res://scenes/Wolf.tscn" id="2_18cd8"]
-[ext_resource type="AudioStream" uid="uid://ch82k1dssye0u" path="res://assets/sounds/wolf_growl/wolf_growl_1.wav" id="3_2t0mh"]
-[ext_resource type="Script" uid="uid://dysihqjao4mve" path="res://scripts/player.gd" id="3_gj5y3"]
-[ext_resource type="AudioStream" uid="uid://btwcn8k62fpq5" path="res://assets/sounds/wolf_growl/wolf_growl_2.wav" id="4_6lq3u"]
-[ext_resource type="Script" uid="uid://y2vkc73hp406" path="res://scripts/player1Raycasrt.gd" id="4_6643n"]
+[ext_resource type="PackedScene" uid="uid://dgo4dfuxthtdb" path="res://scenes/wolphi.tscn" id="1_dsjw7"]
+[ext_resource type="PackedScene" uid="uid://c37y4e1mte5kw" path="res://scenes/player.tscn" id="2_altoc"]
 [ext_resource type="Script" uid="uid://duu36qamtggli" path="res://scripts/theFog.gd" id="4_uui5l"]
 [ext_resource type="PackedScene" uid="uid://ds8acbt1hit0c" path="res://assets/models/FogPillar.tscn" id="5_4hago"]
-[ext_resource type="PackedScene" uid="uid://oedttxc3qo0l" path="res://scenes/PlayerChar.tscn" id="5_5diu1"]
-[ext_resource type="AudioStream" uid="uid://brsp1jhhp0wlv" path="res://assets/sounds/wolf_growl/wolf_growl_3.wav" id="5_p4t2f"]
-[ext_resource type="AudioStream" uid="uid://cnk1hbak57v6l" path="res://assets/sounds/wolf_growl/wolf_growl_4.wav" id="6_5svdd"]
-[ext_resource type="AudioStream" uid="uid://cwak3u35i3e1w" path="res://assets/sounds/walking/walking_loop.ogg" id="6_c50wd"]
 [ext_resource type="Script" uid="uid://dux7k14p0gcwe" path="res://scripts/playerCamera.gd" id="7_bj6dx"]
-[ext_resource type="AudioStream" uid="uid://quc5v241co6s" path="res://assets/sounds/wolf_growl/wolf_growl_5.wav" id="7_ynpjd"]
-[ext_resource type="AudioStream" uid="uid://b1m1bnl3awrq6" path="res://assets/sounds/wolf_growl/wolf_growl_6.wav" id="8_adktw"]
-[ext_resource type="AudioStream" uid="uid://dcqaaauahnt2w" path="res://assets/sounds/wolf_howl/wolf_howl_1.wav" id="9_51tfi"]
 [ext_resource type="Script" uid="uid://bbdwbfa2363jf" path="res://scripts/pathrenderer.gd" id="9_wf3n4"]
 [ext_resource type="Material" uid="uid://0nov43he8b2y" path="res://assets/tiles/cabin3/LightWood.tres" id="10_kcrt3"]
-[ext_resource type="AudioStream" uid="uid://dd5m7sd85kpea" path="res://assets/sounds/wolf_howl/wolf_howl_2.wav" id="10_ld8e6"]
 [ext_resource type="Material" uid="uid://t2hmm65r0g1l" path="res://assets/tiles/cabin3/DarkBlue.tres" id="11_a5e1i"]
 [ext_resource type="Material" uid="uid://vepkeprl4kbu" path="res://assets/tiles/cabin3/TreeBark.tres" id="12_f107f"]
 [ext_resource type="Material" uid="uid://dkc6if1gs71fi" path="res://assets/tiles/cabin3/Light.tres" id="13_jqs8n"]
-[ext_resource type="AudioStream" uid="uid://qx3kf05kw3iy" path="res://assets/sounds/item_pickup/item_pickup_1.wav" id="13_lny70"]
 [ext_resource type="Material" uid="uid://bgvbe8p7qp7s3" path="res://assets/tiles/cliffs/Stone.tres" id="14_g7odu"]
-[ext_resource type="AudioStream" uid="uid://l3ayvj7xad5f" path="res://assets/sounds/item_pickup/item_pickup_2.wav" id="14_s0qq2"]
-[ext_resource type="AudioStream" uid="uid://cgwmypd2tad5r" path="res://assets/sounds/drop/drop_1.wav" id="15_gestv"]
-[ext_resource type="AudioStream" uid="uid://chiycwjpc20mw" path="res://assets/sounds/item_pickup/item_pickup_3.wav" id="15_i5xlu"]
 [ext_resource type="Material" uid="uid://dm4mur32dghib" path="res://assets/tiles/cliffs/IndestructibleStone.tres" id="15_i26lm"]
 [ext_resource type="Material" uid="uid://g2wh3ssii8m0" path="res://assets/tiles/berrybush/LightGreen.tres" id="16_cquq5"]
-[ext_resource type="AudioStream" uid="uid://cendxdoirv7s0" path="res://assets/sounds/drop/drop_2.wav" id="16_fe8n0"]
-[ext_resource type="AudioStream" uid="uid://c7pkeh11autn3" path="res://assets/sounds/item_pickup/item_pickup_4.wav" id="16_ugot8"]
-[ext_resource type="AudioStream" uid="uid://c8g6domra4xe" path="res://assets/sounds/item_pickup/item_pickup_5.wav" id="17_aq2ck"]
 [ext_resource type="Material" uid="uid://bjq78wlkpdnfm" path="res://assets/tiles/berrybush/BerryRed.tres" id="17_fnwml"]
-[ext_resource type="AudioStream" uid="uid://47bp4u6qwmdu" path="res://assets/sounds/drop/drop_3.wav" id="17_lny70"]
 [ext_resource type="PackedScene" uid="uid://cm58apebmjltf" path="res://assets/tiles/healplant/HealPlant.glb" id="18_5diu1"]
-[ext_resource type="AudioStream" uid="uid://crop07fjlgs0y" path="res://assets/sounds/drop/drop_4.wav" id="18_s0qq2"]
-[ext_resource type="AudioStream" uid="uid://x2n7psbe8ch8" path="res://assets/sounds/item_pickup/item_pickup_6.wav" id="18_sfq6r"]
-[ext_resource type="AudioStream" uid="uid://drly3evn3dw4f" path="res://assets/sounds/item_pickup/item_pickup_7.wav" id="19_5ya6m"]
 [ext_resource type="Script" uid="uid://cmm2u7vuvqnv4" path="res://scripts/boltgen.gd" id="19_bj6dx"]
 [ext_resource type="PackedScene" uid="uid://dk32wpm4vygey" path="res://assets/tiles/indestructiblestone/IndestructibleStone.glb" id="19_c50wd"]
-[ext_resource type="AudioStream" uid="uid://c2ca5pchrw5y5" path="res://assets/sounds/drop/drop_5.wav" id="19_i5xlu"]
-[ext_resource type="AudioStream" uid="uid://dhfa76632h55q" path="res://assets/sounds/item_pickup/item_pickup_8.wav" id="20_1g5qn"]
 [ext_resource type="PackedScene" uid="uid://bn0rsf1whbtv3" path="res://assets/models/sublightningbolt.tscn" id="20_dsjw7"]
-[ext_resource type="AudioStream" uid="uid://c1etqhjj1pph1" path="res://assets/sounds/drop/drop_6.wav" id="20_ugot8"]
-[ext_resource type="AudioStream" uid="uid://uftmr76vemnm" path="res://assets/sounds/item_pickup/item_pickup_9.wav" id="21_6uapa"]
 [ext_resource type="PackedScene" uid="uid://kgnip53jj18u" path="res://assets/models/testmarker.tscn" id="21_altoc"]
-[ext_resource type="AudioStream" uid="uid://tiwf3eby4l5c" path="res://assets/sounds/player_crumble/player_crumble_1.wav" id="21_aq2ck"]
 [ext_resource type="Material" uid="uid://l0lm3rjp2u3c" path="res://assets/tiles/grassblock/mainmenu.tres" id="21_owq6t"]
 [ext_resource type="PackedScene" uid="uid://d4hr8qua1uf0m" path="res://assets/mainmenu/statement.glb" id="22_hn8mj"]
-[ext_resource type="AudioStream" uid="uid://dmngwhwph45x8" path="res://assets/sounds/item_pickup/item_pickup_10.wav" id="22_i5670"]
 [ext_resource type="PackedScene" uid="uid://ds0lvsxi28oj8" path="res://assets/models/oaschwuerfl.tscn" id="22_owq6t"]
-[ext_resource type="AudioStream" uid="uid://b7hgc4u1s4eki" path="res://assets/sounds/player_crumble/player_crumble_2.wav" id="22_sfq6r"]
-[ext_resource type="AudioStream" uid="uid://d4cs3ioj1umec" path="res://assets/sounds/player_crumble/player_crumble_3.wav" id="23_5ya6m"]
 [ext_resource type="PackedScene" uid="uid://du31y7tc0gqio" path="res://assets/tiles/cabin1/Cabin1.glb" id="23_18cd8"]
-[ext_resource type="AudioStream" uid="uid://dkuqtdwome205" path="res://assets/sounds/eat/eat_1.wav" id="24_1g5qn"]
 [ext_resource type="PackedScene" uid="uid://cdravofc0nn6f" path="res://assets/tiles/grassstump/GrassStumps.glb" id="24_gj5y3"]
-[ext_resource type="AudioStream" uid="uid://cdm0drh66af21" path="res://assets/sounds/eat/eat_2.wav" id="25_6uapa"]
-[ext_resource type="AudioStream" uid="uid://cv5qpiggcqp2d" path="res://assets/sounds/eat/eat_3.wav" id="26_i5670"]
 [ext_resource type="PackedScene" uid="uid://bvucdud8low8h" path="res://assets/mainmenu/Plane_003.glb" id="27_fnwml"]
-[ext_resource type="AudioStream" uid="uid://cts7vv40v27fy" path="res://assets/sounds/eat/eat_4.wav" id="27_ll83j"]
-[ext_resource type="AudioStream" uid="uid://c8dj25qxrvvnv" path="res://assets/sounds/crafting_complete/crafting_complete.wav" id="28_5sru5"]
 [ext_resource type="PackedScene" uid="uid://bwshssmqqy8lp" path="res://assets/mainmenu/Plane_004.glb" id="28_bj6dx"]
-[ext_resource type="AudioStream" uid="uid://68ey7llrgid1" path="res://assets/sounds/damage/damage_2.wav" id="29_1ymof"]
 [ext_resource type="PackedScene" uid="uid://vgna67hbm4wu" path="res://assets/mainmenu/Plane_005.glb" id="29_dsjw7"]
 [ext_resource type="PackedScene" uid="uid://dqctypfkmbrue" path="res://scenes/dummyscene.tscn" id="29_hn8mj"]
 [ext_resource type="AudioStream" uid="uid://ciygg3t030pj8" path="res://assets/sounds/readying/readying.wav" id="30_6nvsv"]
 [ext_resource type="PackedScene" uid="uid://b8r5ni4ho5n3f" path="res://assets/mainmenu/Plane_006.glb" id="30_altoc"]
-[ext_resource type="AudioStream" uid="uid://c24q2xvgoabbx" path="res://assets/sounds/damage/damage_3.wav" id="30_xh1o0"]
-[ext_resource type="AudioStream" uid="uid://dxacc1h3rxq36" path="res://assets/sounds/damage/damage_4.wav" id="31_o77u3"]
 [ext_resource type="PackedScene" uid="uid://cfdahiqnhul7h" path="res://assets/mainmenu/Plane_007.glb" id="31_owq6t"]
-[ext_resource type="AudioStream" uid="uid://cetq85nq1dum" path="res://assets/sounds/damage/damage_5.wav" id="32_d2cea"]
 [ext_resource type="PackedScene" uid="uid://dm6fcguutb67n" path="res://assets/mainmenu/Plane_008.glb" id="32_hn8mj"]
 [ext_resource type="PackedScene" uid="uid://blrt3f5d53kjr" path="res://assets/mainmenu/Plane_009.glb" id="33_6nvsv"]
-[ext_resource type="AudioStream" uid="uid://60qxq36huhti" path="res://assets/sounds/damage/damage_6.wav" id="33_uqx6y"]
-[ext_resource type="AudioStream" uid="uid://badah3xpwan8c" path="res://assets/sounds/damage/damage_7.wav" id="34_1qtuj"]
 [ext_resource type="PackedScene" uid="uid://sxus4j2d6m4q" path="res://assets/mainmenu/Plane_010.glb" id="34_tb6om"]
-[ext_resource type="AudioStream" uid="uid://dboxeo2md7byn" path="res://assets/sounds/damage/damage_8.wav" id="35_dqs3i"]
 [ext_resource type="PackedScene" uid="uid://c5120dywjufpw" path="res://assets/mainmenu/Plane_011.glb" id="35_sxpsc"]
 [ext_resource type="PackedScene" uid="uid://ir4ccx3phipi" path="res://assets/mainmenu/gamelogo.glb" id="36_bj6dx"]
-[ext_resource type="AudioStream" uid="uid://dgqrb0jc8h4bg" path="res://assets/sounds/torch_ignite/torch_ignite.wav" id="36_ejq6n"]
 [ext_resource type="PackedScene" uid="uid://cag1e140u3esf" path="res://assets/tiles/treemodel/TreeModel.glb" id="37_dsjw7"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glpe5"]
-radius = 1.1972656
-height = 3.9831543
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_755td"]
-size = Vector3(10, 1, 15)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y3w5i"]
-radius = 1.0185547
-height = 3.35995
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_agm85"]
-streams_count = 6
-stream_0/stream = ExtResource("3_2t0mh")
-stream_1/stream = ExtResource("4_6lq3u")
-stream_2/stream = ExtResource("5_p4t2f")
-stream_3/stream = ExtResource("6_5svdd")
-stream_4/stream = ExtResource("7_ynpjd")
-stream_5/stream = ExtResource("8_adktw")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_axxty"]
-streams_count = 2
-stream_0/stream = ExtResource("9_51tfi")
-stream_1/stream = ExtResource("10_ld8e6")
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
-radius = 1.8476563
-height = 7.4522095
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ll83j"]
-streams_count = 10
-stream_0/stream = ExtResource("13_lny70")
-stream_1/stream = ExtResource("14_s0qq2")
-stream_2/stream = ExtResource("15_i5xlu")
-stream_3/stream = ExtResource("16_ugot8")
-stream_4/stream = ExtResource("17_aq2ck")
-stream_5/stream = ExtResource("18_sfq6r")
-stream_6/stream = ExtResource("19_5ya6m")
-stream_7/stream = ExtResource("20_1g5qn")
-stream_8/stream = ExtResource("21_6uapa")
-stream_9/stream = ExtResource("22_i5670")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jv0fr"]
-streams_count = 6
-stream_0/stream = ExtResource("15_gestv")
-stream_1/stream = ExtResource("16_fe8n0")
-stream_2/stream = ExtResource("17_lny70")
-stream_3/stream = ExtResource("18_s0qq2")
-stream_4/stream = ExtResource("19_i5xlu")
-stream_5/stream = ExtResource("20_ugot8")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rassm"]
-streams_count = 3
-stream_0/stream = ExtResource("21_aq2ck")
-stream_1/stream = ExtResource("22_sfq6r")
-stream_2/stream = ExtResource("23_5ya6m")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_iv3c2"]
-streams_count = 4
-stream_0/stream = ExtResource("24_1g5qn")
-stream_1/stream = ExtResource("25_6uapa")
-stream_2/stream = ExtResource("26_i5670")
-stream_3/stream = ExtResource("27_ll83j")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yvqum"]
-streams_count = 8
-stream_0/stream = ExtResource("29_1ymof")
-stream_1/stream = ExtResource("29_1ymof")
-stream_2/stream = ExtResource("30_xh1o0")
-stream_3/stream = ExtResource("31_o77u3")
-stream_4/stream = ExtResource("32_d2cea")
-stream_5/stream = ExtResource("33_uqx6y")
-stream_6/stream = ExtResource("34_1qtuj")
-stream_7/stream = ExtResource("35_dqs3i")
 
 [sub_resource type="PackedScene" id="PackedScene_s5g8n"]
 
@@ -661,7 +542,7 @@ func _process(delta: float) -> void:
 		$SubViewport/Label.text = \"Stand here to start game :)\"
 		$SubViewport/ProgressBar.value -= delta*progressbarspeed
 		readying_sfx.stop()
-		readying_sfx.volume_db = -15
+		readying_sfx.volume_db = -5
 	else:
 		$SubViewport/Label.text = \"Ready... \" + str(players_on_block.size()) + \"/\" + str(total_players) + \" Players\"
 		$SubViewport/ProgressBar.value += delta*progressbarspeed
@@ -733,7 +614,7 @@ func _process(delta: float) -> void:
 	if shitfckcounter == 0:
 		$SubViewport/Label.text = \"Quit Game? :(\"
 		readying_sfx.stop()
-		readying_sfx.volume_db = -15
+		readying_sfx.volume_db = -5
 	else:
 		$SubViewport/Label.text = \"(Quit Game.)\"+ str(shitfckcounter)+\"/2 Players\"
 	if shitfckcounter >=2:
@@ -838,180 +719,18 @@ _data = {
 
 [node name="Movement" type="Node3D" unique_id=1912256376]
 
-[node name="Wolphi" type="CharacterBody3D" parent="." unique_id=334497393]
+[node name="Wolphi" parent="." unique_id=467078727 instance=ExtResource("1_dsjw7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9437685, 1.5532465, -20.31561)
-collision_layer = 15
-collision_mask = 15
-script = ExtResource("1_gr43c")
 DAMAGE = 0.0
 
-[node name="Wolf" parent="Wolphi" unique_id=351359260 instance=ExtResource("2_18cd8")]
-transform = Transform3D(-0.5, 0, 7.54979e-08, 0, 0.5, 0, -7.54979e-08, 0, -0.5, 0, 0.90726423, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wolphi" unique_id=1173313332]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 4.7985417e-08, 0.9076491, 0.7116866)
-shape = SubResource("CapsuleShape3D_glpe5")
-
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Wolphi" unique_id=131574243]
-
-[node name="PlayerDetectionCast" type="ShapeCast3D" parent="Wolphi" unique_id=1732139219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0351454, -7.2087727)
-shape = SubResource("BoxShape3D_755td")
-
-[node name="CollisionDetectionArea" type="Area3D" parent="Wolphi" unique_id=111009153]
-collision_mask = 15
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wolphi/CollisionDetectionArea" unique_id=358830390]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.67555493, 0.38624465)
-shape = SubResource("CapsuleShape3D_y3w5i")
-
-[node name="AttackCooldown" type="Timer" parent="Wolphi" unique_id=2053106531]
-one_shot = true
-
-[node name="FleeingCooldown" type="Timer" parent="Wolphi" unique_id=89201545]
-
-[node name="CollisionCooldown" type="Timer" parent="Wolphi" unique_id=433228251]
-wait_time = 0.3
-one_shot = true
-
-[node name="GrowlSFX" type="AudioStreamPlayer3D" parent="Wolphi" unique_id=244939659]
-stream = SubResource("AudioStreamRandomizer_agm85")
-volume_db = -80.0
-unit_size = 8.0
-
-[node name="HowlSFX" type="AudioStreamPlayer3D" parent="Wolphi" unique_id=1713841259]
-stream = SubResource("AudioStreamRandomizer_axxty")
-volume_db = -80.0
-unit_size = 8.0
-
-[node name="Player2" type="CharacterBody3D" parent="." unique_id=966253049 groups=["Players"]]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5.786272, 1.4409924, -12.629995)
-script = ExtResource("3_gj5y3")
-player_number = 2
-color = Color(0.38039216, 1, 0.8117647, 1)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player2" unique_id=1750697013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1003113, 0)
-shape = SubResource("CapsuleShape3D_3vyb7")
-
-[node name="RegainEnduranceTimer" type="Timer" parent="Player2" unique_id=1071449756]
-
-[node name="Rotation" type="Node3D" parent="Player2" unique_id=1135386693]
-
-[node name="PlayerRaycast" type="RayCast3D" parent="Player2/Rotation" unique_id=816478353]
-transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 0.99999994, 0, -0.99999994, 0, -4.3711385e-08, 0, 0.49999997, 0)
-target_position = Vector3(0, 0, 3)
-collision_mask = 3
-debug_shape_custom_color = Color(1, 0, 0, 1)
-script = ExtResource("4_6643n")
-
-[node name="AddToInventorySFX" type="AudioStreamPlayer3D" parent="Player2/Rotation/PlayerRaycast" unique_id=6838031]
-stream = SubResource("AudioStreamRandomizer_ll83j")
-volume_db = -15.0
-unit_size = 8.0
-
-[node name="PlayerChar" parent="Player2/Rotation" unique_id=1768890670 instance=ExtResource("5_5diu1")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 5.3697615, 0)
-
-[node name="WalkingSFX" type="AudioStreamPlayer3D" parent="Player2" unique_id=321259862]
-stream = ExtResource("6_c50wd")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="DropItemSFX" type="AudioStreamPlayer3D" parent="Player2" unique_id=989652109]
-stream = SubResource("AudioStreamRandomizer_jv0fr")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="PlayerCrumbleSFX" type="AudioStreamPlayer3D" parent="Player2" unique_id=836514380]
-stream = SubResource("AudioStreamRandomizer_rassm")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="EatingSFX" type="AudioStreamPlayer3D" parent="Player2" unique_id=169789283]
-stream = SubResource("AudioStreamRandomizer_iv3c2")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="CraftCompleteSFX" type="AudioStreamPlayer3D" parent="Player2" unique_id=1542423097]
-stream = ExtResource("28_5sru5")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="DamageSFX" type="AudioStreamPlayer3D" parent="Player2" unique_id=935461110]
-transform = Transform3D(3.333333, 0, 0, 0, 3.333333, 0, 0, 0, 3.333333, 0, 0, 0)
-stream = SubResource("AudioStreamRandomizer_yvqum")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="TorchEquippedSFX" type="AudioStreamPlayer3D" parent="Player2" unique_id=1832758237]
-stream = ExtResource("36_ejq6n")
-volume_db = -15.0
-unit_size = 8.0
-
-[node name="Player" type="CharacterBody3D" parent="." unique_id=564409474 groups=["Players"]]
+[node name="Player1" parent="." unique_id=966253049 instance=ExtResource("2_altoc")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1.5658169, -14.220444)
-script = ExtResource("3_gj5y3")
 color = Color(0.7377403, 8.182227e-06, 0.4884414, 1)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1733426064]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1003113, 0)
-shape = SubResource("CapsuleShape3D_3vyb7")
-
-[node name="RegainEnduranceTimer" type="Timer" parent="Player" unique_id=1813122268]
-
-[node name="Rotation" type="Node3D" parent="Player" unique_id=666155315]
-
-[node name="PlayerRaycast" type="RayCast3D" parent="Player/Rotation" unique_id=1751532492]
-transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 0.99999994, 0, -0.99999994, 0, -4.3711385e-08, 0, 0.49999997, 0)
-target_position = Vector3(0, 0, 3)
-collision_mask = 3
-debug_shape_custom_color = Color(1, 0, 0, 1)
-script = ExtResource("4_6643n")
-
-[node name="AddToInventorySFX" type="AudioStreamPlayer3D" parent="Player/Rotation/PlayerRaycast" unique_id=1994920896]
-stream = SubResource("AudioStreamRandomizer_ll83j")
-volume_db = -15.0
-unit_size = 8.0
-
-[node name="PlayerChar" parent="Player/Rotation" unique_id=1247723486 instance=ExtResource("5_5diu1")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 5.3697615, 0)
-
-[node name="WalkingSFX" type="AudioStreamPlayer3D" parent="Player" unique_id=1236390579]
-stream = ExtResource("6_c50wd")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="DropItemSFX" type="AudioStreamPlayer3D" parent="Player" unique_id=672802605]
-stream = SubResource("AudioStreamRandomizer_jv0fr")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="PlayerCrumbleSFX" type="AudioStreamPlayer3D" parent="Player" unique_id=946248878]
-stream = SubResource("AudioStreamRandomizer_rassm")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="EatingSFX" type="AudioStreamPlayer3D" parent="Player" unique_id=1463129919]
-stream = SubResource("AudioStreamRandomizer_iv3c2")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="CraftCompleteSFX" type="AudioStreamPlayer3D" parent="Player" unique_id=152235515]
-stream = ExtResource("28_5sru5")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="DamageSFX" type="AudioStreamPlayer3D" parent="Player" unique_id=429605666]
-transform = Transform3D(3.333333, 0, 0, 0, 3.333333, 0, 0, 0, 3.333333, 0, 0, 0)
-stream = SubResource("AudioStreamRandomizer_yvqum")
-volume_db = -10.0
-unit_size = 8.0
-
-[node name="TorchEquippedSFX" type="AudioStreamPlayer3D" parent="Player" unique_id=777304164]
-stream = ExtResource("36_ejq6n")
-volume_db = -15.0
-unit_size = 8.0
+[node name="Player2" parent="." unique_id=1800461067 instance=ExtResource("2_altoc")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5.786272, 1.4409924, -12.629995)
+player_number = 2
+color = Color(0.38039216, 1, 0.8117647, 1)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1306563638]
 transform = Transform3D(-0.11569556, -0.9891207, -0.090856425, -0.60437095, -0.0024892762, 0.7966991, -0.7882578, 0.14708553, -0.59750783, 0, 37.85085, 0)
@@ -1337,7 +1056,7 @@ show_percentage = false
 
 [node name="ReadyingSFX" type="AudioStreamPlayer" parent="Area3D" unique_id=844850283]
 stream = ExtResource("30_6nvsv")
-volume_db = -15.0
+volume_db = -5.0
 
 [node name="Area3D2" type="Area3D" parent="." unique_id=2139277446]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -7.585, -0.029707849, -13.532095)
@@ -1386,7 +1105,7 @@ autoplay = &"start"
 
 [node name="ReadyingSFX" type="AudioStreamPlayer" parent="Area3D2" unique_id=298045167]
 stream = ExtResource("30_6nvsv")
-volume_db = -15.0
+volume_db = -5.0
 
 [node name="Plane_0032" parent="." unique_id=369243023 instance=ExtResource("27_fnwml")]
 transform = Transform3D(1.3304607, -1.4932764, 6.5273184e-08, 0, -8.742278e-08, -2, 1.4932764, 1.3304607, -5.815628e-08, 0.4513054, 0.96, -1.5414829)
@@ -1421,8 +1140,6 @@ transform = Transform3D(-1.6020223e-07, -3.665, 1.6020223e-07, 0, -1.6020223e-07
 [node name="TreeModel2" parent="." unique_id=189148426 instance=ExtResource("37_dsjw7")]
 transform = Transform3D(3.275, 0, 0, 0, 3.275, 0, 0, 0, 3.275, 3.9682827, 0.5136992, -14.329292)
 
-[connection signal="body_entered" from="Wolphi/CollisionDetectionArea" to="Wolphi" method="_on_collision_detection_area_body_entered"]
-[connection signal="timeout" from="Wolphi/FleeingCooldown" to="Wolphi" method="_on_fleeing_cooldown_timeout"]
 [connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area3D" to="Area3D" method="_on_body_exited"]
 [connection signal="body_entered" from="Area3D2" to="Area3D2" method="_on_body_entered"]
