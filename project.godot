@@ -13,7 +13,9 @@ config_version=5
 config/name="Klagenfurt GSE Jam WS 2026"
 run/main_scene="uid://q04n8hda6728"
 config/features=PackedStringArray("4.8", "Forward Plus")
+boot_splash/image="uid://clqli0btic603"
 config/icon="res://assets/sprites/icon.svg"
+boot_splash/minimum_display_time=2500
 
 [autoload]
 

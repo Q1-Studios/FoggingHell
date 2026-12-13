@@ -556,7 +556,7 @@ func _process(delta: float) -> void:
 	else:
 		$SubViewport/Label.text = \"Ready... \"+ str(shitfckcounter)+\"/2 Players\"
 	if shitfckcounter >=2:
-		print(\"yup\")
+		#print(\"yup\")
 		$SubViewport/ProgressBar.value += delta*progressbarspeed
 	else:
 		$SubViewport/ProgressBar.value -= delta*progressbarspeed
