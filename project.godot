@@ -450,7 +450,7 @@ increaseInvNav={
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
-"device": -1,
+"device": 0,
 "window_id": 0,
 "alt_pressed": false,
 "shift_pressed": false,
@@ -619,13 +619,12 @@ player1_increaseInvNav={
 "location": 0,
 "echo": false,
 "script": null
-), Object(InputEventJoypadButton,
+), Object(InputEventJoypadMotion,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 0,
-"button_index": 14,
-"pressure": 0.0,
-"pressed": true,
+"axis": 5,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -648,13 +647,12 @@ player1_decreaseInvNav={
 "location": 0,
 "echo": false,
 "script": null
-), Object(InputEventJoypadButton,
+), Object(InputEventJoypadMotion,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 0,
-"button_index": 13,
-"pressure": 0.0,
-"pressed": true,
+"axis": 4,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -776,25 +774,23 @@ player1_drop={
 }
 player2_increaseInvNav={
 "deadzone": 0.2,
-"events": [Object(InputEventJoypadButton,
+"events": [Object(InputEventJoypadMotion,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 1,
-"button_index": 14,
-"pressure": 0.0,
-"pressed": true,
+"axis": 5,
+"axis_value": 1.0,
 "script": null
 )]
 }
 player2_decreaseInvNav={
 "deadzone": 0.2,
-"events": [Object(InputEventJoypadButton,
+"events": [Object(InputEventJoypadMotion,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 1,
-"button_index": 13,
-"pressure": 0.0,
-"pressed": true,
+"axis": 4,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -939,23 +935,25 @@ player1_consume={
 "location": 0,
 "echo": false,
 "script": null
-), Object(InputEventJoypadMotion,
+), Object(InputEventJoypadButton,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 0,
-"axis": 5,
-"axis_value": 1.0,
+"button_index": 9,
+"pressure": 0.0,
+"pressed": true,
 "script": null
 )]
 }
 player2_consume={
 "deadzone": 0.2,
-"events": [Object(InputEventJoypadMotion,
+"events": [Object(InputEventJoypadButton,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": 1,
-"axis": 5,
-"axis_value": 1.0,
+"button_index": 9,
+"pressure": 0.0,
+"pressed": true,
 "script": null
 )]
 }
