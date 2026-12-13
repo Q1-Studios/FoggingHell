@@ -13,3 +13,6 @@ func place_bridge() -> void:
 func fish_4_fish() -> void:
 	print("Fischi, Fischi, Fischi...")
 	pass
+	
+func damage_self(_damage_amount) -> void:
+	pass
