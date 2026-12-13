@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dgqrb0jc8h4bg"
-path="res://.godot/imported/torch_ignite.wav-13b39e5088122551f5a06cc0d1def72a.sample"
+path="res://.godot/imported/torch_ignite.wav-edfcf6cbf76e97f4ab94a273b7ab4abd.sample"
 
 [deps]
 
-source_file="res://assets/sounds/torch_ignite.wav"
-dest_files=["res://.godot/imported/torch_ignite.wav-13b39e5088122551f5a06cc0d1def72a.sample"]
+source_file="res://assets/sounds/torch_ignite/torch_ignite.wav"
+dest_files=["res://.godot/imported/torch_ignite.wav-edfcf6cbf76e97f4ab94a273b7ab4abd.sample"]
 
 [params]
 

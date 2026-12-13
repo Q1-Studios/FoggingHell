@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://fw0ftuteu68k"
-path="res://.godot/imported/shelter_complete.wav-9156fe0e1e63f96ab2af42358a808740.sample"
+path="res://.godot/imported/shelter_complete.wav-44f86f0e79ba29167b961624a5cb2dc7.sample"
 
 [deps]
 
-source_file="res://assets/sounds/shelter_complete.wav"
-dest_files=["res://.godot/imported/shelter_complete.wav-9156fe0e1e63f96ab2af42358a808740.sample"]
+source_file="res://assets/sounds/shelter_complete/shelter_complete.wav"
+dest_files=["res://.godot/imported/shelter_complete.wav-44f86f0e79ba29167b961624a5cb2dc7.sample"]
 
 [params]
 

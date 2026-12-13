@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://jhkqo6p8x21l"
-path="res://.godot/imported/lightning.wav-18be8d13d9e0a562ab2ca72ed2250085.sample"
+path="res://.godot/imported/lightning.wav-a3c48255f3be4df786894a6196781920.sample"
 
 [deps]
 
-source_file="res://assets/sounds/lightning.wav"
-dest_files=["res://.godot/imported/lightning.wav-18be8d13d9e0a562ab2ca72ed2250085.sample"]
+source_file="res://assets/sounds/lightning/lightning.wav"
+dest_files=["res://.godot/imported/lightning.wav-a3c48255f3be4df786894a6196781920.sample"]
 
 [params]
 

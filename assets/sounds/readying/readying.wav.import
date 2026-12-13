@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ciygg3t030pj8"
-path="res://.godot/imported/readying.wav-c9cdcc50f123ad35b1a02735396731e0.sample"
+path="res://.godot/imported/readying.wav-5ce2775c12637571a8d3195e8870e942.sample"
 
 [deps]
 
-source_file="res://assets/sounds/readying.wav"
-dest_files=["res://.godot/imported/readying.wav-c9cdcc50f123ad35b1a02735396731e0.sample"]
+source_file="res://assets/sounds/readying/readying.wav"
+dest_files=["res://.godot/imported/readying.wav-5ce2775c12637571a8d3195e8870e942.sample"]
 
 [params]
 
