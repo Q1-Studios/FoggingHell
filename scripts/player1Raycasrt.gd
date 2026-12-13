@@ -60,8 +60,9 @@ func collision_logic() -> void:
 			(collider as PlayerHead).pickup()
 	elif is_instance_of(collider, PickupItem):
 		var item = collider as PickupItem
-		pickupItem(item.get_item_enum())
-		item.queue_free()
+		
+		if pickupItem(item.get_item_enum()):
+			item.queue_free()
 					
 
 func pickupMultipleItems(pickupEnums: Array[InventoryEnums.ITEMS]) -> bool:
@@ -78,19 +79,36 @@ func pickupItem(pickupEnum) -> bool:
 	playerInv = parentPlayer.inventory_array
 	currentInvSize = playerInv.size()
 	print("current inv size = ", currentInvSize)
+	
+	# make check whole array, return too early
 	if currentInvSize >= INVENTORY_MAX_SIZE:
-		return false
+		var tempPosition = 0
+		var replacementTuple = Vector2(pickupEnum, 1.0)
+		for itemTuple in playerInv:
+			if itemTuple.x == pickupEnum:
+				if itemTuple.y < INVENTORY_MAX_STACK_SIZE:
+					print("looking at item ", itemTuple)
+					itemTuple.y = itemTuple.y + 1
+					print("updated item ", itemTuple)
+					replacementTuple = itemTuple
+					playerInv[tempPosition] = replacementTuple
+					return true
+			tempPosition += 1
 
-	var itemTuple = Vector2(pickupEnum, 1)
+	var itemTuple = Vector2(pickupEnum, 1.0)
 	var itemTuplePos: int = 0
 	for tuple in playerInv:
-		if tuple.x == pickupEnum and tuple.y < INVENTORY_MAX_STACK_SIZE:
-			print("looking at item ", tuple)
-			tuple.y = tuple.y + 1
-			print("updated item ", tuple)
-			itemTuple = tuple
-			break
+		if tuple.x == pickupEnum:
+			if tuple.y < INVENTORY_MAX_STACK_SIZE:
+				print("looking at item ", tuple)
+				tuple.y = tuple.y + 1
+				print("updated item ", tuple)
+				itemTuple = tuple
+				playerInv[itemTuplePos] = itemTuple
+				return true
+		print("current item tuple pos ",itemTuplePos)
 		itemTuplePos = itemTuplePos + 1
-	playerInv.remove_at(itemTuplePos)
+	
 	playerInv.append(itemTuple)
 	return true
+				

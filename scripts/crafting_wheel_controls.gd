@@ -95,7 +95,7 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 			hammerSelect.visible = true
 
 func craftItem() -> void:
-	if Input.is_action_just_pressed("CraftTemp"):
+	if Input.is_action_just_pressed("CraftTemp") and active == true:
 		#print("Craft wheel controls -> current player ", player)
 		player.craft(Vector2(currentWheelPos % WHEEL_NAV_AMOUNT, 1.0))
 

@@ -87,7 +87,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	handleInvNav()
-	#setInventorySprites()
+	tester()
 	pass
 
 
@@ -103,7 +103,8 @@ func handleInvNav() -> void:
 		iterateDisableVis()
 		currentInvPos -= 1
 		toggleSlateWheelVis(currentInvPos)
-	
+		
+	#setInventorySprites()
 		#setPlayerActiveHand()
 
 func iterateDisableVis() -> void:
@@ -130,10 +131,35 @@ func setPlayer(passedPlayer) -> void:
 	player = passedPlayer
 
 func setInventorySprites() -> void:
-	var itemOneId = int(player.inventory_array[0].x)
-	var itemTwoId = int(player.inventory_array[1].x)
-	var itemThreeId = int(player.inventory_array[2].x)
-	#print(itemThreeId)
-	invSlotOneItem.texture = load(spriteArray[itemOneId])
-	invSlotTwoItem.texture = load(spriteArray[itemTwoId])
-	invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+	for i in range(player.inventory_array.size()):
+		if i == 0:
+			var itemOneId = int(player.inventory_array[0].x)
+			invSlotOneItem.texture = load(spriteArray[itemOneId])
+		elif i == 1:
+			var itemTwoId = int(player.inventory_array[1].x)
+			invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		elif i == 2:
+			var itemThreeId = int(player.inventory_array[2].x)
+			invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+
+
+func tester() -> void:
+	var invSize = player.inventory_array.size()
+	if invSize == 1:
+		var itemOneId = int(player.inventory_array[0].x)
+		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotTwoItem.texture = load(emptySprite)
+		invSlotThreeItem.texture = load(emptySprite)
+	if invSize == 2:
+		var itemOneId = int(player.inventory_array[0].x)
+		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		var itemTwoId = int(player.inventory_array[1].x)
+		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		invSlotThreeItem.texture = load(emptySprite)
+	if invSize == 3:
+		var itemOneId = int(player.inventory_array[0].x)
+		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		var itemTwoId = int(player.inventory_array[1].x)
+		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		var itemThreeId = int(player.inventory_array[2].x)
+		invSlotThreeItem.texture = load(spriteArray[itemThreeId])
