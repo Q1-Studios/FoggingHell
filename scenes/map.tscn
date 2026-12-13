@@ -113,7 +113,7 @@ camera_offset = Vector3(10, 0, 0)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=3052536]
 stream = ExtResource("6_2lpho")
-volume_db = -15.0
+volume_db = -12.0
 autoplay = true
 
 [node name="FogTest" parent="." unique_id=470453600 instance=ExtResource("7_nakos")]
@@ -129,9 +129,8 @@ noiseAnimSpeed = 8.0
 [node name="StormSFX" type="AudioStreamPlayer3D" parent="FogTest" unique_id=1444967552]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 4.9299483, 0)
 stream = ExtResource("8_jh32y")
-attenuation_model = 1
-volume_db = -15.0
-unit_size = 8.0
+volume_db = -10.0
+unit_size = 2.0
 autoplay = true
 
 [node name="LIGHTNINGSPAWNER" type="Node3D" parent="FogTest" unique_id=602119527]
@@ -174,8 +173,8 @@ mesh = SubResource("BoxMesh_n1psn")
 
 [node name="LightningSFX" type="AudioStreamPlayer3D" parent="FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Target" unique_id=1918223581]
 stream = ExtResource("13_mo32q")
-volume_db = -15.0
-unit_size = 8.0
+volume_db = -10.0
+unit_size = 4.0
 
 [node name="Elements" type="Node3D" parent="FogTest/LIGHTNINGSPAWNER/Pathrenderer" unique_id=1824671705]
 

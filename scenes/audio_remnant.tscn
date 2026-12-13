@@ -65,21 +65,21 @@ build_bridge_sfx = NodePath("BuildBridgeSFX")
 
 [node name="MineRockSFX" type="AudioStreamPlayer3D" parent="." unique_id=1679154872]
 stream = SubResource("AudioStreamRandomizer_8k66v")
-volume_db = -15.0
+volume_db = -5.0
 unit_size = 8.0
 
 [node name="ChopTreeSFX" type="AudioStreamPlayer3D" parent="." unique_id=1687157167]
 stream = SubResource("AudioStreamRandomizer_316ki")
-volume_db = -15.0
+volume_db = -5.0
 unit_size = 8.0
 
 [node name="HarvestPlantSFX" type="AudioStreamPlayer3D" parent="." unique_id=1255784828]
 stream = SubResource("AudioStreamRandomizer_dv1gt")
-volume_db = -15.0
+volume_db = -5.0
 unit_size = 8.0
 
 [node name="BuildBridgeSFX" type="AudioStreamPlayer3D" parent="." unique_id=441983543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40805542, 0)
 stream = SubResource("AudioStreamRandomizer_b4hh1")
-volume_db = -15.0
+volume_db = 2.0
 unit_size = 8.0

@@ -66,6 +66,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_downed():
 		move_player(delta)
+	else:
+		if walking_sfx.playing:
+			walking_sfx.stop()
 	get_input_Interaction()
 	print_inventory()
 	
