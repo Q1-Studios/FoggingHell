@@ -16,6 +16,7 @@ var hammerSelect: Node
 
 var player:Player
 
+var itemIdToCraft: int 
 var selectArray = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -76,8 +77,10 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 	match currentWheelPos % WHEEL_NAV_AMOUNT:
 		0:
 			torchSelect.visible = true
+			itemIdToCraft = 14
 		1:
 			bridgeSelect.visible = true
+			itemIdToCraft = 15
 		2:
 			reviveSelect.visible = true
 		3:

@@ -26,6 +26,12 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("3_7uqmy")
 
+[node name="InvSlotOneItem" type="TextureRect" parent="InvSlotOne" unique_id=1563215191]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_7uqmy")
+
 [node name="InvSlotTwo" type="TextureRect" parent="." unique_id=1885365168]
 layout_mode = 0
 offset_left = 41.0
@@ -39,6 +45,12 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("3_7uqmy")
 
+[node name="InvSlotTwoItem" type="TextureRect" parent="InvSlotTwo" unique_id=1271363001]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_7uqmy")
+
 [node name="InvSlotThird" type="TextureRect" parent="." unique_id=1310737727]
 layout_mode = 0
 offset_left = 82.0
@@ -47,6 +59,12 @@ offset_bottom = 64.0
 texture = ExtResource("2_njucy")
 
 [node name="InvSlotThreeSelect" type="TextureRect" parent="InvSlotThird" unique_id=1388314686]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_7uqmy")
+
+[node name="InvSlotThreeItem" type="TextureRect" parent="InvSlotThird" unique_id=334804350]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0

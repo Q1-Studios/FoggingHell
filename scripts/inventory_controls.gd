@@ -8,7 +8,62 @@ var invSlotOneSelect: Node
 var invSlotTwoSelect: Node
 var invSlotThreeSelect: Node
 
+var invSlotOneItem: Node
+var invSlotTwoItem: Node
+var invSlotThreeItem: Node
+
 var player:Player 
+
+
+@onready var axeSprite = "res://assets/textures/CraftingUI/axe.png"
+@onready var berrySprite = "res://assets/textures/CraftingUI/berry.png"
+@onready var bridgeSprite = "res://assets/textures/CraftingUI/bridge.png"
+@onready var coalSprite = "res://assets/textures/CraftingUI/coal.png"
+@onready var fishSprite = "res://assets/textures/CraftingUI/fish.png"
+@onready var fishingRodSprite = "res://assets/textures/CraftingUI/rod.png"
+@onready var hammerSprite = "res://assets/textures/CraftingUI/hammer.png"
+@onready var hasteSprite = "res://assets/textures/CraftingUI/haste.png"
+@onready var healSprite = "res://assets/textures/CraftingUI/heal.png"
+@onready var ironSprite = "res://assets/textures/CraftingUI/iron.png"
+@onready var woodSprite = "res://assets/textures/CraftingUI/log.png"
+@onready var pickaxeSprite = "res://assets/textures/CraftingUI/pickaxe.png"
+@onready var reviveSprite = "res://assets/textures/CraftingUI/revive.png"
+@onready var stoneSprite = "res://assets/textures/CraftingUI/stone.png"
+@onready var swordIronSprite = "res://assets/textures/CraftingUI/swordB.png"
+@onready var swordWoodSprite = "res://assets/textures/CraftingUI/swordA.png"
+@onready var emptySprite = "res://assets/textures/CraftingUI/tile.png"
+@onready var torchSprite = "res://assets/textures/CraftingUI/torch.png"
+@onready var weedSprite = "res://assets/textures/CraftingUI/weed.png"
+#@onready var playerHeadSprite =
+#@onready var playerTorsoSprite =
+#@onready var playerLegsSprite =
+
+@onready var spriteArray = []
+
+func needToLearnCleanWayToDoThis() -> void:
+	spriteArray.append(emptySprite)
+	spriteArray.append(woodSprite)
+	spriteArray.append(stoneSprite)
+	spriteArray.append(fishSprite)
+	spriteArray.append(berrySprite)
+	spriteArray.append(coalSprite)
+	spriteArray.append(ironSprite)
+	spriteArray.append(weedSprite)
+	spriteArray.append(pickaxeSprite)
+	spriteArray.append(axeSprite)
+	spriteArray.append(hammerSprite)
+	spriteArray.append(swordWoodSprite)
+	spriteArray.append(swordIronSprite)
+	spriteArray.append(torchSprite)
+	spriteArray.append(bridgeSprite)
+	spriteArray.append(reviveSprite)
+	spriteArray.append(healSprite)
+	spriteArray.append(hasteSprite)
+	#spriteArray.append(playerHeadSprite)
+	#spriteArray.append(playerTorsoSprite)
+	#spriteArray.append(playerLegsSprite)
+	
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,17 +71,23 @@ func _ready() -> void:
 	invSlotTwoSelect = $InvSlotTwo/InvSlotTwoSelect
 	invSlotThreeSelect = $InvSlotThird/InvSlotThreeSelect
 	
+	invSlotOneItem = $InvSlotOne/InvSlotOneItem
+	invSlotTwoItem = $InvSlotTwo/InvSlotTwoItem
+	invSlotThreeItem = $InvSlotThird/InvSlotThreeItem
+
 	selectArray.append(invSlotOneSelect)
 	selectArray.append(invSlotTwoSelect)
 	selectArray.append(invSlotThreeSelect)
 	iterateDisableVis()
 	invSlotOneSelect.visible = true
+	needToLearnCleanWayToDoThis()
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	handleInvNav()
+	setInventorySprites()
 	pass
 
 
@@ -69,8 +130,11 @@ func setPlayer(passedPlayer) -> void:
 	player = passedPlayer
 
 func setInventorySprites() -> void:
-	var itemOneId = player.inventory_array[0].x
-	var itemTwoId = player.inventory_array[1].x
-	var itemThreeId = player.inventory_array[2].x
+	var itemOneId = int(player.inventory_array[0].x)
+	var itemTwoId = int(player.inventory_array[1].x)
+	var itemThreeId = int(player.inventory_array[2].x)
 	
 	
+	invSlotOneItem.texture = load(spriteArray[itemOneId])
+	invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+	invSlotThreeItem.texture = load(spriteArray[itemThreeId])

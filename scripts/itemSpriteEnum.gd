@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 
 
 enum ITEMS {
-	EMPTY,
+	EMPTY = "res://assets/textures/CraftingUI/tile.png",
 	WOOD, 
 	STONE, 
 	FISH, 
