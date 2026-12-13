@@ -14,6 +14,8 @@ var weaponIronSelect: Node
 var fishingRodSelect: Node
 var hammerSelect: Node
 
+var player:Player
+
 var selectArray = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -38,11 +40,14 @@ func _ready() -> void:
 	selectArray.append(hammerSelect)
 	
 	iterateDisableVis()
+	
+	#print("crafting node script printing if it has player: ", player)
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	craftItem()
 	toggleWheelVis()
 	handleWheelNav()
 
@@ -88,7 +93,17 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 		8:
 			hammerSelect.visible = true
 
+func craftItem() -> void:
+	if Input.is_action_just_pressed("CraftTemp"):
+		#print("Craft wheel controls -> current player ", player)
+		var itemID = currentWheelPos % WHEEL_NAV_AMOUNT
+		player.craft(Vector2(itemID, 1.0))
 
 func iterateDisableVis() -> void:
 	for item in selectArray:
 		item.visible = false
+
+
+func setPlayer(passedPlayer) -> void:
+	#print("crafting wheel has set player to ", passedPlayer)
+	player = passedPlayer

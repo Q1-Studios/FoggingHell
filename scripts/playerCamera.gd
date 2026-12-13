@@ -5,6 +5,9 @@ class_name Player_Camera extends Camera3D
 
 @export_category("Movement")
 @export var lerp_speed: float = 0.5
+@export var invScene: PackedScene = preload("res://scenes/Inventory.tscn")
+@export var craftScene: PackedScene = preload("res://scenes/CraftingWheel.tscn")
+
 
 const INITIAL_ROTATION: Vector3 = Vector3(
 	deg_to_rad(-50.0),
@@ -20,6 +23,7 @@ func _ready() -> void:
 		players.append(player as Player)
 	
 	rotation = INITIAL_ROTATION
+	spawnInvAndCraft()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
@@ -35,4 +39,33 @@ func _physics_process(_delta: float) -> void:
 	var camera_position = Vector3(pos_x, global_position.y, pos_z) - camera_offset
 	global_position = global_position.lerp(camera_position, lerp_speed)
 	
-	
+func spawnInvAndCraft() -> void:
+	var counter = 0
+	for currPlayer in players:
+		var newInv = invScene.instantiate()
+		var newCraft = craftScene.instantiate()
+		
+		add_child(newInv)
+		add_child(newCraft)
+		
+		newInv.setPlayer(currPlayer)
+		print(newInv.player)
+		newCraft.setPlayer(currPlayer)
+		print(newCraft.player)
+		if counter == 0:
+			newInv.position = Vector2(10.0, 10.0)
+			newCraft.position = Vector2(10.0, 150.0)
+		elif counter == 1:
+			pass
+			# substract more i go up on y axis
+			# will fix this in the future
+			newInv.position = get_viewport().get_visible_rect().size - Vector2(400.0, 1075.0)
+			newCraft.position = get_viewport().get_visible_rect().size - Vector2(400.0, 955.0)
+		elif counter == 2:
+			newInv.position = get_viewport().get_visible_rect().size - Vector2(400.0, 130.0)
+			newCraft.position = get_viewport().get_visible_rect().size - Vector2(400.0, 470.0)
+		elif counter == 3:
+			newInv.position = get_viewport().get_visible_rect().size - Vector2(1900.0, 130.0)
+			newCraft.position = get_viewport().get_visible_rect().size - Vector2(1900.0, 470.0)
+		counter += 1
+		

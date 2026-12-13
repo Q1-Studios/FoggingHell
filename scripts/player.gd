@@ -30,7 +30,7 @@ signal pleaseSpawnCraftedItem(itemVetor: Vector2)
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var walking_sfx: AudioStreamPlayer3D = $WalkingSFX
 
-@onready var inventory_array = []#[Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 3.0)]
+@onready var inventory_array = [Vector2(InventoryEnums.ITEMS.WEAPON_WOOD, 1.0),Vector2(InventoryEnums.ITEMS.WOOD, 1.0), Vector2(InventoryEnums.ITEMS.COAL, 3.0)]
 
 var playerParent = get_parent()
 
@@ -48,15 +48,14 @@ func _ready() -> void:
 	regain_endurance_timer.timeout.connect(_on_regain_endurance_timer_timeout)
 	regain_endurance_timer.start(regain_endurance_cooldown_sec)
 	
-var torch = Vector2(InventoryEnums.ITEMS.TORCH, 1.0)
+	print(InventoryEnums.ITEMS.keys()[active_hand])
 
+	
 func _physics_process(delta: float) -> void:
 	if not is_downed():
 		move_player(delta)
 	get_input_Interaction()
 	print_inventory()
-
-	triggerCraft(torch)
 	
 func move_player(delta: float) -> void:
 	# Add the gravity.
@@ -165,31 +164,32 @@ func triggerCraft(itemVector) -> void:
 
 #M Button to craft torch
 func craft(itemVector) -> void:
-	var itemRecipe = RecipeDictionary.recipe["TORCH"]
+	
+	var itemRecipeName = RecipeDictionary.recipe.keys()[itemVector.x]
+	var itemRecipe = RecipeDictionary.recipe[itemRecipeName]
 	var inventoryDuplicate = inventory_array.duplicate()
 	var itemRecipeDuplicate = itemRecipe.duplicate()
 
 	var positionInArray = 0
-	if Input.is_action_pressed("CraftTemp"):
-		for itemTupleInventory in inventory_array:
-			for itemTupleRecipe in itemRecipe:
-				if itemTupleInventory.x == itemTupleRecipe.x:
-					if itemTupleInventory.y >= itemTupleRecipe.y:
-						if itemTupleInventory.y == itemTupleRecipe.y:
-							positionInArray = removeSpecificVector(inventoryDuplicate, itemTupleInventory) #position of tuple to be removed in duplicate inv array with which we then overwrite our inv with
-							inventoryDuplicate.remove_at(positionInArray)
-							print_inventory_helper()
-						else:
-							var currentTuple = inventoryDuplicate[positionInArray]
-							currentTuple.y = currentTuple.y - itemTupleRecipe.y
-							inventoryDuplicate[positionInArray] = currentTuple
-						
-						itemRecipeDuplicate.remove_at(0)
+	for itemTupleInventory in inventory_array:
+		for itemTupleRecipe in itemRecipe:
+			if itemTupleInventory.x == itemTupleRecipe.x:
+				if itemTupleInventory.y >= itemTupleRecipe.y:
+					if itemTupleInventory.y == itemTupleRecipe.y:
+						positionInArray = removeSpecificVector(inventoryDuplicate, itemTupleInventory) #position of tuple to be removed in duplicate inv array with which we then overwrite our inv with
+						inventoryDuplicate.remove_at(positionInArray)
+						print_inventory_helper()
+					else:
+						var currentTuple = inventoryDuplicate[positionInArray]
+						currentTuple.y = currentTuple.y - itemTupleRecipe.y
+						inventoryDuplicate[positionInArray] = currentTuple
+					
+					itemRecipeDuplicate.remove_at(0)
 			
 	if itemRecipeDuplicate.is_empty():
 		inventory_array = inventoryDuplicate
 		emit_signal("pleaseSpawnCraftedItem", itemVector)
-		print("torch spawned")
+		print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
 
 func removeSpecificVector(duplicateInv, item) -> int:
 	var positionInArray = 0

@@ -25,7 +25,7 @@ func collision_logic() -> void:
 	# print(get_collider(), get_collision_point())
 	var collider = get_collider()
 	
-	print(collider)
+	#print(collider)
 	
 	if parentPlayer.active_hand == null:
 		print("active hand was null (This print is in raycast)")

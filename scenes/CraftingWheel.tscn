@@ -12,15 +12,18 @@
 [ext_resource type="Texture2D" uid="uid://cfg17plx5nn1k" path="res://assets/textures/CraftingUI/haste.png" id="9_ucnes"]
 [ext_resource type="Texture2D" uid="uid://bm08cr6ivh8fc" path="res://assets/textures/CraftingUI/swordB.png" id="10_5ncxv"]
 [ext_resource type="Texture2D" uid="uid://brsxm7vnlhj2a" path="res://assets/textures/CraftingUI/swordA.png" id="11_wtyav"]
-[ext_resource type="Texture2D" uid="uid://diakuvyboaxnd" path="res://assets/textures/CraftingUI/Hammer.png" id="13_wtyav"]
+[ext_resource type="Texture2D" uid="uid://c3lnqcwxm356u" path="res://assets/textures/CraftingUI/Hammer.png" id="13_wtyav"]
 
 [node name="CraftingWheel" type="Control" unique_id=1334100369]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 130.0
+offset_bottom = 130.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.35, 0.35)
 script = ExtResource("1_ik4hc")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=162602018]
