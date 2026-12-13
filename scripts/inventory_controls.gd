@@ -155,14 +155,12 @@ func _process(delta: float) -> void:
 
 func handleInvNav() -> void:
 	if Input.is_action_just_pressed("%s_increaseInvNav" % player.playerId):
-		iterateDisableVis()
 		currentInvPos += 1
 		toggleSlateWheelVis(currentInvPos)
 		
 		setPlayerActiveHand()
 		
 	if Input.is_action_just_pressed("%s_decreaseInvNav" % player.playerId):
-		iterateDisableVis()
 		currentInvPos -= 1
 		toggleSlateWheelVis(currentInvPos)
 		
@@ -173,6 +171,7 @@ func iterateDisableVis() -> void:
 		item.visible = false
 
 func toggleSlateWheelVis(currentWheelPos) -> void:
+	iterateDisableVis()
 	print(currentWheelPos % INV_NAV_AMOUNT)
 	match currentWheelPos % INV_NAV_AMOUNT:
 		0:
@@ -180,11 +179,11 @@ func toggleSlateWheelVis(currentWheelPos) -> void:
 			invSlotTwoSelect.visible = false
 			invSlotThreeSelect.visible = false
 		1:
-			invSlotTwoSelect.visible = false
+			invSlotOneSelect.visible = false
 			invSlotTwoSelect.visible = true
 			invSlotThreeSelect.visible = false
 		2:
-			invSlotThreeSelect.visible = false
+			invSlotOneSelect.visible = false
 			invSlotTwoSelect.visible = false
 			invSlotThreeSelect.visible = true
 
