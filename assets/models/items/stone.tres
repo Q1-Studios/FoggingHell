@@ -4,5 +4,6 @@
 resource_name = "stone"
 render_priority = 2
 cull_mode = 2
+no_depth_test = true
 albedo_color = Color(0.32594356, 0.32594356, 0.32594356, 1)
 roughness = 0.5

@@ -280,5 +280,3 @@ func callPlayerConsumeFunction():
 			pass
 		else:
 			player.consumeOneSpecificItemFromInventory(currentInvPos % INV_NAV_AMOUNT)
-
-
