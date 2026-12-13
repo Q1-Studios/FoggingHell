@@ -1,22 +1,7 @@
 extends "res://scripts/interactible.gd"
 class_name Rock
 
-@export var rockScene: PackedScene
-@onready var interactibleScene = get_parent()
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+@export var rockScene: PackedScene = preload("res://scenes/Items/Cobble.tscn")
 
 func damage_self(damage_amount) -> void:
-	health = health - damage_amount
-	print(health)
-	if health == 0:		
-		var newRock = rockScene.instantiate()
-		interactibleScene.add_child(newRock)
-		queue_free()
+	takeDamage(damage_amount, rockScene)

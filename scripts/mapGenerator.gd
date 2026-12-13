@@ -63,6 +63,8 @@ const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0,
 @export_group("Scenes")
 @export var treeScene = preload("res://scenes/Tiles/Tree.tscn")
 @export var rockScene = preload("res://scenes/Tiles/Rock.tscn")
+@export var coalScene = preload("res://scenes/Tiles/Rock.tscn")
+@export var ironScene = preload("res://scenes/Tiles/Rock.tscn")
 @export var berryBushScene = preload("res://scenes/Tiles/BerryBush.tscn")
 
 var width: int = 30
@@ -667,20 +669,19 @@ func placeTiles() -> void:
 				Tile.WATER: grid_map.set_cell_item(cell, ids[t])
 				Tile.HUT: continue
 				Tile.FLOOR: continue
-				Tile.TREE: 
-					_instantiate(cell, treeScene)
-					continue
-				Tile.STONE:
-					_instantiate(cell, rockScene)
-					continue
-				Tile.BUSH:
-					_instantiate(cell, berryBushScene)
+				Tile.TREE: _instantiate(cell, treeScene)
+				Tile.STONE: _instantiate(cell, rockScene)
+				Tile.BUSH: _instantiate(cell, berryBushScene)
+				Tile.COAL: _instantiate(cell, coalScene)
+				Tile.IRON: _instantiate(cell, ironScene)
+					
+				
 				
 				_: grid_map.set_cell_item(cell + Vector3i.UP, ids[t])
 			
 				
 			
-func _instantiate(cell, scene):
+func _instantiate(cell, scene) -> void:
 	var instance = scene.instantiate()
 	add_child(instance)
 	instance.global_position = cell_to_world(cell + Vector3i.UP)

@@ -2,19 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scripts/berry_bush.gd" id="1_pdbt5"]
 [ext_resource type="PackedScene" uid="uid://5dfsjbmhax6n" path="res://assets/tiles/berrybush/berrybush.glb" id="2_8pl4v"]
-[ext_resource type="PackedScene" uid="uid://ct86bualbcfn7" path="res://scenes/Items/berry.tscn" id="2_sq1v2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sq1v2"]
 size = Vector3(0.6915072, 1.0128568, 0.86675644)
 
 [node name="BerryBush" type="Node3D" unique_id=1994835008]
-script = ExtResource("1_pdbt5")
-berryScene = ExtResource("2_sq1v2")
 
 [node name="berrybush" parent="." unique_id=2028798390 instance=ExtResource("2_8pl4v")]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="berrybush/berry" parent_id_path=PackedInt32Array(2028798390, 2019814479) index="0" unique_id=1853416160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04126841, 0.2858836, 0.05086136)
+script = ExtResource("1_pdbt5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="berrybush/berry/StaticBody3D" unique_id=830218816]
 shape = SubResource("BoxShape3D_sq1v2")
