@@ -16,6 +16,7 @@ var hammerSelect: Node
 
 var player:Player
 @onready var ring = $TextureRect
+@onready var recipe_label: Label = $TextureRect/Recipe
 
 var itemIdToCraft: int 
 var selectArray = []
@@ -73,6 +74,24 @@ func handleWheelNav() -> void:
 		currentWheelPos -= 1
 		#print(currentWheelPos % WHEEL_NAV_AMOUNT)
 		toggleSlateWheelVis(currentWheelPos)
+		
+	var itemRecipeName = RecipeDictionary.recipe.keys()[currentWheelPos % WHEEL_NAV_AMOUNT]
+	var itemRecipe = RecipeDictionary.recipe[itemRecipeName]
+	recipe_label.text = _get_crafting_recipe(itemRecipe)
+
+func _get_crafting_recipe(recipe: Array) -> String:
+	var lines := PackedStringArray()
+	for vector: Vector2 in recipe:
+		print("Ingredient ", vector)
+		var item_name = InventoryEnums.ITEMS.find_key(vector.x as int)
+		if item_name == null:
+			item_name = "UNKNOWN"
+		var value: int = vector.y as int
+		if value <= 0:
+			continue
+		lines.append("%d x %s" % [value, item_name])
+		
+	return "\n".join(lines)
 	
 func toggleSlateWheelVis(currentWheelPos) -> void:
 	print(currentWheelPos % WHEEL_NAV_AMOUNT)
