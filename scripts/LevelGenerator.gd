@@ -83,7 +83,15 @@ func generateLevel(difficulty: float, seed: int = 0) :
 			"center": map.cell_to_world(blob.center),
 		})
 
-	return [mission, start_pos, hut_pos, map.cell_to_world(start_pos), map.cell_to_world(hut_pos), blobs]
+	return [
+		mission, 
+		start_pos, 
+		hut_pos, 
+		map.cell_to_world(start_pos), 
+		map.cell_to_world(hut_pos), 
+		blobs,
+		rng
+	]
 
 
 func _toWorld(map: Node3D, cells: Array) -> Array[Vector3]:
