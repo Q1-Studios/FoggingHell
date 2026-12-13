@@ -1204,7 +1204,7 @@ autoplay = &"start"
 
 [node name="ReadyingSFX" type="AudioStreamPlayer" parent="Area3D2" unique_id=298045167]
 stream = ExtResource("30_6nvsv")
-volume_db = -10.0
+volume_db = -15.0
 
 [node name="Plane_0032" parent="." unique_id=369243023 instance=ExtResource("27_fnwml")]
 transform = Transform3D(1.3304607, -1.4932764, 6.5273184e-08, 0, -8.742278e-08, -2, 1.4932764, 1.3304607, -5.815628e-08, 0.4513054, 0.96, -1.5414829)
