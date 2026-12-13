@@ -34,6 +34,7 @@ var hearts: int = 3
 @onready var drop_item_sfx: AudioStreamPlayer3D = $DropItemSFX
 @onready var player_crumble_sfx: AudioStreamPlayer3D = $PlayerCrumbleSFX
 @onready var eating_sfx: AudioStreamPlayer3D = $EatingSFX
+@onready var craft_complete_sfx: AudioStreamPlayer3D = $CraftCompleteSFX
 
 var healthScript:Node
 
@@ -228,6 +229,8 @@ func craft(itemVector) -> void:
 					var removedRecipeVector = itemRecipeDuplicate.pop_at(0)
 					#print("Popped Item", removedRecipeVector)
 		positionInArray += 1
+		
+	craft_complete_sfx.play()
 			
 	if itemRecipeDuplicate.is_empty():
 		inventory_array = inventoryDuplicate
