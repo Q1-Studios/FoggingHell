@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://3o6dh88un3n"]
 
 [ext_resource type="Script" uid="uid://dux7k14p0gcwe" path="res://scripts/playerCamera.gd" id="1_ynucu"]
+[ext_resource type="PackedScene" uid="uid://cnnrl8rianmu8" path="res://scenes/CraftingWheel.tscn" id="2_tfhiu"]
+[ext_resource type="PackedScene" uid="uid://dmnqcn82uwqll" path="res://scenes/Inventory.tscn" id="2_y0i5y"]
 
 [node name="MainCamera" type="Camera3D" unique_id=877952760]
 script = ExtResource("1_ynucu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1628622790]
+
+[node name="Inventory" parent="CanvasLayer" unique_id=848452251 instance=ExtResource("2_y0i5y")]
+scale = Vector2(2.5, 2.5)
+
+[node name="CraftingWheel" parent="CanvasLayer" unique_id=1334100369 instance=ExtResource("2_tfhiu")]
+offset_top = 130.0
+offset_bottom = 130.0
+scale = Vector2(0.35, 0.35)
