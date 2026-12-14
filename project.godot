@@ -325,48 +325,6 @@ player2_interact={
 "script": null
 )]
 }
-interact={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 69,
-"key_label": 0,
-"unicode": 101,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-inventory={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 73,
-"key_label": 0,
-"unicode": 105,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
 player1_sprint={
 "deadzone": 0.2,
 "events": [Object(InputEventJoypadButton,
@@ -421,153 +379,6 @@ player2_sprint={
 "key_label": 0,
 "unicode": 0,
 "location": 2,
-"echo": false,
-"script": null
-)]
-}
-CraftTemp={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 77,
-"key_label": 0,
-"unicode": 109,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-increaseInvNav={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": 0,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 44,
-"key_label": 0,
-"unicode": 44,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-decreaseInvNav={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 46,
-"key_label": 0,
-"unicode": 46,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-openCraftingWheel={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 67,
-"key_label": 0,
-"unicode": 99,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-increaseWheelNav={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 93,
-"key_label": 0,
-"unicode": 43,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-decreaseWheelNav={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 47,
-"key_label": 0,
-"unicode": 45,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-drop={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 81,
-"key_label": 0,
-"unicode": 113,
-"location": 0,
 "echo": false,
 "script": null
 )]
@@ -782,6 +593,23 @@ player2_increaseInvNav={
 "axis": 5,
 "axis_value": 1.0,
 "script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 50,
+"key_label": 0,
+"unicode": 50,
+"location": 0,
+"echo": false,
+"script": null
 )]
 }
 player2_decreaseInvNav={
@@ -792,6 +620,23 @@ player2_decreaseInvNav={
 "device": 1,
 "axis": 4,
 "axis_value": 1.0,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 49,
+"key_label": 0,
+"unicode": 49,
+"location": 0,
+"echo": false,
 "script": null
 )]
 }
@@ -805,6 +650,23 @@ player2_openCraftingWheel={
 "pressure": 0.0,
 "pressed": true,
 "script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 80,
+"key_label": 0,
+"unicode": 112,
+"location": 0,
+"echo": false,
+"script": null
 )]
 }
 player2_increaseWheelNav={
@@ -816,6 +678,23 @@ player2_increaseWheelNav={
 "button_index": 11,
 "pressure": 0.0,
 "pressed": true,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 52,
+"key_label": 0,
+"unicode": 52,
+"location": 0,
+"echo": false,
 "script": null
 )]
 }
@@ -829,6 +708,23 @@ player2_decreaseWheelNav={
 "pressure": 0.0,
 "pressed": true,
 "script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 51,
+"key_label": 0,
+"unicode": 51,
+"location": 0,
+"echo": false,
+"script": null
 )]
 }
 player2_drop={
@@ -841,6 +737,23 @@ player2_drop={
 "pressure": 0.0,
 "pressed": true,
 "script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194308,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
 )]
 }
 player2_inventory={
@@ -852,6 +765,23 @@ player2_inventory={
 "button_index": 9,
 "pressure": 0.0,
 "pressed": true,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 79,
+"key_label": 0,
+"unicode": 111,
+"location": 0,
+"echo": false,
 "script": null
 )]
 }
@@ -894,11 +824,7 @@ player2_craft={
 "pressure": 0.0,
 "pressed": true,
 "script": null
-)]
-}
-consume={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
+), Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,
@@ -909,9 +835,9 @@ consume={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 85,
+"physical_keycode": 4194309,
 "key_label": 0,
-"unicode": 117,
+"unicode": 0,
 "location": 0,
 "echo": false,
 "script": null
@@ -955,6 +881,23 @@ player2_consume={
 "button_index": 9,
 "pressure": 0.0,
 "pressed": true,
+"script": null
+), Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 92,
+"key_label": 0,
+"unicode": 35,
+"location": 0,
+"echo": false,
 "script": null
 )]
 }
