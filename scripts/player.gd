@@ -130,8 +130,8 @@ func get_input_dir() -> Vector2:
 func is_sprinting() -> bool:
 	return Input.is_action_pressed("%s_sprint" % playerId)
 	
-func heal(heal:int)-> void: 
-	update_health(+heal)
+func heal(amount:int)-> void: 
+	update_health(+amount)
 	
 	if health > base_health/3*2 and hearts < 3:
 		healthScript.AddHealth()
@@ -234,8 +234,8 @@ func craft(itemVector) -> void:
 						inventoryDuplicate[positionInArray] = currentTuple
 					
 					#print_inventory_helper()
-					var removedRecipeVector = itemRecipeDuplicate.pop_at(0)
-					#print("Popped Item", removedRecipeVector)
+					var _removedRecipeVector = itemRecipeDuplicate.pop_at(0)
+					#print("Popped Item", _removedRecipeVector)
 		positionInArray += 1
 		
 	craft_complete_sfx.play()

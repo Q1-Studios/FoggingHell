@@ -530,9 +530,9 @@ func _min_bridge_route() -> Array[int]:
 			front = back
 			front.reverse()
 			back = []
-		var i: int = front.pop_back()
-		var x = i % width
-		var z = i / width
+		var idx: int = front.pop_back()
+		var x = idx % width
+		var z = idx / width
 		for d in NEIGHBORS:
 			if not _inBounds(x + d.x, z + d.y):
 				continue
@@ -540,9 +540,9 @@ func _min_bridge_route() -> Array[int]:
 			if grid[j] == Tile.INDESTRUCTIBLE:
 				continue
 			var step = 1 if grid[j] == Tile.WATER else 0
-			if cost[i] + step < cost[j]:
-				cost[j] = cost[i] + step
-				parent[j] = i
+			if cost[idx] + step < cost[j]:
+				cost[j] = cost[idx] + step
+				parent[j] = idx
 				if step == 0:
 					front.append(j)
 				else:

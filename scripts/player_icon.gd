@@ -5,5 +5,5 @@ extends Sprite3D
 
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	global_position = target.global_position+Offset

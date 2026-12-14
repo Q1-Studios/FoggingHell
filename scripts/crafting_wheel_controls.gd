@@ -50,7 +50,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	craftItem()
 	toggleWheelVis()
 	handleWheelNav()
@@ -92,9 +92,9 @@ func _get_crafting_recipe(recipe: Array) -> String:
 		
 	return "\n".join(lines)
 	
-func toggleSlateWheelVis(currentWheelPos) -> void:
-	print(currentWheelPos % WHEEL_NAV_AMOUNT)
-	match currentWheelPos % WHEEL_NAV_AMOUNT:
+func toggleSlateWheelVis(wheelPos: int) -> void:
+	print(wheelPos % WHEEL_NAV_AMOUNT)
+	match wheelPos % WHEEL_NAV_AMOUNT:
 		0:
 			torchSelect.visible = true
 		1:
@@ -124,6 +124,6 @@ func iterateDisableVis() -> void:
 		item.visible = false
 
 
-func setPlayer(passedPlayer) -> void:
+func setPlayer(passedPlayer: Player) -> void:
 	#print("crafting wheel has set player to ", passedPlayer)
 	player = passedPlayer

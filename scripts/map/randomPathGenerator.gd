@@ -10,8 +10,8 @@ var open := {}
 
 func _ready():
 	return
-	generate_path(Vector2i(120, 30), Vector2i(0, 0), Vector2i(110, 0), 30)
-	showPath()
+	#generate_path(Vector2i(120, 30), Vector2i(0, 0), Vector2i(110, 0), 30)
+	#showPath()
 
 func generate_path(grid: Vector2i, start_pos: Vector2i, end_pos: Vector2i, wigglyness: int):
 	start = start_pos

@@ -16,10 +16,10 @@ var torchThreshhold = 3
 var fishThreshhold = 4
 var ironThreshhold = 5
 	
-func generateLevel(difficulty: float, seed: int = 0) :
+func generateLevel(difficulty: float, levelSeed: int = 0) :
 	var map = _nextMap()
 	var previous = maps.back() if not maps.is_empty() else null
-	var level = map.new_level(difficulty, seed, previous, overlap_rows if previous else 0)
+	var level = map.new_level(difficulty, levelSeed, previous, overlap_rows if previous else 0)
 	if previous:
 		previous.hand_over_tail(overlap_rows, map)
 	
@@ -27,7 +27,7 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	while maps.size() > maps_kept:
 		maps.pop_front().queue_free()
 
-	seed = level[0]
+	levelSeed = level[0]
 	var start_pos = level[1]
 	var hut_pos = level[2]
 	difficulty = level[3]
@@ -51,7 +51,7 @@ func generateLevel(difficulty: float, seed: int = 0) :
 	
 	
 	var rng = RandomNumberGenerator.new()
-	rng.seed = seed
+	rng.seed = levelSeed
 	
 	# assign befor check to ensure randomnumbergenerator state is consistent
 	var irongoal = rng.randi_range(1, 2)
