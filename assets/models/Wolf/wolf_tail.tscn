@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b6qn875a8wej"]
 
 [ext_resource type="PackedScene" uid="uid://ca0usxfx2qqci" path="res://assets/models/Wolf/Wolf_tail.fbx" id="1_wqebd"]
-[ext_resource type="Material" uid="uid://dcbj4w1dv2ssw" path="res://assets/Shader/Wolf.tres" id="2_vvekw"]
+[ext_resource type="Material" uid="uid://dcbj4w1dv2ssw" path="res://assets/shaders/Wolf.tres" id="2_vvekw"]
 
 [node name="Wolf_tail" unique_id=897137357 instance=ExtResource("1_wqebd")]
 
-[node name="Wolf_Tail" parent="." index="0" unique_id=1906099814]
+[node name="Wolf_Tail" parent="." index="0" unique_id=1011330302]
 material_override = ExtResource("2_vvekw")

@@ -10,7 +10,7 @@ size = Vector3(1.0349984, 1.4133664, 1.0190964)
 
 [node name="CoalOre" parent="." unique_id=2013779343 instance=ExtResource("1_cv85j")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="CoalOre/coal" parent_id_path=PackedInt32Array(2013779343, 1405629451) index="0" unique_id=259713439]
+[node name="StaticBody3D" type="StaticBody3D" parent="CoalOre/coal" parent_id_path=PackedInt32Array(2013779343, 1297569947) index="0" unique_id=259713439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011505246, 0.64757407, 0.010160446)
 script = ExtResource("2_a6tew")
 

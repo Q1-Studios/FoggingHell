@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://c56sujjlvsgrk" path="res://scenes/Items/Plank.tscn" id="2_tml4b"]
 [ext_resource type="PackedScene" uid="uid://x4i40vjb1kl2" path="res://scenes/Items/Cobble.tscn" id="3_dsxu5"]
 [ext_resource type="PackedScene" uid="uid://ct86bualbcfn7" path="res://scenes/Items/berry.tscn" id="4_dsxu5"]
-[ext_resource type="Script" uid="uid://df6s4a8udufyx" path="res://scenes/Tiles/TileScripts/interactible.gd" id="5_2ig23"]
 [ext_resource type="PackedScene" uid="uid://dcrbdomcvobqm" path="res://scenes/Rock.tscn" id="6_2ig23"]
 [ext_resource type="PackedScene" uid="uid://dp0mmy8cagbyd" path="res://scenes/Tree.tscn" id="7_ipth8"]
 [ext_resource type="PackedScene" uid="uid://chjg7443ygnas" path="res://scenes/berryBush.tscn" id="8_2ig23"]
@@ -57,7 +56,6 @@ fov = 87.97011
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.263733, 8.534335)
 
 [node name="Interactible" type="Node3D" parent="." unique_id=1169228309]
-script = ExtResource("5_2ig23")
 
 [node name="Plank" parent="." unique_id=1014208057 instance=ExtResource("2_tml4b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4455729, -2.8728046, 4.588477)

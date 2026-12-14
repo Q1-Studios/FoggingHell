@@ -9,7 +9,7 @@
 
 [node name="PlankOnWater" parent="." unique_id=969832909 instance=ExtResource("1_sblvu")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PlankOnWater/PlankOnWater" parent_id_path=PackedInt32Array(969832909, 59095918) index="0" unique_id=1847790521]
+[node name="StaticBody3D" type="StaticBody3D" parent="PlankOnWater/PlankOnWater" parent_id_path=PackedInt32Array(969832909, 985852895) index="0" unique_id=1847790521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlankOnWater/PlankOnWater/StaticBody3D" unique_id=252445743]

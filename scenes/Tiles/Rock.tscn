@@ -10,7 +10,7 @@ size = Vector3(0.9756169, 1.3998268, 0.9554062)
 
 [node name="StoneOre" parent="." unique_id=952870479 instance=ExtResource("3_mhub1")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="StoneOre/stone" parent_id_path=PackedInt32Array(952870479, 866368056) index="0" unique_id=1556620430]
+[node name="StaticBody3D" type="StaticBody3D" parent="StoneOre/stone" parent_id_path=PackedInt32Array(952870479, 157424523) index="0" unique_id=1556620430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024475306, 0.54536784, 0.030643463)
 script = ExtResource("1_f6rtq")
 

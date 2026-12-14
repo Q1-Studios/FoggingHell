@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cjopkyl4hlpfj"]
 
 [ext_resource type="PackedScene" uid="uid://dxi1hi1ga5d1b" path="res://assets/models/Deer/Antlers.fbx" id="1_id1k5"]
-[ext_resource type="Material" uid="uid://ced0pu2t4ityw" path="res://assets/Shader/Neck.tres" id="2_cah73"]
+[ext_resource type="Material" uid="uid://ced0pu2t4ityw" path="res://assets/shaders/Neck.tres" id="2_cah73"]
 
 [node name="Antlers" unique_id=399203128 instance=ExtResource("1_id1k5")]
 
-[node name="Antler" parent="." index="0" unique_id=894877040]
+[node name="Antler" parent="." index="0" unique_id=1516616661]
 material_override = ExtResource("2_cah73")

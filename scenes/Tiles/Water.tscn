@@ -22,7 +22,7 @@ stream_3/stream = ExtResource("6_36ydq")
 [node name="WaterBlock" parent="." unique_id=1857328335 instance=ExtResource("1_3s4rr")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(1857328335, 502504101) index="0" unique_id=1380534846]
+[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(1857328335, 313343885) index="0" unique_id=1380534846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40805542, 0)
 collision_layer = 3
 script = ExtResource("2_1kd0u")

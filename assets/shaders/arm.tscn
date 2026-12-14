@@ -5,5 +5,5 @@
 
 [node name="right_Arm" unique_id=92275118 instance=ExtResource("1_yuu7x")]
 
-[node name="leftArm" parent="." index="0" unique_id=451656729]
+[node name="leftArm" parent="." index="0" unique_id=1675323994]
 material_override = ExtResource("2_7w6mr")

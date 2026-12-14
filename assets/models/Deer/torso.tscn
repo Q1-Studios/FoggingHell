@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c8tiid013emvr"]
 
 [ext_resource type="PackedScene" uid="uid://d0t1fbbmki17d" path="res://assets/models/Deer/Torso.fbx" id="1_1vr6h"]
-[ext_resource type="Material" uid="uid://db2sx68yw45ud" path="res://assets/Shader/Leg.tres" id="2_0j5ti"]
+[ext_resource type="Material" uid="uid://db2sx68yw45ud" path="res://assets/shaders/Leg.tres" id="2_0j5ti"]
 
 [node name="Torso" unique_id=1643673987 instance=ExtResource("1_1vr6h")]
 
-[node name="Torso" parent="." index="0" unique_id=527757864]
+[node name="Torso" parent="." index="0" unique_id=1498646320]
 material_override = ExtResource("2_0j5ti")

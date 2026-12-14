@@ -10,7 +10,7 @@ size = Vector3(1, 3.3, 1)
 
 [node name="TreeModel" parent="." unique_id=1090426261 instance=ExtResource("2_mdo70")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="TreeModel/TreeModel" parent_id_path=PackedInt32Array(1090426261, 717573866) index="0" unique_id=568856352]
+[node name="StaticBody3D" type="StaticBody3D" parent="TreeModel/TreeModel" parent_id_path=PackedInt32Array(1090426261, 672289209) index="0" unique_id=568856352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01748085, 1.651488, -0.001199007)
 script = ExtResource("1_lmj7w")
 

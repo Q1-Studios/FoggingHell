@@ -10,7 +10,7 @@ size = Vector3(0.5732422, 0.84054667, 0.7643204)
 
 [node name="HealPlant" parent="." unique_id=906408246 instance=ExtResource("1_434yg")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="HealPlant/HealPlant" parent_id_path=PackedInt32Array(906408246, 1985876283) index="0" unique_id=1240636245]
+[node name="StaticBody3D" type="StaticBody3D" parent="HealPlant/HealPlant" parent_id_path=PackedInt32Array(906408246, 261922181) index="0" unique_id=1240636245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01436615, 0.39226782, -0.0012016296)
 script = ExtResource("2_r7sg3")
 

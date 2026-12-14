@@ -58,7 +58,7 @@ size = Vector3(1, 2.2000475, 1)
 [node name="berrybush" parent="." unique_id=2028798390 instance=ExtResource("1_xsj43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="berrybush/berry" parent_id_path=PackedInt32Array(2028798390, 2019814479) index="0" unique_id=190608944]
+[node name="StaticBody3D" type="StaticBody3D" parent="berrybush/berry" parent_id_path=PackedInt32Array(2028798390, 1259546427) index="0" unique_id=190608944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04126841, 0.2858836, 0.05086136)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="berrybush/berry/StaticBody3D" unique_id=423385568]
@@ -69,7 +69,7 @@ shape = SubResource("BoxShape3D_scfgg")
 [node name="Cabin1" parent="." unique_id=390968307 instance=ExtResource("2_scfgg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cabin1/Cabin1" parent_id_path=PackedInt32Array(390968307, 264303217) index="0" unique_id=125643062]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cabin1/Cabin1" parent_id_path=PackedInt32Array(390968307, 112920765) index="0" unique_id=125643062]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin1/Cabin1/StaticBody3D" unique_id=1134590764]
 shape = SubResource("ConcavePolygonShape3D_hi2if")
@@ -79,7 +79,7 @@ shape = SubResource("ConcavePolygonShape3D_hi2if")
 [node name="Cabin2" parent="." unique_id=1802018384 instance=ExtResource("3_hi2if")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cabin2/Cabin2" parent_id_path=PackedInt32Array(1802018384, 1133772670) index="0" unique_id=1938547222]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cabin2/Cabin2" parent_id_path=PackedInt32Array(1802018384, 94976919) index="0" unique_id=1938547222]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin2/Cabin2/StaticBody3D" unique_id=1331011028]
 shape = SubResource("ConcavePolygonShape3D_jht6p")
@@ -89,7 +89,7 @@ shape = SubResource("ConcavePolygonShape3D_jht6p")
 [node name="Cabin3" parent="." unique_id=658339286 instance=ExtResource("4_jht6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cabin3/Cabin3" parent_id_path=PackedInt32Array(658339286, 1019533085) index="0" unique_id=176660535]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cabin3/Cabin3" parent_id_path=PackedInt32Array(658339286, 125988489) index="0" unique_id=176660535]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin3/Cabin3/StaticBody3D" unique_id=1805596082]
 shape = SubResource("ConvexPolygonShape3D_0s6hh")
@@ -99,7 +99,7 @@ shape = SubResource("ConvexPolygonShape3D_0s6hh")
 [node name="CoalOre" parent="." unique_id=2013779343 instance=ExtResource("5_0s6hh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="CoalOre/coal" parent_id_path=PackedInt32Array(2013779343, 1988663093) index="0" unique_id=1923172744]
+[node name="StaticBody3D" type="StaticBody3D" parent="CoalOre/coal" parent_id_path=PackedInt32Array(2013779343, 1297569947) index="0" unique_id=1923172744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011505246, 0.64757407, 0.010160446)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CoalOre/coal/StaticBody3D" unique_id=158550118]
@@ -110,7 +110,7 @@ shape = SubResource("BoxShape3D_f8kp6")
 [node name="GrassBlock" parent="." unique_id=2090370748 instance=ExtResource("6_f8kp6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="GrassBlock/GrassBlockModel" parent_id_path=PackedInt32Array(2090370748, 508066399) index="0" unique_id=2147431138]
+[node name="StaticBody3D" type="StaticBody3D" parent="GrassBlock/GrassBlockModel" parent_id_path=PackedInt32Array(2090370748, 845160579) index="0" unique_id=2147431138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GrassBlock/GrassBlockModel/StaticBody3D" unique_id=1051218083]
@@ -124,7 +124,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22.5)
 [node name="HealPlant" parent="." unique_id=906408246 instance=ExtResource("8_2f4ad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="HealPlant/HealPlant" parent_id_path=PackedInt32Array(906408246, 1053564665) index="0" unique_id=1602157531]
+[node name="StaticBody3D" type="StaticBody3D" parent="HealPlant/HealPlant" parent_id_path=PackedInt32Array(906408246, 261922181) index="0" unique_id=1602157531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01436615, 0.39226782, -0.0012016296)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HealPlant/HealPlant/StaticBody3D" unique_id=420329566]
@@ -133,7 +133,7 @@ shape = SubResource("BoxShape3D_hi2if")
 [node name="IndestructibleStone" parent="." unique_id=1267634120 instance=ExtResource("9_kpge6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="IndestructibleStone/indistone" parent_id_path=PackedInt32Array(1267634120, 1478226433) index="0" unique_id=1609852742]
+[node name="StaticBody3D" type="StaticBody3D" parent="IndestructibleStone/indistone" parent_id_path=PackedInt32Array(1267634120, 1995096798) index="0" unique_id=1609852742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014368057, 0.7771263, 0.030643463)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IndestructibleStone/indistone/StaticBody3D" unique_id=276489573]
@@ -144,7 +144,7 @@ shape = SubResource("BoxShape3D_2f4ad")
 [node name="IronOre" parent="." unique_id=650051862 instance=ExtResource("10_uu1np")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="IronOre/iron" parent_id_path=PackedInt32Array(650051862, 1306692628) index="0" unique_id=1557455909]
+[node name="StaticBody3D" type="StaticBody3D" parent="IronOre/iron" parent_id_path=PackedInt32Array(650051862, 1381290689) index="0" unique_id=1557455909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040287197, 0.5609356, -0.006009102)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IronOre/iron/StaticBody3D" unique_id=2028396786]
@@ -158,7 +158,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30.5)
 [node name="PlankOnWater" parent="." unique_id=969832909 instance=ExtResource("15_scfgg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PlankOnWater/PlankOnWater" parent_id_path=PackedInt32Array(969832909, 2143675442) index="0" unique_id=1118041692]
+[node name="StaticBody3D" type="StaticBody3D" parent="PlankOnWater/PlankOnWater" parent_id_path=PackedInt32Array(969832909, 985852895) index="0" unique_id=1118041692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlankOnWater/PlankOnWater/StaticBody3D" unique_id=544866522]
@@ -172,7 +172,7 @@ shape = SubResource("BoxShape3D_uu1np")
 [node name="StoneOre" parent="." unique_id=952870479 instance=ExtResource("12_4prcp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 34.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="StoneOre/stone" parent_id_path=PackedInt32Array(952870479, 643185724) index="0" unique_id=446020051]
+[node name="StaticBody3D" type="StaticBody3D" parent="StoneOre/stone" parent_id_path=PackedInt32Array(952870479, 157424523) index="0" unique_id=446020051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024475306, 0.54536784, 0.030643463)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StoneOre/stone/StaticBody3D" unique_id=1490501377]
@@ -183,7 +183,7 @@ shape = SubResource("BoxShape3D_0dcdm")
 [node name="TreeModel" parent="." unique_id=1090426261 instance=ExtResource("13_nlrf4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 36.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="TreeModel/TreeModel" parent_id_path=PackedInt32Array(1090426261, 1873952275) index="0" unique_id=1646638624]
+[node name="StaticBody3D" type="StaticBody3D" parent="TreeModel/TreeModel" parent_id_path=PackedInt32Array(1090426261, 672289209) index="0" unique_id=1646638624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01748085, 1.651488, -0.001199007)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TreeModel/TreeModel/StaticBody3D" unique_id=230834360]
@@ -195,7 +195,7 @@ shape = SubResource("BoxShape3D_4prcp")
 [node name="WaterBlock" parent="." unique_id=298690610 instance=ExtResource("14_f8ij6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 38.5)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(298690610, 718210443) index="0" unique_id=1929857331]
+[node name="StaticBody3D" type="StaticBody3D" parent="WaterBlock/WaterModel" parent_id_path=PackedInt32Array(298690610, 313343885) index="0" unique_id=1929857331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40805542, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WaterBlock/WaterModel/StaticBody3D" unique_id=1572313080]

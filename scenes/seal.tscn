@@ -19,7 +19,7 @@ albedo_texture = ExtResource("2_kjvc3")
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 script = SubResource("GDScript_8ksxq")
 
-[node name="seal_lowpoly" parent="." index="0" unique_id=175689678]
+[node name="seal_lowpoly" parent="." index="0" unique_id=2114126391]
 transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_mwuln")
 

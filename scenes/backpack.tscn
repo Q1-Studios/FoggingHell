@@ -52,5 +52,5 @@ shader_parameter/replacement = Color(1, 0, 0, 1)
 [node name="Backpack" unique_id=247209600 instance=ExtResource("1_q7lps")]
 script = ExtResource("2_460lo")
 
-[node name="backpack" parent="." index="0" unique_id=1511483030]
+[node name="backpack" parent="." index="0" unique_id=786562777]
 material_override = SubResource("ShaderMaterial_2t83d")
