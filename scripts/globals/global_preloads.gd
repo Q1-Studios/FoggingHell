@@ -21,3 +21,5 @@ const TORCH_ITEM: PackedScene = preload("res://scenes/Items/Torch.tscn")
 const WEAPON_IRON_ITEM: PackedScene = preload("res://scenes/Items/WeaponIron.tscn")
 const WEAPON_WOOD_ITEM: PackedScene = preload("res://scenes/Items/WeaponWood.tscn")
 const WEED_ITEM: PackedScene = preload("res://scenes/Items/Weed.tscn")
+
+const PLAYER_HEAD: PackedScene = preload("res://scenes/head.tscn")
