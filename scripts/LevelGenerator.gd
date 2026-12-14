@@ -31,7 +31,7 @@ func generateLevel(difficulty: float, levelSeed: int = 0) :
 	var start_pos = level[1]
 	var hut_pos = level[2]
 	difficulty = level[3]
-	var gridMap: GridMap = level[4]
+	#var gridMap: GridMap = level[4]
 	
 	
 	var hut = preload("res://scenes/Tiles/Hut.tscn")

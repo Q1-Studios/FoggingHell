@@ -38,7 +38,6 @@ const LEVEL_TOOLS: Array[int] = [ItemEnums.ITEMS.AXE, ItemEnums.ITEMS.PICKAXE]
 var players: Array[CharacterBody3D]
 @export var difficulty: float = 1.0
 var spawned_wolphies: bool = false
-var goal_hut: GoalHut
 
 var bounds_body: StaticBody3D
 var bounds_min_z: float = -INF
@@ -65,15 +64,15 @@ func start_level(is_first: bool) -> void:
 	#await nav_region.bake_finished
 	
 	var mission: Array = level[0]
-	var start_pos: Vector3 = level[1]
-	var goal_pos: Vector3 = level[2]
+	#var start_pos: Vector3 = level[1]
+	#var goal_pos: Vector3 = level[2]
 	var world_start: Vector3 = level[3]
-	var world_goal: Vector3 = level[4]
+	#var world_goal: Vector3 = level[4]
 	var blobs: Array = level[5]
 	var rng: RandomNumberGenerator = level[6]
-	var goal_hut: GoalHut = level[7]
+	var next_goal_hut: GoalHut = level[7]
 	
-	goal_hut.repair_completed.connect(_on_goal_hut_repaired)
+	next_goal_hut.repair_completed.connect(_on_goal_hut_repaired)
 	print("Level difficulty %s mission: %s" % [difficulty, str(mission)])
 	
 	if is_first:

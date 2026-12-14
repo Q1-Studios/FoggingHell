@@ -598,7 +598,7 @@ func _growResource(region: PackedByteArray, tile: Tile, amount: int) -> void:
 	var placed = 0
 	while placed < amount:
 		if preferedLocation.is_empty():
-			free = free.filter(func(i): return grid[i] == Tile.FLOOR)
+			free = free.filter(func(idx): return grid[idx] == Tile.FLOOR)
 			if free.is_empty():
 				return
 			preferedLocation.append(free[rng.randi_range(0, free.size() - 1)])
