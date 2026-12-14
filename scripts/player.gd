@@ -237,14 +237,13 @@ func craft(itemVector) -> void:
 					var _removedRecipeVector = itemRecipeDuplicate.pop_at(0)
 					#print("Popped Item", _removedRecipeVector)
 		positionInArray += 1
-		
-	craft_complete_sfx.play()
-			
+	
 	if itemRecipeDuplicate.is_empty():
 		inventory_array = inventoryDuplicate
 		var itemId = remapRecipeToItem(itemRecipeName)
 		var signalVector = [itemId, itemVector[1], name]
 		emit_signal("pleaseSpawnCraftedItem", signalVector)
+		craft_complete_sfx.play()
 		#print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
 
 func remapRecipeToItem(itemRecipeName):
@@ -264,16 +263,15 @@ func removeSpecificVector(duplicateInv, item) -> int:
 
 func dropSpecificItemFromInventory(inventorySlot) -> void:
 	var poppedVector = inventory_array.pop_at(inventorySlot)
-	drop_item_sfx.play()
 	print(poppedVector.x)
 	for iteration in range(poppedVector.y):
 		var signalVector = [poppedVector.x, 1.0, name]
 		emit_signal("pleaseSpawnCraftedItem", signalVector)
+	if poppedVector.y > 0:
+		drop_item_sfx.play()
 
-	
 func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
 	var item = inventory_array[inventorySlot]
-	eating_sfx.play()
 	print(item.x)
 	var castedId = int(item.x)
 	match castedId:
@@ -281,19 +279,23 @@ func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
 			update_endurance(FISH_ENDURANCE)
 			print("ate fish", endurance)
 			helperRemoveOneItem(inventorySlot)
+			eating_sfx.play()
 		InventoryEnums.ITEMS.BERRY:
 			update_endurance(BERRY_ENDURANCE)
 			print("ater berry: ", health)
 			helperRemoveOneItem(inventorySlot)
+			eating_sfx.play()
 		InventoryEnums.ITEMS.HEAL:
 			print("old health: ", health)
 			heal(10)
 			print("new health: ", health)
 			helperRemoveOneItem(inventorySlot)
+			eating_sfx.play()
 		InventoryEnums.ITEMS.HASTE:
 			# needs timer for attack boost
+			eating_sfx.play()
 			pass
-	
+
 func helperRemoveOneItem(currentInventorySlot):
 	print("old inv")
 	print_inventory_helper()
