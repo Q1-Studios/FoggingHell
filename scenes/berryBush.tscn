@@ -1,10 +1,6 @@
 [gd_scene format=3 uid="uid://chjg7443ygnas"]
 
 [ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scenes/Tiles/TileScripts/berry_bush.gd" id="1_2i71m"]
-[ext_resource type="AudioStream" uid="uid://bdwe8ti1rw0n8" path="res://assets/sounds/weed_harvest/weed_harvest_1.wav" id="2_gjvis"]
-[ext_resource type="AudioStream" uid="uid://bh5p58oxhmycm" path="res://assets/sounds/weed_harvest/weed_harvest_2.wav" id="3_xeiew"]
-[ext_resource type="AudioStream" uid="uid://c4akek3jqmsx7" path="res://assets/sounds/weed_harvest/weed_harvest_3.wav" id="4_5flg6"]
-[ext_resource type="AudioStream" uid="uid://c5xdk0kvgjgnb" path="res://assets/sounds/weed_harvest/weed_harvest_4.wav" id="5_c5sjo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3xuug"]
 
@@ -13,13 +9,6 @@ albedo_color = Color(0, 0.6958765, 0.12025759, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_vw4x5"]
 material = SubResource("StandardMaterial3D_7670r")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2i71m"]
-streams_count = 4
-stream_0/stream = ExtResource("2_gjvis")
-stream_1/stream = ExtResource("3_xeiew")
-stream_2/stream = ExtResource("4_5flg6")
-stream_3/stream = ExtResource("5_c5sjo")
 
 [node name="BerryBush" type="Node3D" unique_id=1329954292]
 
@@ -33,8 +22,3 @@ shape = SubResource("BoxShape3D_3xuug")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BerryBush" unique_id=327984924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.012227058)
 mesh = SubResource("CylinderMesh_vw4x5")
-
-[node name="HarvestSFX" type="AudioStreamPlayer3D" parent="BerryBush" unique_id=1110989233]
-stream = SubResource("AudioStreamRandomizer_2i71m")
-volume_db = -15.0
-unit_size = 8.0

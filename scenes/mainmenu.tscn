@@ -1057,6 +1057,7 @@ show_percentage = false
 [node name="ReadyingSFX" type="AudioStreamPlayer" parent="Area3D" unique_id=844850283]
 stream = ExtResource("30_6nvsv")
 volume_db = -5.0
+bus = &"SFX"
 
 [node name="Area3D2" type="Area3D" parent="." unique_id=2139277446]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -7.585, -0.029707849, -13.532095)
@@ -1106,6 +1107,7 @@ autoplay = &"start"
 [node name="ReadyingSFX" type="AudioStreamPlayer" parent="Area3D2" unique_id=298045167]
 stream = ExtResource("30_6nvsv")
 volume_db = -5.0
+bus = &"SFX"
 
 [node name="Plane_0032" parent="." unique_id=369243023 instance=ExtResource("27_fnwml")]
 transform = Transform3D(1.3304607, -1.4932764, 6.5273184e-08, 0, -8.742278e-08, -2, 1.4932764, 1.3304607, -5.815628e-08, 0.4513054, 0.96, -1.5414829)

@@ -20,7 +20,7 @@ script = ExtResource("4_goalhut")
 
 [node name="Cabin1" parent="." unique_id=390968307 instance=ExtResource("1_atwkt")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cabin1/Cabin1" parent_id_path=PackedInt32Array(390968307, 112920765) index="0" unique_id=693810940]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cabin1/Cabin1" parent_id_path=PackedInt32Array(390968307, 194489273) index="0" unique_id=693810940]
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Cabin1/Cabin1/StaticBody3D" unique_id=1412069350]
 shape = SubResource("ConvexPolygonShape3D_7bw77")
@@ -30,7 +30,7 @@ shape = SubResource("ConvexPolygonShape3D_7bw77")
 [node name="Cabin2" parent="." unique_id=1802018384 instance=ExtResource("2_7bw77")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="Cabin2/Cabin2" parent_id_path=PackedInt32Array(1802018384, 94976919) index="0" unique_id=637897045]
+[node name="StaticBody3D2" type="StaticBody3D" parent="Cabin2/Cabin2" parent_id_path=PackedInt32Array(1802018384, 1365797533) index="0" unique_id=637897045]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin2/Cabin2/StaticBody3D2" unique_id=486229657]
 shape = SubResource("ConvexPolygonShape3D_n7fwu")
@@ -41,7 +41,7 @@ transform = Transform3D(1.0000001, 3.7252903e-09, 2.9802322e-08, 3.7252903e-09, 
 [node name="Cabin3" parent="." unique_id=658339286 instance=ExtResource("3_n7fwu")]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cabin3/Cabin3" parent_id_path=PackedInt32Array(658339286, 125988489) index="0" unique_id=779670201]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cabin3/Cabin3" parent_id_path=PackedInt32Array(658339286, 143914348) index="0" unique_id=779670201]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin3/Cabin3/StaticBody3D" unique_id=522011864]
 shape = SubResource("ConvexPolygonShape3D_6xu1k")
@@ -57,6 +57,7 @@ text = "Test"
 [node name="SuccessJingle" type="AudioStreamPlayer" parent="." unique_id=1972959753]
 stream = ExtResource("5_n7fwu")
 volume_db = 2.0
+bus = &"SFX"
 
 [editable path="Cabin1"]
 [editable path="Cabin2"]

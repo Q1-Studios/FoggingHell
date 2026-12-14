@@ -111,6 +111,7 @@ script = ExtResource("2_g2els")
 stream = SubResource("AudioStreamRandomizer_mr54y")
 volume_db = -5.0
 unit_size = 8.0
+bus = &"SFX"
 
 [node name="PlayerChar" parent="Rotation" unique_id=1768890670 instance=ExtResource("3_qhqgy")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 5.3697615, 0)
@@ -119,34 +120,41 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0,
 stream = ExtResource("4_dqkch")
 volume_db = -5.0
 unit_size = 8.0
+bus = &"SFX"
 
 [node name="DropItemSFX" type="AudioStreamPlayer3D" parent="." unique_id=1869228105]
 stream = SubResource("AudioStreamRandomizer_pg5s0")
 volume_db = 6.0
 unit_size = 8.0
+bus = &"SFX"
 
 [node name="PlayerCrumbleSFX" type="AudioStreamPlayer3D" parent="." unique_id=1503647288]
 stream = SubResource("AudioStreamRandomizer_y4r1p")
 volume_db = -5.0
 unit_size = 8.0
+bus = &"SFX"
 
 [node name="EatingSFX" type="AudioStreamPlayer3D" parent="." unique_id=2067321787]
 stream = SubResource("AudioStreamRandomizer_jej6c")
 volume_db = -5.0
 unit_size = 8.0
+bus = &"SFX"
 
 [node name="CraftCompleteSFX" type="AudioStreamPlayer3D" parent="." unique_id=335638877]
 stream = ExtResource("18_fulsm")
 volume_db = 2.0
 unit_size = 8.0
+bus = &"SFX"
 
 [node name="DamageSFX" type="AudioStreamPlayer3D" parent="." unique_id=1569332164]
 transform = Transform3D(3.333333, 0, 0, 0, 3.333333, 0, 0, 0, 3.333333, 0, 0, 0)
 stream = SubResource("AudioStreamRandomizer_4r5pv")
 volume_db = -8.0
 unit_size = 8.0
+bus = &"SFX"
 
 [node name="TorchEquippedSFX" type="AudioStreamPlayer3D" parent="." unique_id=383305345]
 stream = ExtResource("36_jc3p3")
 volume_db = -80.0
 unit_size = 8.0
+bus = &"SFX"

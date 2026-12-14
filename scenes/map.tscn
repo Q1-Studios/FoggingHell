@@ -115,6 +115,7 @@ camera_offset = Vector3(10, 0, 0)
 stream = ExtResource("6_2lpho")
 volume_db = -12.0
 autoplay = true
+bus = &"Music"
 
 [node name="FogTest" parent="." unique_id=470453600 instance=ExtResource("7_nakos")]
 transform = Transform3D(-7.059389e-08, 0, 1.615, 0, 1.615, 0, -1.615, 0, -7.059389e-08, 2.635, -8.27, -6.465)
@@ -132,6 +133,7 @@ stream = ExtResource("8_jh32y")
 volume_db = -10.0
 unit_size = 2.0
 autoplay = true
+bus = &"SFX"
 
 [node name="LIGHTNINGSPAWNER" type="Node3D" parent="FogTest" unique_id=602119527]
 transform = Transform3D(1, 0, 1.0658141e-14, 0, 1, 0, -1.0658141e-14, 0, 1, -7.068011, -0.65999985, 6.387671)
@@ -175,6 +177,7 @@ mesh = SubResource("BoxMesh_n1psn")
 stream = ExtResource("13_mo32q")
 volume_db = -10.0
 unit_size = 4.0
+bus = &"SFX"
 
 [node name="Elements" type="Node3D" parent="FogTest/LIGHTNINGSPAWNER/Pathrenderer" unique_id=1824671705]
 
