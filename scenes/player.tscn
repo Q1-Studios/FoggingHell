@@ -132,6 +132,7 @@ unit_size = 8.0
 
 [node name="EatingSFX" type="AudioStreamPlayer3D" parent="." unique_id=2067321787]
 stream = SubResource("AudioStreamRandomizer_jej6c")
+volume_db = -5.0
 unit_size = 8.0
 
 [node name="CraftCompleteSFX" type="AudioStreamPlayer3D" parent="." unique_id=335638877]
