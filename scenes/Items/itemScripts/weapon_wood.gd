@@ -4,4 +4,4 @@ func get_item_enum() -> InventoryEnums.ITEMS:
 	return InventoryEnums.ITEMS.WEAPON_WOOD
 
 func get_item_scene() -> PackedScene:
-	return preload("res://scenes/Items/WeaponWood.tscn")
+	return GlobalPreloads.WEAPON_WOOD_ITEM
