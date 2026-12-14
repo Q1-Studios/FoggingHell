@@ -177,7 +177,7 @@ func generate_world(difficulty_modifier: float) -> void:
 	safe.fill(0)
 
 	# still roll above so the rng sequence stays the same per seed
-	start_position = Vector3i(rng.randi_range(1 + hut_size/2, width - 2 - hut_size/2), 1, rng.randi_range(2 + hut_size/2, 5 + hut_size/2))
+	start_position = Vector3i(rng.randi_range(1 + int(hut_size/2), width - 2 - int(hut_size/2)), 1, rng.randi_range(2 + int(hut_size/2), 5 + int(hut_size/2)))
 	if overlap_rows > 0: 
 		start_position = _overlap_start
 	
@@ -236,7 +236,7 @@ func _isNearSpawn(x: int, z: int, radius: int) -> bool:
 
 
 func _generateSafePath() -> void:
-	hut_position = Vector3i(rng.randi_range(1 + hut_size/2, width - 2 - hut_size/2), 1, rng.randi_range(length - 5 - + hut_size/2, length - 2 - hut_size/2))
+	hut_position = Vector3i(rng.randi_range(1 + int(hut_size/2), width - 2 - int(hut_size/2)), 1, rng.randi_range(length - 5 - + int(hut_size/2), length - 2 - int(hut_size/2)))
 	safe_path = $PathGenerator.generate_path(
 		Vector2i(length, width),
 		Vector2i(start_position.z, start_position.x),
@@ -319,6 +319,7 @@ func _connectedRegions(belongs: Callable) -> Array:
 			var i = blob[head]
 			head += 1
 			var x = i % width
+			@warning_ignore("integer_division")
 			var z = i / width
 			for d in NEIGHBORS:
 				if _inBounds(x + d.x, z + d.y):
@@ -333,7 +334,8 @@ func _connectedRegions(belongs: Callable) -> Array:
 func _isEmptyCell(i: int) -> bool:
 	if grid[i] != Tile.FLOOR or _isOverlap(i): 
 		return false
-	return not _isNearSpawn(i % width, i / width, hut_size/2+1)
+	@warning_ignore("integer_division")
+	return not _isNearSpawn(i % width, i / width, int(hut_size/2)+1)
 
 
 func find_empty_blobs(min_size: int) -> Array:
@@ -379,7 +381,7 @@ func _generateMountains(difficulty_modifier: float) -> void:
 			var m = mountain[i]
 			if m >= threshold:
 				# if on safe path change to stone
-				grid[i] = Tile.STONE if safe[i] or _isNearSpawn(x, z, hut_size/2+3) else Tile.INDESTRUCTIBLE
+				grid[i] = Tile.STONE if safe[i] or _isNearSpawn(x, z, int(hut_size/2)+3) else Tile.INDESTRUCTIBLE
 			elif m >= threshold - stone_ring:
 				grid[i] = Tile.STONE
 
@@ -432,6 +434,7 @@ func _generateRareResources() -> void:
 		var i = queue[head]
 		head += 1
 		var x = i % width
+		@warning_ignore("integer_division")
 		var z = i / width
 		for dir in NEIGHBORS:
 			if _inBounds(x + dir.x, z + dir.y):
@@ -457,9 +460,9 @@ func _generateRareResources() -> void:
 func _clearSpawnArea() -> void:
 	for z in length:
 		for x in width:
-			if _isNearSpawn(x, z, hut_size/2):
+			if _isNearSpawn(x, z, int(hut_size/2)):
 				grid[_getid(x, z)] = Tile.HUT
-			elif _isNearSpawn(x, z, hut_size/2+3):
+			elif _isNearSpawn(x, z, int(hut_size/2)+3):
 				grid[_getid(x, z)] = Tile.FLOOR
 
 
@@ -532,6 +535,7 @@ func _min_bridge_route() -> Array[int]:
 			back = []
 		var idx: int = front.pop_back()
 		var x = idx % width
+		@warning_ignore("integer_division")
 		var z = idx / width
 		for d in NEIGHBORS:
 			if not _inBounds(x + d.x, z + d.y):
@@ -567,6 +571,7 @@ func _reachable(bridged: Dictionary) -> PackedByteArray:
 		var i = queue[head]
 		head += 1
 		var x = i % width
+		@warning_ignore("integer_division")
 		var z = i / width
 		for d in NEIGHBORS:
 			if _inBounds(x + d.x, z + d.y):
@@ -586,12 +591,13 @@ func _growResource(region: PackedByteArray, tile: Tile, amount: int) -> void:
 	var preferedLocation: Array[int] = []
 	var free: Array[int] = []
 	for i in width * length:
-		if not region[i] or grid[i] != Tile.FLOOR or _isOverlap(i) or _isNearSpawn(i % width, i / width, hut_size/2+1):
+		@warning_ignore("integer_division")
+		if not region[i] or grid[i] != Tile.FLOOR or _isOverlap(i) or _isNearSpawn(i % width, i / width, int(hut_size/2)+1):
 			continue
 		free.append(i)
 		for d in NEIGHBORS:
 			var x = i % width + d.x
-			var z = i / width + d.y
+			@warning_ignore("integer_division") var z = i / width + d.y
 			if _inBounds(x, z) and grid[_getid(x, z)] == tile:
 				preferedLocation.append(i)
 				break
@@ -611,10 +617,11 @@ func _growResource(region: PackedByteArray, tile: Tile, amount: int) -> void:
 		placed += 1
 		for d in NEIGHBORS:
 			var x = i % width + d.x
+			@warning_ignore("integer_division")
 			var z = i / width + d.y
 			if _inBounds(x, z):
 				var j = _getid(x, z)
-				if region[j] and grid[j] == Tile.FLOOR and not _isOverlap(j) and not _isNearSpawn(x, z, hut_size/2+1):
+				if region[j] and grid[j] == Tile.FLOOR and not _isOverlap(j) and not _isNearSpawn(x, z, int(hut_size/2)+1):
 					preferedLocation.append(j)
 
 func _mergeTileLists() -> void:
