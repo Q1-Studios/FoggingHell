@@ -49,7 +49,7 @@ var player:Player
 @onready var playerLegsScn="res://assets/Shader/foot.tscn"
 @onready var spriteArray = []
 
-@export var Inventory:Node3D
+
 
 @onready var scnArray = []
 var activeItem:Node3D
