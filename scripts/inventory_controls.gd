@@ -20,28 +20,9 @@ var invSlotThreeLabel: Node
 var player:Player 
 
 
-@onready var axeSprite = "res://assets/textures/CraftingUI/axe.png"
-@onready var berrySprite = "res://assets/textures/CraftingUI/berry.png"
-@onready var bridgeSprite = "res://assets/textures/CraftingUI/bridge.png"
-@onready var coalSprite = "res://assets/textures/CraftingUI/coal.png"
-@onready var fishSprite = "res://assets/textures/CraftingUI/fish.png"
-@onready var fishingRodSprite = "res://assets/textures/CraftingUI/rod.png"
-@onready var hammerSprite = "res://assets/textures/CraftingUI/hammer.png"
-@onready var hasteSprite = "res://assets/textures/CraftingUI/haste.png"
-@onready var healSprite = "res://assets/textures/CraftingUI/heal.png"
-@onready var ironSprite = "res://assets/textures/CraftingUI/iron.png"
-@onready var woodSprite = "res://assets/textures/CraftingUI/log.png"
-@onready var pickaxeSprite = "res://assets/textures/CraftingUI/pickaxe.png"
-@onready var reviveSprite = "res://assets/textures/CraftingUI/revive.png"
-@onready var stoneSprite = "res://assets/textures/CraftingUI/stone.png"
-@onready var swordIronSprite = "res://assets/textures/CraftingUI/swordB.png"
-@onready var swordWoodSprite = "res://assets/textures/CraftingUI/swordA.png"
-@onready var emptySprite = "res://assets/textures/CraftingUI/tile.png"
-@onready var torchSprite = "res://assets/textures/CraftingUI/torch.png"
-@onready var weedSprite = "res://assets/textures/CraftingUI/weed.png"
-@onready var playerHeadSprite ="res://assets/textures/CraftingUI/head-item.png"
-@onready var playerTorsoSprite ="res://assets/textures/CraftingUI/torso.png"
-@onready var playerLegsSprite ="res://assets/textures/CraftingUI/foot.png"
+
+
+
 
 
 @onready var axeScn = "res://scenes/Items/Axe.tscn"
@@ -68,33 +49,11 @@ var player:Player
 @onready var playerLegsScn="res://assets/Shader/foot.tscn"
 @onready var spriteArray = []
 
-
+@export var Inventory:Node3D
 
 @onready var scnArray = []
 var activeItem:Node3D
 func needToLearnCleanWayToDoThis() -> void:
-	spriteArray.append(emptySprite)
-	spriteArray.append(woodSprite)
-	spriteArray.append(stoneSprite)
-	spriteArray.append(fishSprite)
-	spriteArray.append(berrySprite)
-	spriteArray.append(coalSprite)
-	spriteArray.append(ironSprite)
-	spriteArray.append(weedSprite)
-	spriteArray.append(pickaxeSprite)
-	spriteArray.append(axeSprite)
-	spriteArray.append(hammerSprite)
-	spriteArray.append(fishingRodSprite)
-	spriteArray.append(swordWoodSprite)
-	spriteArray.append(swordIronSprite)
-	spriteArray.append(torchSprite)
-	spriteArray.append(bridgeSprite)
-	spriteArray.append(reviveSprite)
-	spriteArray.append(healSprite)
-	spriteArray.append(hasteSprite)
-	spriteArray.append(playerHeadSprite)
-	spriteArray.append(playerTorsoSprite)
-	spriteArray.append(playerLegsSprite)
 	
 	scnArray.append(emptyScn)
 	scnArray.append(woodScn)

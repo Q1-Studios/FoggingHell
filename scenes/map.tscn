@@ -3,21 +3,43 @@
 [ext_resource type="Script" uid="uid://blejmfofvydob" path="res://scripts/map/map.gd" id="1_0cso3"]
 [ext_resource type="PackedScene" uid="uid://6fo3crwy1qqg" path="res://scenes/mapGeneration.tscn" id="1_4xfga"]
 [ext_resource type="Script" uid="uid://bl5dcn2stjfdl" path="res://scripts/LevelGenerator.gd" id="1_gldc4"]
+[ext_resource type="Script" uid="uid://dobx6x1d8wsrc" path="res://scenes/inventory_singleton.gd" id="2_6k6j1"]
+[ext_resource type="Texture2D" uid="uid://k25lypjrt0et" path="res://assets/textures/CraftingUI/axe.png" id="3_leq5k"]
 [ext_resource type="PackedScene" uid="uid://3o6dh88un3n" path="res://scenes/mainCamera.tscn" id="4_2klcf"]
+[ext_resource type="Texture2D" uid="uid://cf7sux8fdo3ki" path="res://assets/textures/CraftingUI/berry.png" id="4_qcc5i"]
+[ext_resource type="Texture2D" uid="uid://cl41qkpqrvyp3" path="res://assets/textures/CraftingUI/bridge.png" id="5_litwm"]
 [ext_resource type="AudioStream" uid="uid://w32mn20o1rg2" path="res://assets/music/main_theme.ogg" id="6_2lpho"]
+[ext_resource type="Texture2D" uid="uid://conaled62oooy" path="res://assets/textures/CraftingUI/coal.png" id="6_g8nl4"]
 [ext_resource type="PackedScene" uid="uid://dk63ruiddeqe5" path="res://scenes/fogTest.tscn" id="7_nakos"]
+[ext_resource type="Texture2D" uid="uid://bfps314h3hslg" path="res://assets/textures/CraftingUI/fish.png" id="7_vqsqp"]
 [ext_resource type="AudioStream" uid="uid://dyp0ptnfsn7bi" path="res://assets/sounds/storm_loop/storm_loop.ogg" id="8_jh32y"]
+[ext_resource type="Texture2D" uid="uid://dt88f0ubwjy5d" path="res://assets/textures/CraftingUI/fishingrod.png" id="8_la2vj"]
+[ext_resource type="Texture2D" uid="uid://dyxj7fxqwal7f" path="res://assets/textures/CraftingUI/hammer.png" id="9_5cjpp"]
 [ext_resource type="PackedScene" uid="uid://7v0ho3fmogl7" path="res://assets/tiles/cliffs/LowerCliff1.glb" id="9_be0no"]
 [ext_resource type="Script" uid="uid://bbdwbfa2363jf" path="res://scripts/pathrenderer.gd" id="9_mo32q"]
 [ext_resource type="Script" uid="uid://cmm2u7vuvqnv4" path="res://scripts/boltgen.gd" id="10_6k6j1"]
 [ext_resource type="PackedScene" uid="uid://dcudt0ds00e0e" path="res://assets/tiles/cliffs/LowerCliff2.glb" id="10_blm8a"]
+[ext_resource type="Texture2D" uid="uid://cfg17plx5nn1k" path="res://assets/textures/CraftingUI/haste.png" id="10_xcq86"]
+[ext_resource type="Texture2D" uid="uid://dmuu8xd2mhp4m" path="res://assets/textures/CraftingUI/heal.png" id="11_7s432"]
 [ext_resource type="PackedScene" uid="uid://bn0rsf1whbtv3" path="res://assets/models/sublightningbolt.tscn" id="11_m335s"]
 [ext_resource type="PackedScene" uid="uid://dvk8hux7rso4i" path="res://assets/tiles/cliffs/UpperCliff1.glb" id="11_wslke"]
+[ext_resource type="Texture2D" uid="uid://beps63jstyx0p" path="res://assets/textures/CraftingUI/iron.png" id="12_baix8"]
 [ext_resource type="PackedScene" uid="uid://cr0rxawn4oytb" path="res://assets/tiles/cliffs/UpperCliff2.glb" id="12_gw3fx"]
 [ext_resource type="PackedScene" uid="uid://kgnip53jj18u" path="res://assets/models/testmarker.tscn" id="12_sq6bu"]
 [ext_resource type="PackedScene" uid="uid://ds0lvsxi28oj8" path="res://assets/models/oaschwuerfl.tscn" id="13_4b7dj"]
 [ext_resource type="Material" uid="uid://dm4mur32dghib" path="res://assets/tiles/cliffs/IndestructibleStone.tres" id="13_gw3fx"]
 [ext_resource type="AudioStream" uid="uid://jhkqo6p8x21l" path="res://assets/sounds/lightning/lightning.wav" id="13_mo32q"]
+[ext_resource type="Texture2D" uid="uid://c8q2k1dufv6x3" path="res://assets/textures/CraftingUI/log.png" id="13_s2dh3"]
+[ext_resource type="Texture2D" uid="uid://c6mdat76f8n1f" path="res://assets/textures/CraftingUI/pickaxe.png" id="14_8kgjo"]
+[ext_resource type="Texture2D" uid="uid://bxmfdjbu5wbfh" path="res://assets/textures/CraftingUI/revive.png" id="15_fq3dv"]
+[ext_resource type="Texture2D" uid="uid://ctkitn41ceubw" path="res://assets/textures/CraftingUI/stone.png" id="16_ogd7i"]
+[ext_resource type="Texture2D" uid="uid://brsxm7vnlhj2a" path="res://assets/textures/CraftingUI/swordA.png" id="17_tf62m"]
+[ext_resource type="Texture2D" uid="uid://bm08cr6ivh8fc" path="res://assets/textures/CraftingUI/swordB.png" id="18_nc68e"]
+[ext_resource type="Texture2D" uid="uid://bi7l7sjgmj2un" path="res://assets/textures/CraftingUI/torch.png" id="19_r2y85"]
+[ext_resource type="Texture2D" uid="uid://dlht1ev8ew15s" path="res://assets/textures/CraftingUI/weed.png" id="20_w5y4v"]
+[ext_resource type="Texture2D" uid="uid://d3xmv08ftob5b" path="res://assets/textures/CraftingUI/head-item.png" id="21_v7gfb"]
+[ext_resource type="Texture2D" uid="uid://c6i5c4u1qvxku" path="res://assets/textures/CraftingUI/torso.png" id="22_icjpl"]
+[ext_resource type="Texture2D" uid="uid://ddp0ack0q1wmv" path="res://assets/textures/CraftingUI/foot.png" id="23_vwuk8"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_sblvu"]
 geometry_parsed_geometry_type = 1
@@ -82,6 +104,10 @@ size = Vector2(250, 350)
 script = ExtResource("1_0cso3")
 fog_movement_speed = 0.3
 lightning_offset_z = 7.0
+
+[node name="InventorySingleton" type="Node3D" parent="." unique_id=792222452]
+script = ExtResource("2_6k6j1")
+spriteArray = Array[Texture2D]([ExtResource("3_leq5k"), ExtResource("4_qcc5i"), ExtResource("5_litwm"), ExtResource("6_g8nl4"), ExtResource("7_vqsqp"), ExtResource("8_la2vj"), ExtResource("9_5cjpp"), ExtResource("10_xcq86"), ExtResource("11_7s432"), ExtResource("12_baix8"), ExtResource("13_s2dh3"), ExtResource("14_8kgjo"), ExtResource("15_fq3dv"), ExtResource("16_ogd7i"), ExtResource("17_tf62m"), ExtResource("18_nc68e"), null, ExtResource("19_r2y85"), ExtResource("20_w5y4v"), ExtResource("21_v7gfb"), ExtResource("22_icjpl"), ExtResource("23_vwuk8")])
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=947763037]
 navigation_mesh = SubResource("NavigationMesh_sblvu")
