@@ -20,11 +20,6 @@ var invSlotThreeLabel: Node
 var player:Player 
 
 
-
-
-
-
-
 @onready var axeScn = "res://scenes/Items/Axe.tscn"
 @onready var berryScn= "res://scenes/Items/berry.tscn"
 @onready var bridgeScn ="res://scenes/Items/Bridge.tscn"
@@ -47,7 +42,7 @@ var player:Player
 @onready var playerHeadScn ="res://assets/models/Deer/head.tscn"
 @onready var playerTorsoScn ="res://assets/models/Deer/torso.tscn"
 @onready var playerLegsScn="res://assets/Shader/foot.tscn"
-@onready var spriteArray = []
+
 
 
 
@@ -187,31 +182,31 @@ func setInventorySpriteBetter() -> void:
 	var invSize = player.inventory_array.size()
 	if invSize == 1:
 		var itemOneId = int(player.inventory_array[0].x)
-		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneItem.texture = InventorySingleton.spriteArray[itemOneId]
 		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
-		invSlotTwoItem.texture = load(emptySprite)
+		invSlotTwoItem.texture = load("")
 		invSlotTwoLabel.text = str(0)
-		invSlotThreeItem.texture = load(emptySprite)
+		invSlotThreeItem.texture = load("emptySprite")
 		invSlotThreeLabel.text = str(0)
 	if invSize == 2:
 		var itemOneId = int(player.inventory_array[0].x)
-		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneItem.texture = InventorySingleton.spriteArray[itemOneId]
 		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
 		var itemTwoId = int(player.inventory_array[1].x)
-		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		invSlotTwoItem.texture = InventorySingleton.spriteArray[itemTwoId]
 		invSlotTwoLabel.text = str(int(player.inventory_array[1].y))
-		invSlotThreeItem.texture = load(emptySprite)
+		invSlotThreeItem.texture = load("emptySprite")
 		invSlotThreeLabel.text = str(0)
 		
 	if invSize == 3:
 		var itemOneId = int(player.inventory_array[0].x)
-		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneItem.texture =InventorySingleton.spriteArray[itemOneId]
 		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
 		var itemTwoId = int(player.inventory_array[1].x)
-		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		invSlotTwoItem.texture = InventorySingleton.spriteArray[itemTwoId]
 		invSlotTwoLabel.text = str(int(player.inventory_array[1].y))
 		var itemThreeId = int(player.inventory_array[2].x)
-		invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+		invSlotThreeItem.texture = InventorySingleton.spriteArray[itemThreeId]
 		invSlotThreeLabel.text = str(int(player.inventory_array[2].y))
 
 

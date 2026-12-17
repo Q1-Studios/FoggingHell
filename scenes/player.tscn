@@ -42,6 +42,10 @@
 radius = 1.8476563
 height = 7.4522095
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m335s"]
+height = 1.2338867
+radius = 3.6728516
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mr54y"]
 streams_count = 10
 stream_0/stream = ExtResource("3_bj30b")
@@ -99,6 +103,14 @@ shape = SubResource("CapsuleShape3D_3vyb7")
 [node name="RegainEnduranceTimer" type="Timer" parent="." unique_id=1071449756]
 
 [node name="Rotation" type="Node3D" parent="." unique_id=1135386693]
+
+[node name="ItemArea" type="Area3D" parent="Rotation" unique_id=1400346927]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotation/ItemArea" unique_id=913230419]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 2.202914, 0.2900391, 0)
+shape = SubResource("CylinderShape3D_m335s")
 
 [node name="PlayerRaycast" type="RayCast3D" parent="Rotation" unique_id=816478353]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 0.99999994, 0, -0.99999994, 0, -4.3711385e-08, 0, 0.49999997, 0)
@@ -158,3 +170,5 @@ stream = ExtResource("36_jc3p3")
 volume_db = -80.0
 unit_size = 8.0
 bus = &"SFX"
+
+[connection signal="area_entered" from="Rotation/ItemArea" to="." method="_on_item_area_area_entered"]

@@ -4,6 +4,5 @@
 resource_name = "Material.004"
 render_priority = 2
 cull_mode = 2
-no_depth_test = true
 albedo_color = Color(0.46834874, 0.3213068, 0.26140818, 1)
 roughness = 0.5

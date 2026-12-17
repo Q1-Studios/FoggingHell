@@ -1,16 +1,28 @@
 [gd_scene format=3 uid="uid://1df34mys7js0"]
 
 [ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="1_f6rtq"]
+[ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_mhub1"]
+[ext_resource type="Texture2D" uid="uid://ctkitn41ceubw" path="res://assets/textures/CraftingUI/stone.png" id="2_7jwkp"]
+[ext_resource type="PackedScene" uid="uid://vwplb8s26twj" path="res://assets/models/items/stone_item.tscn" id="3_dfuni"]
 [ext_resource type="PackedScene" uid="uid://64rocygaeten" path="res://assets/tiles/stoneore/StoneOre.glb" id="3_mhub1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jwkp"]
 size = Vector3(0.9756169, 1.3998268, 0.9554062)
 
-[node name="Rock" type="Node3D" unique_id=980254535]
+[node name="Rock" type="Node3D" unique_id=980254535 node_paths=PackedStringArray("tile", "tileCollider", "item")]
+script = ExtResource("1_mhub1")
+health = 100.0
+tile = NodePath("StoneOre")
+tileCollider = NodePath("StoneOre/stone/StaticBody3D/CollisionShape3D")
+item = NodePath("StoneItem")
+texture = ExtResource("2_7jwkp")
+
+[node name="StoneItem" parent="." unique_id=1014964439 instance=ExtResource("3_dfuni")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.11252773, 0)
 
 [node name="StoneOre" parent="." unique_id=952870479 instance=ExtResource("3_mhub1")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="StoneOre/stone" parent_id_path=PackedInt32Array(952870479, 157424523) index="0" unique_id=1556620430]
+[node name="StaticBody3D" type="StaticBody3D" parent="StoneOre/stone" parent_id_path=PackedInt32Array(952870479, 774203877) index="0" unique_id=1556620430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024475306, 0.54536784, 0.030643463)
 script = ExtResource("1_f6rtq")
 

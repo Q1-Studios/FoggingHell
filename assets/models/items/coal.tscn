@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://fuigqlw2gvof"]
+
+[ext_resource type="PackedScene" uid="uid://bss2v6cxkcwp" path="res://assets/models/items/Coal.glb" id="1_bn66g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2fvju"]
+size = Vector3(1.4335327, 1.374939, 1.3977051)
+
+[node name="Coal" unique_id=672320394 instance=ExtResource("1_bn66g")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=643092557]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1931454913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0059509277, 0.5096741, 0.02355957)
+shape = SubResource("BoxShape3D_2fvju")

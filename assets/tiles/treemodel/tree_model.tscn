@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dmndyl0a3maf3"]
+
+[ext_resource type="PackedScene" uid="uid://cag1e140u3esf" path="res://assets/tiles/treemodel/TreeModel.glb" id="1_h6fgn"]
+
+[node name="TreeModel2" unique_id=1772482396 instance=ExtResource("1_h6fgn")]

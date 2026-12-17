@@ -8,7 +8,7 @@ signal pleaseSpawnCraftedItem(itemVetor: Array)
 
 @export_category("Misc")
 @export var player_number: int = 1;
-@export var active_hand: InventoryEnums.ITEMS
+@export var active_hand: Node3D
 @export var color: Color;
 
 @export_category("Movement")
@@ -38,6 +38,8 @@ var hearts: int = 3
 @onready var damage_sfx: AudioStreamPlayer3D = $DamageSFX
 @onready var torch_ignite_sfx: AudioStreamPlayer3D = $TorchEquippedSFX
 
+@export var inv:Inventory
+
 var healthScript:Node
 
 @onready var inventory_array = [Vector2(InventoryEnums.ITEMS.TORCH, 1.0)]
@@ -60,7 +62,6 @@ func _ready() -> void:
 	regain_endurance_timer.timeout.connect(_on_regain_endurance_timer_timeout)
 	regain_endurance_timer.start(regain_endurance_cooldown_sec)
 	
-	print(InventoryEnums.ITEMS.keys()[active_hand])
 
 	
 func _physics_process(delta: float) -> void:
@@ -70,7 +71,7 @@ func _physics_process(delta: float) -> void:
 		if walking_sfx.playing:
 			walking_sfx.stop()
 	get_input_Interaction()
-	print_inventory()
+	handleInvNav()
 	
 func move_player(delta: float) -> void:
 	# Add the gravity.
@@ -184,19 +185,15 @@ func get_input_Interaction() -> void:
 	if Input.is_action_pressed(str(playerId, "_interact")):
 		childRayCast.set_enabled(true)
 		player_model.start_attacking()
+		var area:Area3D = find_child("Area3D")
+		var bodies:Array[Node3D] = area.get_overlapping_bodies()
+		for body in bodies: 
+			if body is PickupItem:
+				if (!inv.addItemToInventory(body,player_model.playerHand)):
+					break
 	else: 
 		childRayCast.set_enabled(false)
 
-func print_inventory() -> void:
-	# please add player 2/ general multiplayer support
-	if Input.is_action_just_pressed("%s_inventory" % playerId):
-		print_inventory_helper()
-
-func print_inventory_helper() -> void:
-	print(inventory_array.size())
-	for itemTuple in inventory_array:
-		#print(InventoryEnums.ITEMS.keys()[itemTuple.x])
-		print(InventoryEnums.ITEMS.keys()[itemTuple.x], " count ", itemTuple.y)
 			
 func update_endurance(val: float) -> void:
 	endurance = clamp(0, endurance + val, base_endurance)
@@ -261,52 +258,17 @@ func removeSpecificVector(duplicateInv, item) -> int:
 	print("RemoveSpecificVector got fucked and is in should never happen state")
 	return -1 # Idk how we even got here, should not be the case that i dont find the item ID
 
-func dropSpecificItemFromInventory(inventorySlot) -> void:
-	var poppedVector = inventory_array.pop_at(inventorySlot)
-	print(poppedVector.x)
-	for iteration in range(poppedVector.y):
-		var signalVector = [poppedVector.x, 1.0, name]
-		emit_signal("pleaseSpawnCraftedItem", signalVector)
-	if poppedVector.y > 0:
-		drop_item_sfx.play()
-
-func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
-	var item = inventory_array[inventorySlot]
-	print(item.x)
-	var castedId = int(item.x)
-	match castedId:
-		InventoryEnums.ITEMS.FISH:
-			update_endurance(FISH_ENDURANCE)
-			print("ate fish", endurance)
-			helperRemoveOneItem(inventorySlot)
-			eating_sfx.play()
-		InventoryEnums.ITEMS.BERRY:
-			update_endurance(BERRY_ENDURANCE)
-			print("ater berry: ", health)
-			helperRemoveOneItem(inventorySlot)
-			eating_sfx.play()
-		InventoryEnums.ITEMS.HEAL:
-			print("old health: ", health)
-			heal(10)
-			print("new health: ", health)
-			helperRemoveOneItem(inventorySlot)
-			eating_sfx.play()
-		InventoryEnums.ITEMS.HASTE:
-			# needs timer for attack boost
-			eating_sfx.play()
-			pass
-
-func helperRemoveOneItem(currentInventorySlot):
-	print("old inv")
-	print_inventory_helper()
-	var item = inventory_array[currentInventorySlot]
-	item.y -= 1
-	if item.y <= 0:
-		inventory_array.pop_at(currentInventorySlot)
-	else:
-		inventory_array[currentInventorySlot] = item
-	print("new inv")
-	print_inventory_helper()
 
 func _on_torch_equipped() -> void:
 	torch_ignite_sfx.play()
+
+func handleInvNav()->void:
+	if Input.is_action_just_pressed("%s_increaseInvNav" % playerId):
+		inv.nextSlot()
+		
+	if Input.is_action_just_pressed("%s_decreaseInvNav" % playerId):
+		inv.previousSlot()
+func _on_item_area_area_entered(area: Area3D) -> void:
+	pass 
+				
+	

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://vwplb8s26twj"]
+
+[ext_resource type="PackedScene" uid="uid://7crkc3llss13" path="res://assets/models/items/Stone.glb" id="1_dummx"]
+
+[node name="StoneItem" unique_id=1014964439 instance=ExtResource("1_dummx")]

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://031x40u1pbo"]
+
+[ext_resource type="PackedScene" uid="uid://34rnu7wamw21" path="res://assets/models/items/Berry.glb" id="1_13jba"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13jba"]
+size = Vector3(1.4682007, 1.4824219, 1.486206)
+
+[node name="Berry" unique_id=923237889 instance=ExtResource("1_13jba")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1617947575]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1261789871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018005371, 0.47014654, 0.010681152)
+shape = SubResource("BoxShape3D_13jba")

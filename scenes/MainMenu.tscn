@@ -748,7 +748,7 @@ craftScene = SubResource("PackedScene_7yvfd")
 disableInvAndCraftOverrideHack = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1919420678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017706871, 1.9073486e-06, 0.07733488)
+transform = Transform3D(0.9999838, -0.004830638, 0.0030159827, 0.004838597, 0.9999848, -0.002633879, -0.003003197, 0.002648448, 0.999992, 0.017706871, 1.9073486e-06, 0.07733488)
 navigation_mesh = SubResource("NavigationMesh_74e6u")
 
 [node name="Floor" type="StaticBody3D" parent="NavigationRegion3D" unique_id=961772639]

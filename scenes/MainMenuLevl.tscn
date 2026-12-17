@@ -10,6 +10,9 @@ text = "HIM"
 
 [node name="Map" parent="." unique_id=227942249 instance=ExtResource("1_iump3")]
 
+[node name="InventorySingleton" parent="Map" index="0" unique_id=792222452]
+spriteArray = Dictionary[String, Texture2D]({})
+
 [node name="Control" parent="." unique_id=2137009639 instance=ExtResource("2_lag05")]
 
 [editable path="Map"]

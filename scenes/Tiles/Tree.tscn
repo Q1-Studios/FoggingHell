@@ -1,16 +1,23 @@
 [gd_scene format=3 uid="uid://dr4gbmy0ffk6r"]
 
 [ext_resource type="Script" uid="uid://dcd0jnud8j203" path="res://scenes/Tiles/TileScripts/treeInherited.gd" id="1_lmj7w"]
+[ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_mdo70"]
 [ext_resource type="PackedScene" uid="uid://cag1e140u3esf" path="res://assets/tiles/treemodel/TreeModel.glb" id="2_mdo70"]
+[ext_resource type="PackedScene" uid="uid://bu2ywe81o3iyl" path="res://assets/models/items/wood.tscn" id="4_qyj38"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qyj38"]
 size = Vector3(1, 3.3, 1)
 
-[node name="Tree" type="Node3D" unique_id=1989421037]
+[node name="Tree" type="Node3D" unique_id=1989421037 node_paths=PackedStringArray("tile", "tileCollider", "item")]
+script = ExtResource("1_mdo70")
+health = 100.0
+tile = NodePath("TreeModel")
+tileCollider = NodePath("TreeModel/TreeModel/StaticBody3D/CollisionShape3D")
+item = NodePath("WoodItem")
 
 [node name="TreeModel" parent="." unique_id=1090426261 instance=ExtResource("2_mdo70")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="TreeModel/TreeModel" parent_id_path=PackedInt32Array(1090426261, 672289209) index="0" unique_id=568856352]
+[node name="StaticBody3D" type="StaticBody3D" parent="TreeModel/TreeModel" parent_id_path=PackedInt32Array(1090426261, 1014312315) index="0" unique_id=568856352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01748085, 1.651488, -0.001199007)
 script = ExtResource("1_lmj7w")
 
@@ -19,5 +26,8 @@ transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0,
 shape = SubResource("BoxShape3D_qyj38")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="TreeModel/TreeModel/StaticBody3D/CollisionShape3D" unique_id=418583550]
+
+[node name="WoodItem" parent="." unique_id=969196413 instance=ExtResource("4_qyj38")]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0, 0, 0)
 
 [editable path="TreeModel"]
