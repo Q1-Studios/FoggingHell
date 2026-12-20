@@ -182,19 +182,32 @@ func is_downed() -> bool:
 	return health <= 0
 
 func get_input_Interaction() -> void:
-	if Input.is_action_pressed(str(playerId, "_interact")):
+	if Input.is_action_just_pressed(str(playerId, "_interact")):
 		childRayCast.set_enabled(true)
 		player_model.start_attacking()
-		var area:Area3D = find_child("Area3D")
-		var bodies:Array[Node3D] = area.get_overlapping_bodies()
-		for body in bodies: 
-			if body is PickupItem:
-				if (!inv.addItemToInventory(body,player_model.playerHand)):
-					break
+		if  inv != null:
+			var area:Area3D = find_child("ItemArea")
+			var bodies:Array[Node3D] = area.get_overlapping_bodies()
+			for body in bodies: 
+				var item =  _find_pickUp(body)
+				if item != null and !inv.isInventoryFull():
+					if (inv.addItemToInventory(item,player_model.playerHand)):
+						break
+					else: 
+						continue
+				
 	else: 
 		childRayCast.set_enabled(false)
 
-			
+func _find_pickUp(node: Node) -> PickupItem:
+	for i in 5:
+		if node == null:
+			break
+		if node is PickupItem:
+			return node
+		node = node.get_parent()
+	return null
+
 func update_endurance(val: float) -> void:
 	endurance = clamp(0, endurance + val, base_endurance)
 	endurance_update.emit(endurance)
@@ -203,52 +216,52 @@ func update_endurance(val: float) -> void:
 func _on_regain_endurance_timer_timeout() -> void:
 	update_endurance(endurance_increase)
 
-func triggerCraft(itemVector) -> void:
-	if Input.is_action_pressed("%s_craft" % playerId):
-		craft(itemVector)
+#func triggerCraft(itemVector) -> void:
+#	if Input.is_action_pressed("%s_craft" % playerId):
+#		craft(itemVector)
 
 #M Button to craft torch
 # itemVector is used on recipe dictionary ->  1:1 match of order and amount as in recipe dict
-func craft(itemVector) -> void:
-	var itemRecipeName = RecipeDictionary.recipe.keys()[itemVector.x]
-	var itemRecipe = RecipeDictionary.recipe[itemRecipeName]
-	var inventoryDuplicate = inventory_array.duplicate()
-	var itemRecipeDuplicate = itemRecipe.duplicate()
-
-	var positionInArray = 0
-	for itemTupleInventory in inventory_array:
-		for itemTupleRecipe in itemRecipe:
-			if itemTupleInventory.x == itemTupleRecipe.x:
-				if itemTupleInventory.y >= itemTupleRecipe.y:
-					#print("Position in inventory ", positionInArray, " we have enough items")
-					if itemTupleInventory.y == itemTupleRecipe.y:
-						positionInArray = removeSpecificVector(inventoryDuplicate, itemTupleInventory) #position of tuple to be removed in duplicate inv array with which we then overwrite our inv with
-						inventoryDuplicate.remove_at(positionInArray)
-						
-					else:
-						var currentTuple = inventoryDuplicate[positionInArray]
-						currentTuple.y = currentTuple.y - itemTupleRecipe.y
-						inventoryDuplicate[positionInArray] = currentTuple
-					
-					#print_inventory_helper()
-					var _removedRecipeVector = itemRecipeDuplicate.pop_at(0)
-					#print("Popped Item", _removedRecipeVector)
-		positionInArray += 1
-	
-	if itemRecipeDuplicate.is_empty():
-		inventory_array = inventoryDuplicate
-		var itemId = remapRecipeToItem(itemRecipeName)
-		var signalVector = [itemId, itemVector[1], name]
-		emit_signal("pleaseSpawnCraftedItem", signalVector)
-		craft_complete_sfx.play()
-		#print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
-
-func remapRecipeToItem(itemRecipeName):
-	for enumName in InventoryEnums.ITEMS:
-		if enumName.match(itemRecipeName):
-			print("crafted Item", InventoryEnums.ITEMS[enumName])
-			return InventoryEnums.ITEMS[enumName]
-	
+#func craft(itemVector) -> void:
+#	var itemRecipeName = RecipeDictionary.recipe.keys()[itemVector.x]
+#	var itemRecipe = RecipeDictionary.recipe[itemRecipeName]
+#	var inventoryDuplicate = inventory_array.duplicate()
+#	var itemRecipeDuplicate = itemRecipe.duplicate()
+#
+#	var positionInArray = 0
+#	for itemTupleInventory in inventory_array:
+#		for itemTupleRecipe in itemRecipe:
+#			if itemTupleInventory.x == itemTupleRecipe.x:
+#				if itemTupleInventory.y >= itemTupleRecipe.y:
+#					#print("Position in inventory ", positionInArray, " we have enough items")
+#					if itemTupleInventory.y == itemTupleRecipe.y:
+#						positionInArray = removeSpecificVector(inventoryDuplicate, itemTupleInventory) #position of tuple to be removed in duplicate inv array with which we then overwrite our inv with
+#						inventoryDuplicate.remove_at(positionInArray)
+#						
+#					else:
+#						var currentTuple = inventoryDuplicate[positionInArray]
+#						currentTuple.y = currentTuple.y - itemTupleRecipe.y
+#						inventoryDuplicate[positionInArray] = currentTuple
+#					
+#					#print_inventory_helper()
+#					var _removedRecipeVector = itemRecipeDuplicate.pop_at(0)
+#					#print("Popped Item", _removedRecipeVector)
+#		positionInArray += 1
+#	
+#	if itemRecipeDuplicate.is_empty():
+#		inventory_array = inventoryDuplicate
+#		var itemId = remapRecipeToItem(itemRecipeName)
+#		var signalVector = [itemId, itemVector[1], name]
+#		emit_signal("pleaseSpawnCraftedItem", signalVector)
+#		craft_complete_sfx.play()
+#		#print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
+#
+#func remapRecipeToItem(itemRecipeName):
+#	for enumName in InventoryEnums.ITEMS:
+#		if enumName.match(itemRecipeName):
+#			print("crafted Item", InventoryEnums.ITEMS[enumName])
+#			return InventoryEnums.ITEMS[enumName]
+#	
 func removeSpecificVector(duplicateInv, item) -> int:
 	var positionInArray = 0
 	for itemTuple in duplicateInv:
@@ -258,17 +271,16 @@ func removeSpecificVector(duplicateInv, item) -> int:
 	print("RemoveSpecificVector got fucked and is in should never happen state")
 	return -1 # Idk how we even got here, should not be the case that i dont find the item ID
 
-
 func _on_torch_equipped() -> void:
 	torch_ignite_sfx.play()
 
 func handleInvNav()->void:
-	if Input.is_action_just_pressed("%s_increaseInvNav" % playerId):
-		inv.nextSlot()
-		
-	if Input.is_action_just_pressed("%s_decreaseInvNav" % playerId):
-		inv.previousSlot()
-func _on_item_area_area_entered(area: Area3D) -> void:
-	pass 
+	if inv != null:
+		if Input.is_action_just_pressed("%s_increaseInvNav" % playerId):
+			inv.nextSlot()
+			
+		if Input.is_action_just_pressed("%s_decreaseInvNav" % playerId):
+			inv.previousSlot()
+
 				
 	

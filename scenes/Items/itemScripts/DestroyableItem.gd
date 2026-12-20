@@ -8,11 +8,12 @@ extends PickupItem
 
 func _ready() -> void:
 	item.find_child("CollisionShape3D").disabled = false
+	pickupable=false
 	
 	
 func hit(dmg:float) -> void: 
 	health -= dmg
-	if health <= dmg: 
+	if health <= 0: 
 		drop(position)
 		destroyTile()
 #Call when Item needs to be dropped either by the inventory or anything else
@@ -25,3 +26,4 @@ func drop(pos:Vector3) -> void:
 func destroyTile() -> void: 
 	tile.visible=false
 	tileCollider.disabled=true
+	pickupable = true

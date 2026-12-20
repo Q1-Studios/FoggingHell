@@ -8,21 +8,25 @@ var inventorySlotStackCounter:Array[int]
 var maxInvenotryStackCount:int
 var currentSelectedInvSlot:int = 0
 
-# Called when the node enters the scene tree for the first time.
 func addItemToInventory(item: Node3D,playerHand:Node3D)-> bool:
-	if(len(inventorySlots) >= len(inventoryUISlots)):
-		return false
-	var counter =0
-	for el in inventorySlots: 
-		if ((el.type) == item.type and len(inventorySlots[counter].stack) < maxInvenotryStackCount):
-				inventorySlots[counter].stack.append(item.pickUpItem(playerHand))
-				displayTextureInInventorySlot(item.texture,counter)
-				return true
-	var st = Stack.new()
-	st.stack.append(item)
-	inventorySlots.append(st)
-	return true
-
+	if item.pickupable: 
+		if(isInventoryFull()):
+			return false
+		var counter =0
+		if(item.stackable):
+			for el in inventorySlots: 
+				if ((el.stack[0].type) == item.type and len(inventorySlots[counter].stack) < maxInvenotryStackCount):
+					displayTextureInInventorySlot(item.texture,counter)
+					inventorySlots[counter].stack.append(item.pickUpItem())
+					return true
+				counter+=1
+		var st = Stack.new()
+		st.stack.append(item.pickUpItem())
+		inventorySlots.append(st)
+		displayTextureInInventorySlot(item.texture,counter)
+		return true
+	return false
+#-----------------Remove Functions--------------
 func removeItem(item:Node3D)-> void: 
 	var counter =0
 	for el in inventorySlots: 
@@ -37,30 +41,28 @@ func removeItemType(item:ItemEnums.ITEMS)-> Node3D:
 			return removeFromInventoryAtPos(counter)
 		counter +=1
 	return null
-
+	
 func removeFromInventoryAtPos(pos:int)->Node3D: 
 	if pos < len(inventorySlots): 
 		if len(inventorySlots[pos].stack) > 1:
-			updateTextureInInvetnroySlot(pos)
-			return inventorySlots[pos].stack.pop_back()
+			var item = inventorySlots[pos].stack.pop_back()
+			updateTextureInInvetnroySlot()
+			return item
 		if len(inventorySlots[pos].stack) == 1: 
 			removeTextureInInventorySlot(pos)
-			return inventorySlots.pop_at(pos)
+			var item =  inventorySlots[pos].stack.pop_back()
+			inventorySlots.pop_at(pos)
+			return item
+			
 	return null
-	
-func nextSlot()->void: 
-	currentSelectedInvSlot +=1 
-	if currentSelectedInvSlot>= len(inventoryUISlots):
-		currentSelectedInvSlot=0
-	updateTextureInInvetnroySlot(0)
 
 func RemoveListOfItems(list:Dictionary[ItemEnums.ITEMS,int])-> Array[Node3D]:
-	var arr = Array[Node3D]
+	var arr:Array[Node3D]
 	for key in list: 
 		for i in range(list.get(key)) : 
 			arr.append(removeItemType(key))
 	return arr 
-
+#-----------------Contains----------
 func containsItem(item:Node3D) -> bool: 
 	for el in inventorySlots: 
 		if(el.stack[0].type == item.type): 
@@ -82,26 +84,61 @@ func containsItemList(list:Dictionary[ItemEnums.ITEMS,int]) -> bool:
 			break
 		contains = el
 	return contains
-	
+# -----------------Inventory Selection--------------
 func previousSlot()->void:
 	if currentSelectedInvSlot <= 0: 
 		currentSelectedInvSlot = len(inventoryUISlots)-1
-	updateTextureInInvetnroySlot(0)
+	updateTextureInInvetnroySlot()
 
+func nextSlot()->void: 
+	currentSelectedInvSlot +=1 
+	if currentSelectedInvSlot>= len(inventoryUISlots):
+		currentSelectedInvSlot=0
+	updateTextureInInvetnroySlot()
+	
 func displayTextureInInventorySlot(tex:Texture,pos:int) -> void:
-	inventoryUISlots[pos].get_child(1).Texture = tex 
-	inventoryUISlots[pos].get_child(2).Text = len(inventorySlots[pos].stack)
+	inventoryUISlots[pos].get_child(1).texture = tex 
+	inventoryUISlots[pos].get_child(2).text = str(len(inventorySlots[pos].stack))
 	
+#-------------- Display in the Inventory --------------
 func removeTextureInInventorySlot(pos:int)-> void: 
-	inventoryUISlots[pos].get_child(1).Texture = null
-	inventoryUISlots[pos].get_child(2).Text = ""
+	inventoryUISlots[pos].get_child(1).texture = null
+	inventoryUISlots[pos].get_child(2).text = ""
 	
-func updateTextureInInvetnroySlot(pos:int)-> void: 
-	for i in range(len(inventoryUISlots)):
-		inventoryUISlots[i].get_child(0).visible = false
-	inventoryUISlots[currentSelectedInvSlot].get_child(0).visible = true
-	inventoryUISlots[pos].get_child(2).Text = len(inventorySlots[pos].stack)
+func updateTextureInInvetnroySlot()-> void:
 
-func isInventoryFull()->bool: 
-	return len(inventorySlots) >= len(inventoryUISlots)
-	
+	for i in range(len(inventoryUISlots)):
+		if i < len(inventorySlots):
+			inventoryUISlots[i].get_child(2).text = str(len(inventorySlots[i].stack))
+		else:
+			inventoryUISlots[i].get_child(2).text = " "
+
+	for i in range(len(inventoryUISlots)):
+			inventoryUISlots[i].get_child(0).visible = false
+	inventoryUISlots[currentSelectedInvSlot].get_child(0).visible = true
+
+#---------helper Functions
+func isInventoryFull()->bool:
+	var j = false
+	if len(inventorySlots) >= len(inventoryUISlots): 
+		j=true
+		for i in inventorySlots: 
+			if len(i.stack)<maxInvenotryStackCount:
+				j = false
+	return j
+
+func currentlyEquipped()->PickupItem: 
+	if currentSelectedInvSlot < len(inventorySlots):
+		if inventorySlots[currentSelectedInvSlot].stack.get(0) != null:
+			return inventorySlots[currentSelectedInvSlot].stack.get(0)
+	return null
+
+# -------------Add and Remove item from Hand -----------
+func placeItemIntoHand(item:Node3D,player:Node3D) -> void:
+	var hand = player.find_children("Hand")[0]
+	hand.add_child(item)
+	item.position = hand.postion
+
+func removeItemFromHand(player:Node3D,item:Node3D)->void: 
+		var hand = player.find_children("Hand")[0]
+		hand.remove_child(item)

@@ -170,5 +170,3 @@ stream = ExtResource("36_jc3p3")
 volume_db = -80.0
 unit_size = 8.0
 bus = &"SFX"
-
-[connection signal="area_entered" from="Rotation/ItemArea" to="." method="_on_item_area_area_entered"]

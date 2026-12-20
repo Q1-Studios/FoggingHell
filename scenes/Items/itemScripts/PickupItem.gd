@@ -5,25 +5,30 @@ extends Node3D
 @export var item:Node3D
 @export var texture:Texture2D
 @export var type:ItemEnums.ITEMS
+@export var stackable:bool = true
+@export var pickupable:bool = true
 
-func pickUpItem(newParent:Node3D) -> Node3D:
-	reparent(newParent)
-	position=newParent.position
-	var mat = item.find_child("MeshInstance3D").get_surface_override_material(0)
-	if mat != null:
-		var newMat = mat.duplicate()
-		newMat.no_depth_test = true
-		mat.material_override = newMat
-	return self
+func pickUpItem() -> Node3D:
+	if pickupable:
+		get_parent().remove_child(self)
+		var mesh =  item.find_child("MeshInstance3D")
+		var mat =mesh.get_surface_override_material(0)
+		if mat != null:
+			var newMat = mat.duplicate()
+			newMat.no_depth_test = true
+			mesh.material_override = newMat
+		return self
+	return null
 
 func dropItem(newParent:Node3D) -> Node3D: 
 	reparent(newParent)
 	position=newParent.position
-	var mat = item.find_child("MeshInstance3D").get_surface_override_material(0)
+	var mesh = item.find_child("MeshInstance3D")
+	var mat = mesh.get_surface_override_material(0)
 	if mat != null:
 		var newMat = mat.duplicate()
 		newMat.no_depth_test = false
-		mat.material_override = newMat
+		mesh.material_override = newMat
 	return self
 
 func _ready() -> void:
