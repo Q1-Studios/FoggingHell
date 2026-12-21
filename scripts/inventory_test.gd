@@ -34,7 +34,7 @@ func _ready() -> void:
 	inv = INVENTORY_SCENE.instantiate()
 	$UI.add_child(inv)
 	inv.position = Vector2(10, 10)
-	player.inv = inv
+	player.inv = inv.assignPlayer(player)
 
 	if inv.get("maxInvenotryStackCount") == 0:
 		inv.set("maxInvenotryStackCount", TEST_MAX_STACK)

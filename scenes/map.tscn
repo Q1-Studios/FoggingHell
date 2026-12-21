@@ -81,8 +81,17 @@ size = Vector2(250, 350)
 
 [node name="Map" type="Node3D" unique_id=227942249]
 script = ExtResource("1_0cso3")
+fog_spawnOffset_z = null
+fog_spawnOffset_x = null
 fog_movement_speed = 0.3
+fog_damage = null
+fog_damage_range = null
 lightning_offset_z = 7.0
+laggingPlayerDistance = null
+wolphi_scale = null
+bounds_wall_height = null
+bounds_wall_thickness = null
+difficulty = null
 
 [node name="InventorySingleton" type="Node3D" parent="." unique_id=792222452]
 script = ExtResource("2_6k6j1")

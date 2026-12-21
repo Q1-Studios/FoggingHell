@@ -154,7 +154,10 @@ func get_target_player() -> Player:
 			continue;
 			
 		var player: Player = collider as Player
-		if player.inv.currentlyEquipped().type == InventoryEnums.ITEMS.TORCH:
+		var equipped: PickupItem = null
+		if player.inv != null:
+			equipped = player.inv.currentlyEquipped()
+		if equipped != null and equipped.type == InventoryEnums.ITEMS.TORCH:
 			print("He has a TORCH, RUUUUUUN!")
 			set_fleeing()
 			return null

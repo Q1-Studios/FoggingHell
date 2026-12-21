@@ -8,13 +8,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jwkp"]
 size = Vector3(0.9756169, 1.3998268, 0.9554062)
 
-[node name="Rock" type="Node3D" unique_id=980254535 node_paths=PackedStringArray("tile", "tileCollider", "item")]
+[node name="Rock" type="Node3D" unique_id=980254535 node_paths=PackedStringArray("tile", "tileCollider", "item", "mesh")]
 script = ExtResource("1_mhub1")
-health = 100.0
+health = 5.0
 tile = NodePath("StoneOre")
 tileCollider = NodePath("StoneOre/stone/StaticBody3D/CollisionShape3D")
+breakable = Array[int]([8])
 item = NodePath("StoneItem")
 texture = ExtResource("2_7jwkp")
+type = 2
+pickupable = false
+mesh = NodePath("StoneItem/Stone")
 
 [node name="StoneItem" parent="." unique_id=1014964439 instance=ExtResource("3_dfuni")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.11252773, 0)

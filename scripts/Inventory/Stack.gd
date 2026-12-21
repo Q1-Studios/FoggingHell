@@ -1,4 +1,4 @@
 class_name Stack
-extends Object
+extends RefCounted
 
 var stack:Array[Node3D]

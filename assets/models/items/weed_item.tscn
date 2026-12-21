@@ -8,7 +8,6 @@ size = Vector3(1.8300781, 0.48815918, 1)
 [node name="WeedItem" unique_id=1118409743 instance=ExtResource("1_uxeat")]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=938611441]
-collision_layer = 2
 
 [node name="ItemCollider" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=249185438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0029296875, 0.2559204, 0)

@@ -8,13 +8,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_bk4hr"]
 size = Vector3(1.0349984, 1.4133664, 1.0190964)
 
-[node name="Coal" type="Node3D" unique_id=638906192 node_paths=PackedStringArray("tile", "tileCollider", "item")]
+[node name="Coal" type="Node3D" unique_id=638906192 node_paths=PackedStringArray("tile", "tileCollider", "item", "mesh")]
 script = ExtResource("1_a6tew")
-health = 120.0
+health = 10.0
 tile = NodePath("CoalOre")
 tileCollider = NodePath("CoalOre/coal/StaticBody3D/CollisionShape3D")
+breakable = Array[int]([8])
 item = NodePath("CoalItem")
 texture = ExtResource("2_fkscs")
+type = 5
+pickupable = false
+mesh = NodePath("CoalItem/Coal")
 
 [node name="CoalItem" parent="." unique_id=672320394 instance=ExtResource("2_bk4hr")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)

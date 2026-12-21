@@ -3,16 +3,22 @@
 [ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_mdo70"]
 [ext_resource type="PackedScene" uid="uid://cag1e140u3esf" path="res://assets/tiles/treemodel/TreeModel.glb" id="2_mdo70"]
 [ext_resource type="PackedScene" uid="uid://bu2ywe81o3iyl" path="res://assets/models/items/wood.tscn" id="4_qyj38"]
+[ext_resource type="Texture2D" uid="uid://c8q2k1dufv6x3" path="res://assets/textures/CraftingUI/log.png" id="5_log"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qyj38"]
 size = Vector3(1, 3.3, 1)
 
-[node name="Tree" type="Node3D" unique_id=1989421037 node_paths=PackedStringArray("tile", "tileCollider", "item")]
+[node name="Tree" type="Node3D" unique_id=1989421037 node_paths=PackedStringArray("tile", "tileCollider", "item", "mesh")]
 script = ExtResource("1_mdo70")
-health = 100.0
+health = 5.0
 tile = NodePath("TreeModel")
 tileCollider = NodePath("TreeModel/TreeModel/StaticBody3D/CollisionShape3D")
+breakable = Array[int]([9])
 item = NodePath("WoodItem")
+texture = ExtResource("5_log")
+type = 1
+pickupable = false
+mesh = NodePath("WoodItem/Wood")
 
 [node name="TreeModel" parent="." unique_id=1090426261 instance=ExtResource("2_mdo70")]
 

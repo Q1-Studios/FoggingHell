@@ -8,12 +8,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_sq1v2"]
 size = Vector3(0.6915072, 1.0128568, 0.86675644)
 
-[node name="BerryBush" type="Node3D" unique_id=1994835008 node_paths=PackedStringArray("tile", "tileCollider", "item")]
+[node name="BerryBush" type="Node3D" unique_id=1994835008 node_paths=PackedStringArray("tile", "tileCollider", "item", "mesh")]
 script = ExtResource("1_8pl4v")
+health = 1.0
 tile = NodePath("berrybush")
 tileCollider = NodePath("berrybush/berry/StaticBody3D/CollisionShape3D")
+breakable = Array[int]([0])
 item = NodePath("BerryItem")
 texture = ExtResource("2_ksw4n")
+type = 4
+pickupable = false
+mesh = NodePath("BerryItem/Berry")
 
 [node name="BerryItem" parent="." unique_id=923237889 instance=ExtResource("2_sq1v2")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.19747496, 0)

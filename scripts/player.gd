@@ -61,6 +61,7 @@ func _ready() -> void:
 	endurance = base_endurance
 	regain_endurance_timer.timeout.connect(_on_regain_endurance_timer_timeout)
 	regain_endurance_timer.start(regain_endurance_cooldown_sec)
+	#inv.assignPlayer(self)
 	
 
 	
@@ -195,8 +196,10 @@ func get_input_Interaction() -> void:
 							for t in item.breakable:
 								if(inv.containsItemType(t)):
 									item.hit(inv.getItemScript(t).damage)
+								if ( t == ItemEnums.ITEMS.EMPTY):
+									item.hit(5.0) 
 							return
-					if (inv.addItemToInventory(item,self)):
+					if (inv.addItemToInventory(item)):
 						break
 					else: 
 						continue
@@ -209,7 +212,6 @@ func _find_pickUp(node: Node) -> Node3D:
 			return node
 		node = node.get_parent()
 	return null
-
 
 func update_endurance(val: float) -> void:
 	endurance = clamp(0, endurance + val, base_endurance)

@@ -3,18 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://cm58apebmjltf" path="res://assets/tiles/healplant/HealPlant.glb" id="1_434yg"]
 [ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_r7sg3"]
 [ext_resource type="Texture2D" uid="uid://dlht1ev8ew15s" path="res://assets/textures/CraftingUI/weed.png" id="2_1atsk"]
-[ext_resource type="PackedScene" uid="uid://bnbmlcs0wddua" path="res://assets/models/items/Weed.glb" id="2_06kps"]
+[ext_resource type="PackedScene" uid="uid://ctspxlxldljo3" path="res://assets/models/items/weed_item.tscn" id="2_06kps"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_06kps"]
 size = Vector3(0.5732422, 0.84054667, 0.7643204)
 
-[node name="HealPlant" type="Node3D" unique_id=459414244 node_paths=PackedStringArray("tile", "tileCollider", "item")]
+[node name="HealPlant" type="Node3D" unique_id=459414244 node_paths=PackedStringArray("tile", "tileCollider", "item", "mesh")]
 script = ExtResource("1_r7sg3")
 health = 1.0
 tile = NodePath("HealPlant")
 tileCollider = NodePath("HealPlant/HealPlant/StaticBody3D/CollisionShape3D")
+breakable = Array[int]([0])
 item = NodePath("WeedItem")
 texture = ExtResource("2_1atsk")
+type = 7
+pickupable = false
+mesh = NodePath("WeedItem/Weed")
 
 [node name="WeedItem" parent="." unique_id=1118409743 instance=ExtResource("2_06kps")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)

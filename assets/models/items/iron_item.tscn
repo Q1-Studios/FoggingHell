@@ -8,7 +8,6 @@ size = Vector3(1.4093018, 1.3735962, 1.3918457)
 [node name="IronItem" unique_id=887518202 instance=ExtResource("1_eukua")]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1885889690]
-collision_layer = 2
 
 [node name="ItemCollider" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=970232979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029724121, 0.44418335, 0.020629883)
