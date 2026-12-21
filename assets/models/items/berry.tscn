@@ -9,6 +9,6 @@ size = Vector3(1.4682007, 1.4824219, 1.486206)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1617947575]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1261789871]
+[node name="ItemCollider" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1261789871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018005371, 0.47014654, 0.010681152)
 shape = SubResource("BoxShape3D_13jba")

@@ -7,11 +7,11 @@ extends Node3D
 @export var type:ItemEnums.ITEMS
 @export var stackable:bool = true
 @export var pickupable:bool = true
+@export var mesh:MeshInstance3D
 
 func pickUpItem() -> Node3D:
 	if pickupable:
 		get_parent().remove_child(self)
-		var mesh =  item.find_child("MeshInstance3D")
 		var mat =mesh.get_surface_override_material(0)
 		if mat != null:
 			var newMat = mat.duplicate()

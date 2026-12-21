@@ -9,6 +9,7 @@ offset_bottom = 40.0
 texture = ExtResource("1_q7fkr")
 
 [node name="InvSlotSelect" type="TextureRect" parent="." unique_id=115391442]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -18,7 +19,6 @@ texture = ExtResource("2_oyh1m")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("2_oyh1m")
 
 [node name="InvSlotStackLabel" type="Label" parent="." unique_id=1483522886]
 layout_mode = 0

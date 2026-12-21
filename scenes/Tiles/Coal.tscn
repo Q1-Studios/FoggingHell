@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_a6tew"]
 [ext_resource type="PackedScene" uid="uid://gagogpealg5d" path="res://assets/tiles/coalore/CoalOre.glb" id="1_cv85j"]
-[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="2_a6tew"]
 [ext_resource type="PackedScene" uid="uid://fuigqlw2gvof" path="res://assets/models/items/coal.tscn" id="2_bk4hr"]
 [ext_resource type="Texture2D" uid="uid://conaled62oooy" path="res://assets/textures/CraftingUI/coal.png" id="2_fkscs"]
 
@@ -24,7 +23,6 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="CoalOre/coal" parent_id_path=PackedInt32Array(2013779343, 1820419929) index="0" unique_id=259713439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011505246, 0.64757407, 0.010160446)
-script = ExtResource("2_a6tew")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CoalOre/coal/StaticBody3D" unique_id=1729056914]
 shape = SubResource("BoxShape3D_bk4hr")

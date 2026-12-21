@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://1df34mys7js0"]
 
-[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="1_f6rtq"]
 [ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_mhub1"]
 [ext_resource type="Texture2D" uid="uid://ctkitn41ceubw" path="res://assets/textures/CraftingUI/stone.png" id="2_7jwkp"]
 [ext_resource type="PackedScene" uid="uid://vwplb8s26twj" path="res://assets/models/items/stone_item.tscn" id="3_dfuni"]
@@ -24,7 +23,6 @@ transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.11252773, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="StoneOre/stone" parent_id_path=PackedInt32Array(952870479, 774203877) index="0" unique_id=1556620430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024475306, 0.54536784, 0.030643463)
-script = ExtResource("1_f6rtq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StoneOre/stone/StaticBody3D" unique_id=1898830683]
 shape = SubResource("BoxShape3D_7jwkp")

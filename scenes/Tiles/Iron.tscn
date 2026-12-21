@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://bkhkua5yv7l3j" path="res://assets/tiles/ironore/IronOre.glb" id="1_senda"]
 [ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_y2ejw"]
 [ext_resource type="Texture2D" uid="uid://beps63jstyx0p" path="res://assets/textures/CraftingUI/iron.png" id="2_jsbyb"]
-[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="2_kqcac"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_326jk"]
 size = Vector3(0.9834639, 1.8802639, 0.9983196)
@@ -24,7 +23,6 @@ transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.31389332, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="IronOre/iron" parent_id_path=PackedInt32Array(650051862, 269834323) index="0" unique_id=963167562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040287197, 0.5609356, -0.006009102)
-script = ExtResource("2_kqcac")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IronOre/iron/StaticBody3D" unique_id=2965222]
 shape = SubResource("BoxShape3D_326jk")

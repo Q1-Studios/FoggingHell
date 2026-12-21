@@ -8,22 +8,31 @@ var inventorySlotStackCounter:Array[int]
 var maxInvenotryStackCount:int
 var currentSelectedInvSlot:int = 0
 
-func addItemToInventory(item: Node3D,playerHand:Node3D)-> bool:
+func _ready() -> void:
+	updateTextureInInvetnroySlot()
+
+func addItemToInventory(item: Node3D,player:Node3D)-> bool:
 	if item.pickupable: 
 		if(isInventoryFull()):
 			return false
 		var counter =0
 		if(item.stackable):
+			print("item.type")
 			for el in inventorySlots: 
-				if ((el.stack[0].type) == item.type and len(inventorySlots[counter].stack) < maxInvenotryStackCount):
-					displayTextureInInventorySlot(item.texture,counter)
+				if (el.stack[0].type == item.type && len(inventorySlots[counter].stack) < maxInvenotryStackCount):
+					print(item.type)
 					inventorySlots[counter].stack.append(item.pickUpItem())
+					displayTextureInInventorySlot(item.texture,counter)
+					placeItemIntoHand(el.stack[0],player)
 					return true
 				counter+=1
+		if len(inventorySlots) >= len(inventoryUISlots):
+			return false
 		var st = Stack.new()
 		st.stack.append(item.pickUpItem())
 		inventorySlots.append(st)
-		displayTextureInInventorySlot(item.texture,counter)
+		displayTextureInInventorySlot(item.texture,len(inventorySlots) - 1)
+		placeItemIntoHand(st.stack[0],player)
 		return true
 	return false
 #-----------------Remove Functions--------------
@@ -63,9 +72,9 @@ func RemoveListOfItems(list:Dictionary[ItemEnums.ITEMS,int])-> Array[Node3D]:
 			arr.append(removeItemType(key))
 	return arr 
 #-----------------Contains----------
-func containsItem(item:Node3D) -> bool: 
+func containsItemType(item:ItemEnums.ITEMS) -> bool: 
 	for el in inventorySlots: 
-		if(el.stack[0].type == item.type): 
+		if(el.stack[0].type == item): 
 			return true
 	return false 
 
@@ -84,6 +93,21 @@ func containsItemList(list:Dictionary[ItemEnums.ITEMS,int]) -> bool:
 			break
 		contains = el
 	return contains
+
+func getItemScript(item:ItemEnums.ITEMS)-> PickupItem:
+	for el in inventorySlots: 
+		if(el.stack[0].type == item): 
+			return el.stack[0]
+	return null 
+
+func selectItem(item:ItemEnums.ITEMS,player:Node3D)->void:
+	for el in range(len(inventorySlots)): 
+		if(inventorySlots[el].stack[0].type == item): 
+			currentSelectedInvSlot=el
+			updateTextureInInvetnroySlot()
+			placeItemIntoHand(inventorySlots[el].stack[0],player)
+			return
+
 # -----------------Inventory Selection--------------
 func previousSlot()->void:
 	if currentSelectedInvSlot <= 0: 
@@ -106,7 +130,6 @@ func removeTextureInInventorySlot(pos:int)-> void:
 	inventoryUISlots[pos].get_child(2).text = ""
 	
 func updateTextureInInvetnroySlot()-> void:
-
 	for i in range(len(inventoryUISlots)):
 		if i < len(inventorySlots):
 			inventoryUISlots[i].get_child(2).text = str(len(inventorySlots[i].stack))
@@ -137,8 +160,10 @@ func currentlyEquipped()->PickupItem:
 func placeItemIntoHand(item:Node3D,player:Node3D) -> void:
 	var hand = player.find_children("Hand")[0]
 	hand.add_child(item)
-	item.position = hand.postion
+	item.position = Vector3.ZERO
+	item.find_children("ItemCollider")[0].disabled=true
 
 func removeItemFromHand(player:Node3D,item:Node3D)->void: 
 		var hand = player.find_children("Hand")[0]
 		hand.remove_child(item)
+		item.find_children("ItemCollider")[0].disabled=false

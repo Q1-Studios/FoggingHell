@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dr4gbmy0ffk6r"]
 
-[ext_resource type="Script" uid="uid://dcd0jnud8j203" path="res://scenes/Tiles/TileScripts/treeInherited.gd" id="1_lmj7w"]
 [ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_mdo70"]
 [ext_resource type="PackedScene" uid="uid://cag1e140u3esf" path="res://assets/tiles/treemodel/TreeModel.glb" id="2_mdo70"]
 [ext_resource type="PackedScene" uid="uid://bu2ywe81o3iyl" path="res://assets/models/items/wood.tscn" id="4_qyj38"]
@@ -19,7 +18,6 @@ item = NodePath("WoodItem")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="TreeModel/TreeModel" parent_id_path=PackedInt32Array(1090426261, 1014312315) index="0" unique_id=568856352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01748085, 1.651488, -0.001199007)
-script = ExtResource("1_lmj7w")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TreeModel/TreeModel/StaticBody3D" unique_id=1512492496]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, -0.017917633)

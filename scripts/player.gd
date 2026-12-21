@@ -183,7 +183,6 @@ func is_downed() -> bool:
 
 func get_input_Interaction() -> void:
 	if Input.is_action_just_pressed(str(playerId, "_interact")):
-		childRayCast.set_enabled(true)
 		player_model.start_attacking()
 		if  inv != null:
 			var area:Area3D = find_child("ItemArea")
@@ -191,15 +190,18 @@ func get_input_Interaction() -> void:
 			for body in bodies: 
 				var item =  _find_pickUp(body)
 				if item != null and !inv.isInventoryFull():
-					if (inv.addItemToInventory(item,player_model.playerHand)):
+					if item is DestroyableItem: 
+						if !item.pickupable: 
+							for t in item.breakable:
+								if(inv.containsItemType(t)):
+									item.hit(inv.getItemScript(t).damage)
+							return
+					if (inv.addItemToInventory(item,self)):
 						break
 					else: 
 						continue
-				
-	else: 
-		childRayCast.set_enabled(false)
 
-func _find_pickUp(node: Node) -> PickupItem:
+func _find_pickUp(node: Node) -> Node3D:
 	for i in 5:
 		if node == null:
 			break
@@ -207,6 +209,7 @@ func _find_pickUp(node: Node) -> PickupItem:
 			return node
 		node = node.get_parent()
 	return null
+
 
 func update_endurance(val: float) -> void:
 	endurance = clamp(0, endurance + val, base_endurance)

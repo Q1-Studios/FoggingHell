@@ -1,8 +1,9 @@
-@abstract
 class_name ActionItem
 extends PickupItem
 
 
+@export var breakable:Array[ItemEnums.ITEMS]
+@export var damage:float = 5.0
 
 func _ready() -> void:
 	stackable = false 
@@ -11,8 +12,12 @@ func _ready() -> void:
 func action() -> void:
 		itemAction()
 		consume()
-
 #This is the Action that the Item takes upon player Action
-@abstract func itemAction()->void 
+func itemAction()->void: 
+	pass
 #This is for Consumable Items 
-@abstract func consume()->void 
+func consume()->void: 
+	pass
+	
+	
+	
