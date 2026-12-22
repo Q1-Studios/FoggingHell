@@ -8,7 +8,7 @@ signal pleaseSpawnCraftedItem(itemVetor: Array)
 
 @export_category("Misc")
 @export var player_number: int = 1;
-@export var active_hand: InventoryEnums.ITEMS
+@export var active_hand: Node3D
 @export var color: Color;
 
 @export_category("Movement")
@@ -38,6 +38,8 @@ var hearts: int = 3
 @onready var damage_sfx: AudioStreamPlayer3D = $DamageSFX
 @onready var torch_ignite_sfx: AudioStreamPlayer3D = $TorchEquippedSFX
 
+@export var inv:Inventory
+
 var healthScript:Node
 
 @onready var inventory_array = [Vector2(InventoryEnums.ITEMS.TORCH, 1.0)]
@@ -59,8 +61,8 @@ func _ready() -> void:
 	endurance = base_endurance
 	regain_endurance_timer.timeout.connect(_on_regain_endurance_timer_timeout)
 	regain_endurance_timer.start(regain_endurance_cooldown_sec)
+	#inv.assignPlayer(self)
 	
-	print(InventoryEnums.ITEMS.keys()[active_hand])
 
 	
 func _physics_process(delta: float) -> void:
@@ -70,7 +72,7 @@ func _physics_process(delta: float) -> void:
 		if walking_sfx.playing:
 			walking_sfx.stop()
 	get_input_Interaction()
-	print_inventory()
+	handleInvNav()
 	
 func move_player(delta: float) -> void:
 	# Add the gravity.
@@ -181,23 +183,36 @@ func is_downed() -> bool:
 	return health <= 0
 
 func get_input_Interaction() -> void:
-	if Input.is_action_pressed(str(playerId, "_interact")):
-		childRayCast.set_enabled(true)
+	if Input.is_action_just_pressed(str(playerId, "_interact")):
 		player_model.start_attacking()
-	else: 
-		childRayCast.set_enabled(false)
+		if  inv != null:
+			var area:Area3D = find_child("ItemArea")
+			var bodies:Array[Node3D] = area.get_overlapping_bodies()
+			for body in bodies: 
+				var item =  _find_pickUp(body)
+				if item != null and !inv.isInventoryFull():
+					if item is DestroyableItem: 
+						if !item.pickupable: 
+							for t in item.breakable:
+								if(inv.containsItemType(t)):
+									item.hit(inv.getItemScript(t).damage)
+								if ( t == ItemEnums.ITEMS.EMPTY):
+									item.hit(5.0) 
+							return
+					if (inv.addItemToInventory(item)):
+						break
+					else: 
+						continue
 
-func print_inventory() -> void:
-	# please add player 2/ general multiplayer support
-	if Input.is_action_just_pressed("%s_inventory" % playerId):
-		print_inventory_helper()
+func _find_pickUp(node: Node) -> Node3D:
+	for i in 5:
+		if node == null:
+			break
+		if node is PickupItem:
+			return node
+		node = node.get_parent()
+	return null
 
-func print_inventory_helper() -> void:
-	print(inventory_array.size())
-	for itemTuple in inventory_array:
-		#print(InventoryEnums.ITEMS.keys()[itemTuple.x])
-		print(InventoryEnums.ITEMS.keys()[itemTuple.x], " count ", itemTuple.y)
-			
 func update_endurance(val: float) -> void:
 	endurance = clamp(0, endurance + val, base_endurance)
 	endurance_update.emit(endurance)
@@ -206,52 +221,52 @@ func update_endurance(val: float) -> void:
 func _on_regain_endurance_timer_timeout() -> void:
 	update_endurance(endurance_increase)
 
-func triggerCraft(itemVector) -> void:
-	if Input.is_action_pressed("%s_craft" % playerId):
-		craft(itemVector)
+#func triggerCraft(itemVector) -> void:
+#	if Input.is_action_pressed("%s_craft" % playerId):
+#		craft(itemVector)
 
 #M Button to craft torch
 # itemVector is used on recipe dictionary ->  1:1 match of order and amount as in recipe dict
-func craft(itemVector) -> void:
-	var itemRecipeName = RecipeDictionary.recipe.keys()[itemVector.x]
-	var itemRecipe = RecipeDictionary.recipe[itemRecipeName]
-	var inventoryDuplicate = inventory_array.duplicate()
-	var itemRecipeDuplicate = itemRecipe.duplicate()
-
-	var positionInArray = 0
-	for itemTupleInventory in inventory_array:
-		for itemTupleRecipe in itemRecipe:
-			if itemTupleInventory.x == itemTupleRecipe.x:
-				if itemTupleInventory.y >= itemTupleRecipe.y:
-					#print("Position in inventory ", positionInArray, " we have enough items")
-					if itemTupleInventory.y == itemTupleRecipe.y:
-						positionInArray = removeSpecificVector(inventoryDuplicate, itemTupleInventory) #position of tuple to be removed in duplicate inv array with which we then overwrite our inv with
-						inventoryDuplicate.remove_at(positionInArray)
-						
-					else:
-						var currentTuple = inventoryDuplicate[positionInArray]
-						currentTuple.y = currentTuple.y - itemTupleRecipe.y
-						inventoryDuplicate[positionInArray] = currentTuple
-					
-					#print_inventory_helper()
-					var _removedRecipeVector = itemRecipeDuplicate.pop_at(0)
-					#print("Popped Item", _removedRecipeVector)
-		positionInArray += 1
-	
-	if itemRecipeDuplicate.is_empty():
-		inventory_array = inventoryDuplicate
-		var itemId = remapRecipeToItem(itemRecipeName)
-		var signalVector = [itemId, itemVector[1], name]
-		emit_signal("pleaseSpawnCraftedItem", signalVector)
-		craft_complete_sfx.play()
-		#print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
-
-func remapRecipeToItem(itemRecipeName):
-	for enumName in InventoryEnums.ITEMS:
-		if enumName.match(itemRecipeName):
-			print("crafted Item", InventoryEnums.ITEMS[enumName])
-			return InventoryEnums.ITEMS[enumName]
-	
+#func craft(itemVector) -> void:
+#	var itemRecipeName = RecipeDictionary.recipe.keys()[itemVector.x]
+#	var itemRecipe = RecipeDictionary.recipe[itemRecipeName]
+#	var inventoryDuplicate = inventory_array.duplicate()
+#	var itemRecipeDuplicate = itemRecipe.duplicate()
+#
+#	var positionInArray = 0
+#	for itemTupleInventory in inventory_array:
+#		for itemTupleRecipe in itemRecipe:
+#			if itemTupleInventory.x == itemTupleRecipe.x:
+#				if itemTupleInventory.y >= itemTupleRecipe.y:
+#					#print("Position in inventory ", positionInArray, " we have enough items")
+#					if itemTupleInventory.y == itemTupleRecipe.y:
+#						positionInArray = removeSpecificVector(inventoryDuplicate, itemTupleInventory) #position of tuple to be removed in duplicate inv array with which we then overwrite our inv with
+#						inventoryDuplicate.remove_at(positionInArray)
+#						
+#					else:
+#						var currentTuple = inventoryDuplicate[positionInArray]
+#						currentTuple.y = currentTuple.y - itemTupleRecipe.y
+#						inventoryDuplicate[positionInArray] = currentTuple
+#					
+#					#print_inventory_helper()
+#					var _removedRecipeVector = itemRecipeDuplicate.pop_at(0)
+#					#print("Popped Item", _removedRecipeVector)
+#		positionInArray += 1
+#	
+#	if itemRecipeDuplicate.is_empty():
+#		inventory_array = inventoryDuplicate
+#		var itemId = remapRecipeToItem(itemRecipeName)
+#		var signalVector = [itemId, itemVector[1], name]
+#		emit_signal("pleaseSpawnCraftedItem", signalVector)
+#		craft_complete_sfx.play()
+#		#print(RecipeDictionary.recipe.keys()[itemVector.x], " spawned")
+#
+#func remapRecipeToItem(itemRecipeName):
+#	for enumName in InventoryEnums.ITEMS:
+#		if enumName.match(itemRecipeName):
+#			print("crafted Item", InventoryEnums.ITEMS[enumName])
+#			return InventoryEnums.ITEMS[enumName]
+#	
 func removeSpecificVector(duplicateInv, item) -> int:
 	var positionInArray = 0
 	for itemTuple in duplicateInv:
@@ -261,52 +276,22 @@ func removeSpecificVector(duplicateInv, item) -> int:
 	print("RemoveSpecificVector got fucked and is in should never happen state")
 	return -1 # Idk how we even got here, should not be the case that i dont find the item ID
 
-func dropSpecificItemFromInventory(inventorySlot) -> void:
-	var poppedVector = inventory_array.pop_at(inventorySlot)
-	print(poppedVector.x)
-	for iteration in range(poppedVector.y):
-		var signalVector = [poppedVector.x, 1.0, name]
-		emit_signal("pleaseSpawnCraftedItem", signalVector)
-	if poppedVector.y > 0:
-		drop_item_sfx.play()
-
-func consumeOneSpecificItemFromInventory(inventorySlot) -> void:
-	var item = inventory_array[inventorySlot]
-	print(item.x)
-	var castedId = int(item.x)
-	match castedId:
-		InventoryEnums.ITEMS.FISH:
-			update_endurance(FISH_ENDURANCE)
-			print("ate fish", endurance)
-			helperRemoveOneItem(inventorySlot)
-			eating_sfx.play()
-		InventoryEnums.ITEMS.BERRY:
-			update_endurance(BERRY_ENDURANCE)
-			print("ater berry: ", health)
-			helperRemoveOneItem(inventorySlot)
-			eating_sfx.play()
-		InventoryEnums.ITEMS.HEAL:
-			print("old health: ", health)
-			heal(10)
-			print("new health: ", health)
-			helperRemoveOneItem(inventorySlot)
-			eating_sfx.play()
-		InventoryEnums.ITEMS.HASTE:
-			# needs timer for attack boost
-			eating_sfx.play()
-			pass
-
-func helperRemoveOneItem(currentInventorySlot):
-	print("old inv")
-	print_inventory_helper()
-	var item = inventory_array[currentInventorySlot]
-	item.y -= 1
-	if item.y <= 0:
-		inventory_array.pop_at(currentInventorySlot)
-	else:
-		inventory_array[currentInventorySlot] = item
-	print("new inv")
-	print_inventory_helper()
-
 func _on_torch_equipped() -> void:
 	torch_ignite_sfx.play()
+
+func handleInvNav()->void:
+	if inv != null:
+		if Input.is_action_just_pressed("%s_increaseInvNav" % playerId):
+			inv.nextSlot()
+			
+		if Input.is_action_just_pressed("%s_decreaseInvNav" % playerId):
+			inv.previousSlot()
+		if Input.is_action_just_pressed("%s_drop"% playerId):
+			var item = inv.removeFromInventoryAtPos(inv.currentSelectedInvSlot)
+			if item != null:
+				item.dropItem(get_parent())
+				item.position = position + Vector3.FORWARD
+				
+
+				
+	

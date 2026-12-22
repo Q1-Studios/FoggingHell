@@ -20,30 +20,6 @@ var invSlotThreeLabel: Node
 var player:Player 
 
 
-@onready var axeSprite = "res://assets/textures/CraftingUI/axe.png"
-@onready var berrySprite = "res://assets/textures/CraftingUI/berry.png"
-@onready var bridgeSprite = "res://assets/textures/CraftingUI/bridge.png"
-@onready var coalSprite = "res://assets/textures/CraftingUI/coal.png"
-@onready var fishSprite = "res://assets/textures/CraftingUI/fish.png"
-@onready var fishingRodSprite = "res://assets/textures/CraftingUI/rod.png"
-@onready var hammerSprite = "res://assets/textures/CraftingUI/hammer.png"
-@onready var hasteSprite = "res://assets/textures/CraftingUI/haste.png"
-@onready var healSprite = "res://assets/textures/CraftingUI/heal.png"
-@onready var ironSprite = "res://assets/textures/CraftingUI/iron.png"
-@onready var woodSprite = "res://assets/textures/CraftingUI/log.png"
-@onready var pickaxeSprite = "res://assets/textures/CraftingUI/pickaxe.png"
-@onready var reviveSprite = "res://assets/textures/CraftingUI/revive.png"
-@onready var stoneSprite = "res://assets/textures/CraftingUI/stone.png"
-@onready var swordIronSprite = "res://assets/textures/CraftingUI/swordB.png"
-@onready var swordWoodSprite = "res://assets/textures/CraftingUI/swordA.png"
-@onready var emptySprite = "res://assets/textures/CraftingUI/tile.png"
-@onready var torchSprite = "res://assets/textures/CraftingUI/torch.png"
-@onready var weedSprite = "res://assets/textures/CraftingUI/weed.png"
-@onready var playerHeadSprite ="res://assets/textures/CraftingUI/head-item.png"
-@onready var playerTorsoSprite ="res://assets/textures/CraftingUI/torso.png"
-@onready var playerLegsSprite ="res://assets/textures/CraftingUI/foot.png"
-
-
 @onready var axeScn = "res://scenes/Items/Axe.tscn"
 @onready var berryScn= "res://scenes/Items/berry.tscn"
 @onready var bridgeScn ="res://scenes/Items/Bridge.tscn"
@@ -66,35 +42,13 @@ var player:Player
 @onready var playerHeadScn ="res://assets/models/Deer/head.tscn"
 @onready var playerTorsoScn ="res://assets/models/Deer/torso.tscn"
 @onready var playerLegsScn="res://assets/Shader/foot.tscn"
-@onready var spriteArray = []
+
 
 
 
 @onready var scnArray = []
 var activeItem:Node3D
 func needToLearnCleanWayToDoThis() -> void:
-	spriteArray.append(emptySprite)
-	spriteArray.append(woodSprite)
-	spriteArray.append(stoneSprite)
-	spriteArray.append(fishSprite)
-	spriteArray.append(berrySprite)
-	spriteArray.append(coalSprite)
-	spriteArray.append(ironSprite)
-	spriteArray.append(weedSprite)
-	spriteArray.append(pickaxeSprite)
-	spriteArray.append(axeSprite)
-	spriteArray.append(hammerSprite)
-	spriteArray.append(fishingRodSprite)
-	spriteArray.append(swordWoodSprite)
-	spriteArray.append(swordIronSprite)
-	spriteArray.append(torchSprite)
-	spriteArray.append(bridgeSprite)
-	spriteArray.append(reviveSprite)
-	spriteArray.append(healSprite)
-	spriteArray.append(hasteSprite)
-	spriteArray.append(playerHeadSprite)
-	spriteArray.append(playerTorsoSprite)
-	spriteArray.append(playerLegsSprite)
 	
 	scnArray.append(emptyScn)
 	scnArray.append(woodScn)
@@ -228,31 +182,31 @@ func setInventorySpriteBetter() -> void:
 	var invSize = player.inventory_array.size()
 	if invSize == 1:
 		var itemOneId = int(player.inventory_array[0].x)
-		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneItem.texture = InventorySingleton.spriteArray[itemOneId]
 		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
-		invSlotTwoItem.texture = load(emptySprite)
+		invSlotTwoItem.texture = load("")
 		invSlotTwoLabel.text = str(0)
-		invSlotThreeItem.texture = load(emptySprite)
+		invSlotThreeItem.texture = load("emptySprite")
 		invSlotThreeLabel.text = str(0)
 	if invSize == 2:
 		var itemOneId = int(player.inventory_array[0].x)
-		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneItem.texture = InventorySingleton.spriteArray[itemOneId]
 		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
 		var itemTwoId = int(player.inventory_array[1].x)
-		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		invSlotTwoItem.texture = InventorySingleton.spriteArray[itemTwoId]
 		invSlotTwoLabel.text = str(int(player.inventory_array[1].y))
-		invSlotThreeItem.texture = load(emptySprite)
+		invSlotThreeItem.texture = load("emptySprite")
 		invSlotThreeLabel.text = str(0)
 		
 	if invSize == 3:
 		var itemOneId = int(player.inventory_array[0].x)
-		invSlotOneItem.texture = load(spriteArray[itemOneId])
+		invSlotOneItem.texture =InventorySingleton.spriteArray[itemOneId]
 		invSlotOneLabel.text = str(int(player.inventory_array[0].y))
 		var itemTwoId = int(player.inventory_array[1].x)
-		invSlotTwoItem.texture = load(spriteArray[itemTwoId])
+		invSlotTwoItem.texture = InventorySingleton.spriteArray[itemTwoId]
 		invSlotTwoLabel.text = str(int(player.inventory_array[1].y))
 		var itemThreeId = int(player.inventory_array[2].x)
-		invSlotThreeItem.texture = load(spriteArray[itemThreeId])
+		invSlotThreeItem.texture = InventorySingleton.spriteArray[itemThreeId]
 		invSlotThreeLabel.text = str(int(player.inventory_array[2].y))
 
 

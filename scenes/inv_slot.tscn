@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdl4ue8gs2v10"]
+
+[ext_resource type="Texture2D" uid="uid://c4yse8prxupey" path="res://assets/textures/CraftingUI/tile.png" id="1_q7fkr"]
+[ext_resource type="Texture2D" uid="uid://cqqrkj8jut1j1" path="res://assets/textures/CraftingUI/selected.png" id="2_oyh1m"]
+
+[node name="InvSlot" type="TextureRect" unique_id=1548788840]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_q7fkr")
+
+[node name="InvSlotSelect" type="TextureRect" parent="." unique_id=115391442]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_oyh1m")
+
+[node name="InvSlotItem" type="TextureRect" parent="." unique_id=670352452]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="InvSlotStackLabel" type="Label" parent="." unique_id=1483522886]
+layout_mode = 0
+offset_left = 38.4
+offset_top = 25.599998
+offset_right = 78.4
+offset_bottom = 48.6
+scale = Vector2(0.7, 0.7)

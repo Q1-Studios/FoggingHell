@@ -1,18 +1,32 @@
 [gd_scene format=3 uid="uid://dq7sjbvchxqyr"]
 
-[ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scenes/Tiles/TileScripts/berry_bush.gd" id="1_pdbt5"]
+[ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_8pl4v"]
 [ext_resource type="PackedScene" uid="uid://5dfsjbmhax6n" path="res://assets/tiles/berrybush/berrybush.glb" id="2_8pl4v"]
+[ext_resource type="Texture2D" uid="uid://cf7sux8fdo3ki" path="res://assets/textures/CraftingUI/berry.png" id="2_ksw4n"]
+[ext_resource type="PackedScene" uid="uid://031x40u1pbo" path="res://assets/models/items/berry.tscn" id="2_sq1v2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sq1v2"]
 size = Vector3(0.6915072, 1.0128568, 0.86675644)
 
-[node name="BerryBush" type="Node3D" unique_id=1994835008]
+[node name="BerryBush" type="Node3D" unique_id=1994835008 node_paths=PackedStringArray("tile", "tileCollider", "item", "mesh")]
+script = ExtResource("1_8pl4v")
+health = 1.0
+tile = NodePath("berrybush")
+tileCollider = NodePath("berrybush/berry/StaticBody3D/CollisionShape3D")
+breakable = Array[int]([0])
+item = NodePath("BerryItem")
+texture = ExtResource("2_ksw4n")
+type = 4
+pickupable = false
+mesh = NodePath("BerryItem/Berry")
+
+[node name="BerryItem" parent="." unique_id=923237889 instance=ExtResource("2_sq1v2")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.19747496, 0)
 
 [node name="berrybush" parent="." unique_id=2028798390 instance=ExtResource("2_8pl4v")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="berrybush/berry" parent_id_path=PackedInt32Array(2028798390, 1259546427) index="0" unique_id=1853416160]
+[node name="StaticBody3D" type="StaticBody3D" parent="berrybush/berry" parent_id_path=PackedInt32Array(2028798390, 325532673) index="0" unique_id=1853416160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04126841, 0.2858836, 0.05086136)
-script = ExtResource("1_pdbt5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="berrybush/berry/StaticBody3D" unique_id=830218816]
 shape = SubResource("BoxShape3D_sq1v2")

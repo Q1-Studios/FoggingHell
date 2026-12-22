@@ -1,18 +1,32 @@
 [gd_scene format=3 uid="uid://tv5u0snrkb8w"]
 
 [ext_resource type="PackedScene" uid="uid://bkhkua5yv7l3j" path="res://assets/tiles/ironore/IronOre.glb" id="1_senda"]
-[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scenes/Tiles/TileScripts/rock.gd" id="2_kqcac"]
+[ext_resource type="Script" uid="uid://bxenjyatp62d4" path="res://scenes/Items/itemScripts/DestroyableItem.gd" id="1_y2ejw"]
+[ext_resource type="Texture2D" uid="uid://beps63jstyx0p" path="res://assets/textures/CraftingUI/iron.png" id="2_jsbyb"]
+[ext_resource type="PackedScene" uid="uid://byu6dvgrgco75" path="res://assets/models/items/iron_item.tscn" id="3_326jk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_326jk"]
 size = Vector3(0.9834639, 1.8802639, 0.9983196)
 
-[node name="Iron" type="Node3D" unique_id=1055253013]
+[node name="Iron" type="Node3D" unique_id=1055253013 node_paths=PackedStringArray("tile", "tileCollider", "item", "mesh")]
+script = ExtResource("1_y2ejw")
+health = 10.0
+tile = NodePath("IronOre")
+tileCollider = NodePath("IronOre/iron/StaticBody3D/CollisionShape3D")
+breakable = Array[int]([8])
+item = NodePath("IronItem")
+texture = ExtResource("2_jsbyb")
+type = 6
+pickupable = false
+mesh = NodePath("IronItem/Iron")
+
+[node name="IronItem" parent="." unique_id=887518202 instance=ExtResource("3_326jk")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.31389332, 0)
 
 [node name="IronOre" parent="." unique_id=650051862 instance=ExtResource("1_senda")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="IronOre/iron" parent_id_path=PackedInt32Array(650051862, 1381290689) index="0" unique_id=963167562]
+[node name="StaticBody3D" type="StaticBody3D" parent="IronOre/iron" parent_id_path=PackedInt32Array(650051862, 269834323) index="0" unique_id=963167562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.040287197, 0.5609356, -0.006009102)
-script = ExtResource("2_kqcac")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IronOre/iron/StaticBody3D" unique_id=2965222]
 shape = SubResource("BoxShape3D_326jk")

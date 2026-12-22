@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dp0mmy8cagbyd"]
 
-[ext_resource type="Script" uid="uid://dcd0jnud8j203" path="res://scenes/Tiles/TileScripts/treeInherited.gd" id="1_2cic4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_omb14"]
 
@@ -14,7 +13,6 @@ material = SubResource("StandardMaterial3D_bfs3g")
 
 [node name="Tree" type="StaticBody3D" parent="." unique_id=307084667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3424249, -7.491255)
-script = ExtResource("1_2cic4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Tree" unique_id=2117019032]
 shape = SubResource("BoxShape3D_omb14")

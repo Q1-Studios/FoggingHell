@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://blejmfofvydob" path="res://scripts/map/map.gd" id="1_0cso3"]
 [ext_resource type="PackedScene" uid="uid://6fo3crwy1qqg" path="res://scenes/mapGeneration.tscn" id="1_4xfga"]
 [ext_resource type="Script" uid="uid://bl5dcn2stjfdl" path="res://scripts/LevelGenerator.gd" id="1_gldc4"]
+[ext_resource type="Script" uid="uid://dobx6x1d8wsrc" path="res://scenes/inventory_singleton.gd" id="2_6k6j1"]
 [ext_resource type="PackedScene" uid="uid://3o6dh88un3n" path="res://scenes/mainCamera.tscn" id="4_2klcf"]
 [ext_resource type="AudioStream" uid="uid://w32mn20o1rg2" path="res://assets/music/main_theme.ogg" id="6_2lpho"]
 [ext_resource type="PackedScene" uid="uid://dk63ruiddeqe5" path="res://scenes/fogTest.tscn" id="7_nakos"]
@@ -80,8 +81,20 @@ size = Vector2(250, 350)
 
 [node name="Map" type="Node3D" unique_id=227942249]
 script = ExtResource("1_0cso3")
+fog_spawnOffset_z = null
+fog_spawnOffset_x = null
 fog_movement_speed = 0.3
+fog_damage = null
+fog_damage_range = null
 lightning_offset_z = 7.0
+laggingPlayerDistance = null
+wolphi_scale = null
+bounds_wall_height = null
+bounds_wall_thickness = null
+difficulty = null
+
+[node name="InventorySingleton" type="Node3D" parent="." unique_id=792222452]
+script = ExtResource("2_6k6j1")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=947763037]
 navigation_mesh = SubResource("NavigationMesh_sblvu")

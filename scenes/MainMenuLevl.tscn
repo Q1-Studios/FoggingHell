@@ -9,6 +9,15 @@
 text = "HIM"
 
 [node name="Map" parent="." unique_id=227942249 instance=ExtResource("1_iump3")]
+fog_spawnOffset_z = 15.0
+fog_spawnOffset_x = 30.0
+fog_damage = 30.0
+fog_damage_range = 1.0
+laggingPlayerDistance = 5.0
+wolphi_scale = 0.4
+bounds_wall_height = 30.0
+bounds_wall_thickness = 1.0
+difficulty = 1.0
 
 [node name="Control" parent="." unique_id=2137009639 instance=ExtResource("2_lag05")]
 

@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://ccale7ju64yx2"]
 
 [ext_resource type="PackedScene" uid="uid://dgo4dfuxthtdb" path="res://scenes/wolphi.tscn" id="1_755td"]
-[ext_resource type="PackedScene" uid="uid://cru6rk1igudjg" path="res://scenes/Items/Torch.tscn" id="1_gdjh5"]
 [ext_resource type="PackedScene" uid="uid://c37y4e1mte5kw" path="res://scenes/player.tscn" id="1_nyyim"]
 [ext_resource type="PackedScene" uid="uid://i3yo5ljguy1h" path="res://scenes/wall_test.tscn" id="3_08uda"]
 [ext_resource type="PackedScene" uid="uid://3o6dh88un3n" path="res://scenes/mainCamera.tscn" id="3_qolh1"]
-[ext_resource type="PackedScene" uid="uid://del4b7ajxxth4" path="res://scenes/Items/Axe.tscn" id="5_mp4pn"]
-[ext_resource type="PackedScene" uid="uid://cth18yt4snmak" path="res://scenes/Items/Iron.tscn" id="6_t354w"]
-[ext_resource type="PackedScene" uid="uid://dxcaao5sm8f54" path="res://scenes/Items/Revive.tscn" id="7_s4463"]
-[ext_resource type="PackedScene" uid="uid://wsowrgx5cg0a" path="res://scenes/Items/WeaponIron.tscn" id="9_hpsmh"]
+[ext_resource type="PackedScene" uid="uid://cal1wd5rnykq5" path="res://scenes/Tiles/Coal.tscn" id="5_d5coj"]
+[ext_resource type="PackedScene" uid="uid://dr4gbmy0ffk6r" path="res://scenes/Tiles/Tree.tscn" id="6_l606k"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_74e6u"]
 vertices = PackedVector3Array(3.3841248, 1, -10.092346, 3.6341248, 1, -9.592346, 12.134125, 1, -9.592346, 12.134125, 1, -42.592346, -14.115875, 1, -8.842346, -3.6158752, 1, -8.842346, -3.3658752, 1, -9.842346, -13.865875, 1, -42.592346, 3.6341248, 1, -8.092346, 2.1341248, 1, -7.842346, 3.6341248, 1, -7.342346, 12.134125, 1, 0.15765381, 3.6341248, 1, 0.15765381, 1.3841248, 1, -1.5923462, 1.6341248, 1, -7.592346, -3.3658752, 1, -7.592346, -3.3658752, 1, -1.5923462, -14.115875, 1, -0.3423462, -3.6158752, 1, -0.3423462, 2.6341248, 4.25, -0.3423462, 2.6341248, 4.25, -6.592346, 2.3841248, 4.25, -0.8423462, -2.6158752, 4.25, -0.5923462, -3.6158752, 1, 0.4076538, -3.1158752, 1, 0.6576538, -14.115875, 1, 17.157654, -3.1158752, 1, 17.157654, 3.3841248, 1, 0.6576538, 12.134125, 1, 17.157654)
@@ -73,19 +70,8 @@ mesh = SubResource("BoxMesh_w7wdm")
 [node name="WallTest4" parent="NavigationRegion3D" unique_id=1318064331 instance=ExtResource("3_08uda")]
 transform = Transform3D(-0.11036356, 0, -0.9938913, 0, 1, 0, 0.9938913, 0, -0.11036356, 0.016022682, 0.39928246, 13.173464)
 
-[node name="Axe" parent="." unique_id=604941637 instance=ExtResource("5_mp4pn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07668877, 0.9865129, -25.771515)
+[node name="Coal" parent="." unique_id=638906192 instance=ExtResource("5_d5coj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6449594, 0.55910915, -8.83176)
 
-[node name="Iron" parent="." unique_id=502668575 instance=ExtResource("6_t354w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.666971, 1.0103085, -23.532139)
-
-[node name="Revive" parent="." unique_id=271121066 instance=ExtResource("7_s4463")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6717606, 0.5766276, -26.348186)
-
-[node name="Torch" parent="." unique_id=1749702696 instance=ExtResource("1_gdjh5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3887825, 0.89475304, -25.235498)
-collision_layer = 1
-
-[node name="WeaponIron" parent="." unique_id=1601879482 instance=ExtResource("9_hpsmh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.128527, 0.6648995, -22.102346)
-collision_layer = 1
+[node name="Tree" parent="." unique_id=1989421037 instance=ExtResource("6_l606k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6362674, 0.60370535, -16.426243)

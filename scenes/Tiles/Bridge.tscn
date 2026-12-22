@@ -9,7 +9,7 @@
 
 [node name="PlankOnWater" parent="." unique_id=969832909 instance=ExtResource("1_sblvu")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PlankOnWater/PlankOnWater" parent_id_path=PackedInt32Array(969832909, 985852895) index="0" unique_id=1847790521]
+[node name="StaticBody3D" type="StaticBody3D" parent="PlankOnWater/PlankOnWater" parent_id_path=PackedInt32Array(969832909, 279538308) index="0" unique_id=1847790521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlankOnWater/PlankOnWater/StaticBody3D" unique_id=252445743]
@@ -19,6 +19,7 @@ shape = SubResource("BoxShape3D_5wf2k")
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="PlankOnWater/PlankOnWater/StaticBody3D/CollisionShape3D" unique_id=1623882183]
 
 [node name="WaterBlock2" parent="PlankOnWater" unique_id=1857328335 instance=ExtResource("2_bb8sg")]
+visible = false
 
 [editable path="PlankOnWater"]
 [editable path="PlankOnWater/WaterBlock2"]

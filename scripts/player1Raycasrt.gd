@@ -73,12 +73,6 @@ func collision_logic() -> void:
 			add_to_inventory_sfx.play()
 			item.queue_free()
 
-func can_harvest(node: Interactible, active_item: InventoryEnums.ITEMS) -> bool:
-	return	(
-		node is BerryBush 
-		or node is Rock && active_item == InventoryEnums.ITEMS.PICKAXE
-		or node is OurTree && active_item == InventoryEnums.ITEMS.AXE	
-	)
 		
 
 func _find_goal_hut(node: Node) -> GoalHut:
@@ -137,4 +131,3 @@ func pickupItem(pickupEnum) -> bool:
 	
 	playerInv.append(itemTuple)
 	return true
-				

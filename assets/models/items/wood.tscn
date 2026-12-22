@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bu2ywe81o3iyl"]
+
+[ext_resource type="PackedScene" uid="uid://vy5vwal00tq1" path="res://assets/models/items/Wood.glb" id="1_1bkel"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bkel"]
+size = Vector3(1, 1.9797363, 1)
+
+[node name="Wood" unique_id=969196413 instance=ExtResource("1_1bkel")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=982869622]
+
+[node name="ItemCollider" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1080907366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6541748, 0)
+shape = SubResource("BoxShape3D_1bkel")
