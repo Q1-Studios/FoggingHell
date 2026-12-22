@@ -22,8 +22,8 @@ func pickUpItem() -> Node3D:
 
 func dropItem(newParent:Node3D) -> Node3D: 
 	reparent(newParent)
+	newParent.add_child(self)
 	position=newParent.position
-	var mesh = item.find_child("MeshInstance3D")
 	var mat = mesh.get_surface_override_material(0)
 	if mat != null:
 		var newMat = mat.duplicate()

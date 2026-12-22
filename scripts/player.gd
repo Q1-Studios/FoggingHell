@@ -286,6 +286,12 @@ func handleInvNav()->void:
 			
 		if Input.is_action_just_pressed("%s_decreaseInvNav" % playerId):
 			inv.previousSlot()
+		if Input.is_action_just_pressed("%s_drop"% playerId):
+			var item = inv.removeFromInventoryAtPos(inv.currentSelectedInvSlot)
+			if item != null:
+				item.dropItem(get_parent())
+				item.position = position + Vector3.FORWARD
+				
 
 				
 	
