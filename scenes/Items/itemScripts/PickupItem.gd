@@ -21,7 +21,6 @@ func pickUpItem() -> Node3D:
 	return null
 
 func dropItem(newParent:Node3D) -> Node3D: 
-	reparent(newParent)
 	newParent.add_child(self)
 	position=newParent.position
 	var mat = mesh.get_surface_override_material(0)
