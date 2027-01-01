@@ -2,8 +2,8 @@ extends Node3D
 class_name Map
 
 @export_category("Fog")
-@export var fog_spawnOffset_z = 15.0
-@export var fog_spawnOffset_x = 30.0
+@export var fog_spawnOffset_z:float = 15.0
+@export var fog_spawnOffset_x:float  = 30.0
 @export var fog_movement_speed: float = 0.7
 @export var fog_damage: float = 30.0
 @export var fog_damage_range: float = 1.0
@@ -28,8 +28,8 @@ class_name Map
 @onready var lightning_sfx: AudioStreamPlayer3D = $FogTest/LIGHTNINGSPAWNER/Pathrenderer/Node3D/Target/LightningSFX
 
 const WOLPHI_SCENE: PackedScene = preload("res://scenes/wolphi.tscn")
-const AXE_SCENE: PackedScene = preload("res://scenes/Items/Axe.tscn")
-const PICKAXE_SCENE: PackedScene = preload("res://scenes/Items/Pickaxe.tscn")
+const AXE_SCENE: PackedScene = preload("res://assets/models/items/axe.tscn")
+const PICKAXE_SCENE: PackedScene = preload("res://assets/models/items/pickaxe.tscn")
 
 const AXE_OFFSET: Vector3 = Vector3(-2, 0, -1)
 const PICKAXE_OFFSET: Vector3 = Vector3(-2, 0, 1)
@@ -243,23 +243,20 @@ func _spawnOffset(slot: int) -> Vector3:
 
 
 func reset_tools(world_start: Vector3) -> void:
-	for node in find_children("*", "RigidBody3D", true, false):
-		if node is PickupItem and int(node.get_item_enum()) in LEVEL_TOOLS:
-			var parent: Node = node.get_parent()
-			var is_wrapper: bool = parent.scene_file_path == node.get_item_scene().resource_path
-			(parent if is_wrapper else node).queue_free()
+	for node in levelGenerator.find_children("*", "Node3D", true, false):
+		if node is PickupItem and node.type in LEVEL_TOOLS:
+			node.queue_free()
 
 	for player in players:
-		var inventory: Array = player.inventory_array
-		for i in range(inventory.size() - 1, -1, -1):
-			if int(inventory[i].x) in LEVEL_TOOLS:
-				inventory.remove_at(i)
-		if int(player.active_hand) in LEVEL_TOOLS:
-			player.active_hand = ItemEnums.ITEMS.EMPTY
+		for item in LEVEL_TOOLS: 
+			if !player.inv.containsItemType(item): 
+				match item:
+					ItemEnums.ITEMS.AXE: 
+						_spawn_item_at(AXE_SCENE, world_start + AXE_OFFSET, PI/2)
+					ItemEnums.ITEMS.PICKAXE:
+						_spawn_item_at(PICKAXE_SCENE, world_start + PICKAXE_OFFSET, PI/2)
 
-	_spawn_item_at(AXE_SCENE, world_start + AXE_OFFSET, PI/2)
-	_spawn_item_at(PICKAXE_SCENE, world_start + PICKAXE_OFFSET, PI/2)
-
+	
 
 func _spawn_item_at(scene: PackedScene, pos: Vector3, y_rotation: float = 0.0) -> void:
 	var item: Node3D = scene.instantiate()
@@ -291,19 +288,21 @@ func _on_fog_movement_timer_timeout() -> void:
 	
 func _esKrachtSwitchCaseIdToSceneIsShiachAberKeineZeit(itemId) -> PackedScene:
 	var id = int(itemId)
-	match id:
-		ItemEnums.ITEMS.HAMMER:  return preload("res://scenes/Items/Plank.tscn")
-		ItemEnums.ITEMS.AXE:  return preload("res://scenes/Items/Axe.tscn")
-		ItemEnums.ITEMS.PICKAXE:  return preload("res://scenes/Items/Pickaxe.tscn")
-		ItemEnums.ITEMS.FISHING_POLE:  return preload("res://scenes/Items/FishingPole.tscn")
-		ItemEnums.ITEMS.WEAPON_WOOD:  return preload("res://scenes/Items/WeaponWood.tscn")
-		ItemEnums.ITEMS.WEAPON_IRON:  return preload("res://scenes/Items/WeaponIron.tscn")
-		ItemEnums.ITEMS.TORCH:  return preload("res://scenes/Items/Torch.tscn")
-		ItemEnums.ITEMS.BRIDGE:  return preload("res://scenes/Items/Bridge.tscn")
-		ItemEnums.ITEMS.REVIVE: return preload("res://scenes/Items/Revive.tscn")
-		ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Heal.tscn")
-		ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Haste.tscn")
-		_: return preload("res://scenes/Items/Plank.tscn")
+	return null
+	pass
+	#match id:
+		#ItemEnums.ITEMS.HAMMER:  return preload("res://scenes/Items/Plank.tscn")
+		#ItemEnums.ITEMS.AXE:  return preload("res://scenes/Items/Axe.tscn")
+		#ItemEnums.ITEMS.PICKAXE:  return preload("res://scenes/Items/Pickaxe.tscn")
+		#ItemEnums.ITEMS.FISHING_POLE:  return preload("res://scenes/Items/FishingPole.tscn")
+		#ItemEnums.ITEMS.WEAPON_WOOD:  return preload("res://scenes/Items/WeaponWood.tscn")
+		#ItemEnums.ITEMS.WEAPON_IRON:  return preload("res://scenes/Items/WeaponIron.tscn")
+		#ItemEnums.ITEMS.TORCH:  return preload("res://scenes/Items/Torch.tscn")
+		#ItemEnums.ITEMS.BRIDGE:  return preload("res://scenes/Items/Bridge.tscn")
+		#ItemEnums.ITEMS.REVIVE: return preload("res://scenes/Items/Revive.tscn")
+		#ItemEnums.ITEMS.HEAL: return preload("res://scenes/Items/Heal.tscn")
+		#ItemEnums.ITEMS.HASTE:  return preload("res://scenes/Items/Haste.tscn")
+		#_: return preload("res://scenes/Items/Plank.tscn")
 
 
 

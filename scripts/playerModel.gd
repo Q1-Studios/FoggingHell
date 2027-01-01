@@ -4,6 +4,7 @@ class_name PlayerModel extends Node3D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var backpack: Node3D = $Backpack
 @onready var head: RigidBody3D = $Head
+@export var playerHand:Node3D
 
 const MOVEMENT_SPEED_MULTIPLIER: float = 3.0
 const MOVEMENT_BLEND_PARAMETER: String = "parameters/Idle2Walk/blend_amount"

@@ -32,14 +32,12 @@ func _ready() -> void:
 
 func set_mission(mission: Array) -> void:
 	remaining.clear()
-	for entry: Vector2 in mission:
-		if entry[1] > 0:
-			remaining[int(entry[0])] = int(remaining.get(int(entry[0]), 0) + entry.y)
-	is_goal = true
-	started = false
-	completed = false
-	set_stage(STAGE_BROKEN)
-	mission_label.text = _get_mission_text(remaining)
+	var items:Array = ItemEnums.ITEMS.keys()
+	items.shuffle()
+	for i in range(1,randi_range(2,5)):
+		remaining[items[i]]=randi_range(1,8)
+		items.remove_at(i)
+	remaining.size()
 
 func set_stage(stage: int) -> void:
 	for i in cabins.size():
@@ -51,34 +49,10 @@ func set_stage(stage: int) -> void:
 func repair(player: Player) -> void:
 	if completed or not is_goal:
 		return
-
-	var inv: Array = player.inventory_array
-	var handed_in: Dictionary = {}
-	for i in range(inv.size() - 1, -1, -1):
-		var stack: Vector2 = inv[i]
-		var item = int(stack.x)
-		var needed: int = remaining.get(item, 0)
-		if needed <= 0:
-			continue
-		var take = mini(int(stack.y), needed)
-		if take <= 0:
-			continue
-		remaining[item] = needed - take
-		handed_in[item] = handed_in.get(item, 0) + take
-		stack.y -= take
-		if stack.y <= 0:
-			inv.remove_at(i)
-		else:
-			inv[i] = stack
-
-	if handed_in.is_empty():
-		return
-
-	if not _hasItem(inv, player.active_hand):
-		player.active_hand = InventoryEnums.ITEMS.EMPTY
-
-	print("Hut: handed in ", handed_in, ". missing ", remaining)
-	
+	for el in remaining: 
+		if player.inv.containsItem(player.inv.currentlyEquipped()):
+			player.inv.removeItemType(remaining.get(el))
+		remaining.erase(el)
 	mission_label.text = _get_mission_text(remaining)
 
 	if not started:
@@ -110,10 +84,3 @@ func _isDone() -> bool:
 		if count > 0:
 			return false
 	return true
-
-
-func _hasItem(inv: Array, item: int) -> bool:
-	for stack: Vector2 in inv:
-		if int(stack[0]) == item and stack[1] > 0:
-			return true
-	return false

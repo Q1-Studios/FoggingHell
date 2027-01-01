@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://chjg7443ygnas"]
 
-[ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scenes/Tiles/TileScripts/berry_bush.gd" id="1_2i71m"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3xuug"]
 
@@ -14,7 +13,6 @@ material = SubResource("StandardMaterial3D_7670r")
 
 [node name="BerryBush" type="StaticBody3D" parent="." unique_id=2132669189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6596751, -2.708943, -3.718381)
-script = ExtResource("1_2i71m")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BerryBush" unique_id=743275859]
 shape = SubResource("BoxShape3D_3xuug")

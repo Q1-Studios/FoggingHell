@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://crw1e42n3u38f"]
+
+[ext_resource type="Script" uid="uid://dobx6x1d8wsrc" path="res://scenes/inventory_singleton.gd" id="1_drmpm"]
+[ext_resource type="Texture2D" uid="uid://k25lypjrt0et" path="res://assets/textures/CraftingUI/axe.png" id="2_la716"]
+[ext_resource type="Texture2D" uid="uid://cf7sux8fdo3ki" path="res://assets/textures/CraftingUI/berry.png" id="3_hsbvj"]
+[ext_resource type="Texture2D" uid="uid://cl41qkpqrvyp3" path="res://assets/textures/CraftingUI/bridge.png" id="4_rf2l4"]
+[ext_resource type="Texture2D" uid="uid://conaled62oooy" path="res://assets/textures/CraftingUI/coal.png" id="5_c4o5u"]
+[ext_resource type="Texture2D" uid="uid://bfps314h3hslg" path="res://assets/textures/CraftingUI/fish.png" id="6_o4t0b"]
+[ext_resource type="Texture2D" uid="uid://dt88f0ubwjy5d" path="res://assets/textures/CraftingUI/fishingrod.png" id="7_r52dw"]
+[ext_resource type="Texture2D" uid="uid://dyxj7fxqwal7f" path="res://assets/textures/CraftingUI/hammer.png" id="8_fpkil"]
+[ext_resource type="Texture2D" uid="uid://cfg17plx5nn1k" path="res://assets/textures/CraftingUI/haste.png" id="9_pb5t0"]
+[ext_resource type="Texture2D" uid="uid://dmuu8xd2mhp4m" path="res://assets/textures/CraftingUI/heal.png" id="10_m73v1"]
+[ext_resource type="Texture2D" uid="uid://beps63jstyx0p" path="res://assets/textures/CraftingUI/iron.png" id="11_jf8tr"]
+[ext_resource type="Texture2D" uid="uid://c8q2k1dufv6x3" path="res://assets/textures/CraftingUI/log.png" id="12_i17w2"]
+[ext_resource type="Texture2D" uid="uid://c6mdat76f8n1f" path="res://assets/textures/CraftingUI/pickaxe.png" id="13_gddab"]
+[ext_resource type="Texture2D" uid="uid://bxmfdjbu5wbfh" path="res://assets/textures/CraftingUI/revive.png" id="14_deqm8"]
+[ext_resource type="Texture2D" uid="uid://ctkitn41ceubw" path="res://assets/textures/CraftingUI/stone.png" id="15_oj2m8"]
+[ext_resource type="Texture2D" uid="uid://bi7l7sjgmj2un" path="res://assets/textures/CraftingUI/torch.png" id="18_ncrv6"]
+
+[node name="InventorySingleton" type="Node3D" unique_id=725396086]
+script = ExtResource("1_drmpm")
+spriteArray = Dictionary[String, Texture2D]({
+"Axe": ExtResource("2_la716"),
+"Berry": ExtResource("3_hsbvj"),
+"Bridge": ExtResource("4_rf2l4"),
+"Coal": ExtResource("5_c4o5u"),
+"Cobble": ExtResource("15_oj2m8"),
+"Fish": ExtResource("6_o4t0b"),
+"Fisingrod": ExtResource("7_r52dw"),
+"Hammer": ExtResource("8_fpkil"),
+"Haste": ExtResource("9_pb5t0"),
+"Heal": ExtResource("10_m73v1"),
+"Iron": ExtResource("11_jf8tr"),
+"Pickaxe": ExtResource("13_gddab"),
+"Revive": ExtResource("14_deqm8"),
+"torch": ExtResource("18_ncrv6"),
+"wood": ExtResource("12_i17w2")
+})

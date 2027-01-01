@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dx3iyea78enk"]
+
+[ext_resource type="Script" uid="uid://c13guaiwmcchm" path="res://scripts/inventory_test.gd" id="1_test"]
+[ext_resource type="PackedScene" uid="uid://c37y4e1mte5kw" path="res://scenes/player.tscn" id="2_player"]
+
+[sub_resource type="Environment" id="Environment_test"]
+background_mode = 1
+background_color = Color(0.1, 0.12, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.8, 0.85, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.28, 0.36, 0.27, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(40, 1, 40)
+
+[node name="InventoryTest" type="Node3D" unique_id=941008538]
+script = ExtResource("1_test")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=850146525]
+environment = SubResource("Environment_test")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1521501822]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=116564570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1568145344]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1013832931]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Player" parent="." unique_id=607999368 instance=ExtResource("2_player")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.5, 0)
+color = Color(0.74, 0, 0.49, 1)
+
+[node name="Camera" type="Camera3D" parent="." unique_id=389637291]
+current = true
+fov = 55.0
+
+[node name="Items" type="Node3D" parent="." unique_id=1319168190]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1573059712]
+
+[node name="Panel" type="PanelContainer" parent="UI" unique_id=184084781]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = -10.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="State" type="Label" parent="UI/Panel" unique_id=763292650]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20

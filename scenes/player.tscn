@@ -1,27 +1,16 @@
 [gd_scene format=3 uid="uid://c37y4e1mte5kw"]
 
 [ext_resource type="Script" uid="uid://dysihqjao4mve" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://y2vkc73hp406" path="res://scripts/player1Raycasrt.gd" id="2_g2els"]
-[ext_resource type="AudioStream" uid="uid://qx3kf05kw3iy" path="res://assets/sounds/item_pickup/item_pickup_1.wav" id="3_bj30b"]
 [ext_resource type="PackedScene" uid="uid://oedttxc3qo0l" path="res://scenes/PlayerChar.tscn" id="3_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://cwak3u35i3e1w" path="res://assets/sounds/walking/walking_loop.ogg" id="4_dqkch"]
-[ext_resource type="AudioStream" uid="uid://l3ayvj7xad5f" path="res://assets/sounds/item_pickup/item_pickup_2.wav" id="4_jc3p3"]
-[ext_resource type="AudioStream" uid="uid://chiycwjpc20mw" path="res://assets/sounds/item_pickup/item_pickup_3.wav" id="5_hax0n"]
 [ext_resource type="AudioStream" uid="uid://cgwmypd2tad5r" path="res://assets/sounds/drop/drop_1.wav" id="5_y4r1p"]
 [ext_resource type="AudioStream" uid="uid://cendxdoirv7s0" path="res://assets/sounds/drop/drop_2.wav" id="6_d2wvv"]
-[ext_resource type="AudioStream" uid="uid://c7pkeh11autn3" path="res://assets/sounds/item_pickup/item_pickup_4.wav" id="6_t4otl"]
 [ext_resource type="AudioStream" uid="uid://47bp4u6qwmdu" path="res://assets/sounds/drop/drop_3.wav" id="7_3v2ag"]
-[ext_resource type="AudioStream" uid="uid://c8g6domra4xe" path="res://assets/sounds/item_pickup/item_pickup_5.wav" id="7_j2b1d"]
-[ext_resource type="AudioStream" uid="uid://x2n7psbe8ch8" path="res://assets/sounds/item_pickup/item_pickup_6.wav" id="8_cs1tg"]
 [ext_resource type="AudioStream" uid="uid://crop07fjlgs0y" path="res://assets/sounds/drop/drop_4.wav" id="8_jej6c"]
-[ext_resource type="AudioStream" uid="uid://drly3evn3dw4f" path="res://assets/sounds/item_pickup/item_pickup_7.wav" id="9_2dvfe"]
 [ext_resource type="AudioStream" uid="uid://c2ca5pchrw5y5" path="res://assets/sounds/drop/drop_5.wav" id="9_f1ej7"]
-[ext_resource type="AudioStream" uid="uid://dhfa76632h55q" path="res://assets/sounds/item_pickup/item_pickup_8.wav" id="10_giy8y"]
 [ext_resource type="AudioStream" uid="uid://c1etqhjj1pph1" path="res://assets/sounds/drop/drop_6.wav" id="10_oprun"]
-[ext_resource type="AudioStream" uid="uid://uftmr76vemnm" path="res://assets/sounds/item_pickup/item_pickup_9.wav" id="11_fdfoy"]
 [ext_resource type="AudioStream" uid="uid://tiwf3eby4l5c" path="res://assets/sounds/player_crumble/player_crumble_1.wav" id="11_jej6c"]
 [ext_resource type="AudioStream" uid="uid://b7hgc4u1s4eki" path="res://assets/sounds/player_crumble/player_crumble_2.wav" id="12_f1ej7"]
-[ext_resource type="AudioStream" uid="uid://dmngwhwph45x8" path="res://assets/sounds/item_pickup/item_pickup_10.wav" id="12_hhpqf"]
 [ext_resource type="AudioStream" uid="uid://d4cs3ioj1umec" path="res://assets/sounds/player_crumble/player_crumble_3.wav" id="13_oprun"]
 [ext_resource type="AudioStream" uid="uid://dkuqtdwome205" path="res://assets/sounds/eat/eat_1.wav" id="14_qfm1y"]
 [ext_resource type="AudioStream" uid="uid://cdm0drh66af21" path="res://assets/sounds/eat/eat_2.wav" id="15_fulsm"]
@@ -42,18 +31,9 @@
 radius = 1.8476563
 height = 7.4522095
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mr54y"]
-streams_count = 10
-stream_0/stream = ExtResource("3_bj30b")
-stream_1/stream = ExtResource("4_jc3p3")
-stream_2/stream = ExtResource("5_hax0n")
-stream_3/stream = ExtResource("6_t4otl")
-stream_4/stream = ExtResource("7_j2b1d")
-stream_5/stream = ExtResource("8_cs1tg")
-stream_6/stream = ExtResource("9_2dvfe")
-stream_7/stream = ExtResource("10_giy8y")
-stream_8/stream = ExtResource("11_fdfoy")
-stream_9/stream = ExtResource("12_hhpqf")
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m335s"]
+height = 1.2338867
+radius = 3.6728516
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pg5s0"]
 streams_count = 6
@@ -100,18 +80,13 @@ shape = SubResource("CapsuleShape3D_3vyb7")
 
 [node name="Rotation" type="Node3D" parent="." unique_id=1135386693]
 
-[node name="PlayerRaycast" type="RayCast3D" parent="Rotation" unique_id=816478353]
-transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 0.99999994, 0, -0.99999994, 0, -4.3711385e-08, 0, 0.49999997, 0)
-target_position = Vector3(0, 0, 4)
-collision_mask = 3
-debug_shape_custom_color = Color(1, 0, 0, 1)
-script = ExtResource("2_g2els")
+[node name="ItemArea" type="Area3D" parent="Rotation" unique_id=1400346927]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+collision_layer = 2
 
-[node name="AddToInventorySFX" type="AudioStreamPlayer3D" parent="Rotation/PlayerRaycast" unique_id=2088705177]
-stream = SubResource("AudioStreamRandomizer_mr54y")
-volume_db = -5.0
-unit_size = 8.0
-bus = &"SFX"
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotation/ItemArea" unique_id=913230419]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 2.202914, 0.2900391, 0)
+shape = SubResource("CylinderShape3D_m335s")
 
 [node name="PlayerChar" parent="Rotation" unique_id=1768890670 instance=ExtResource("3_qhqgy")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 5.3697615, 0)

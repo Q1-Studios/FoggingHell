@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://dmnqcn82uwqll"]
 
-[ext_resource type="Script" uid="uid://ofeq78llj5qn" path="res://scripts/inventory_controls.gd" id="1_brmsw"]
-[ext_resource type="Texture2D" uid="uid://c4yse8prxupey" path="res://assets/textures/CraftingUI/tile.png" id="2_njucy"]
-[ext_resource type="Texture2D" uid="uid://cqqrkj8jut1j1" path="res://assets/textures/CraftingUI/selected.png" id="3_7uqmy"]
+[ext_resource type="Script" uid="uid://crvbv2bs2uogo" path="res://scripts/Inventory/Inventory.gd" id="1_brmsw"]
+[ext_resource type="PackedScene" uid="uid://cdl4ue8gs2v10" path="res://scenes/inv_slot.tscn" id="2_7uqmy"]
 
-[node name="Inventory" type="Control" unique_id=848452251]
+[node name="Inventory" type="Control" unique_id=848452251 node_paths=PackedStringArray("inventoryUISlots")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,83 +12,19 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2.5, 2.5)
 script = ExtResource("1_brmsw")
+inventoryUISlots = [NodePath("InvSlot"), NodePath("InvSlot2"), NodePath("InvSlot3")]
 
-[node name="InvSlotOne" type="TextureRect" parent="." unique_id=1838648725]
+[node name="InvSlot3" parent="." unique_id=1548788840 instance=ExtResource("2_7uqmy")]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_njucy")
-
-[node name="InvSlotOneSelect" type="TextureRect" parent="InvSlotOne" unique_id=245150993]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("3_7uqmy")
-
-[node name="InvSlotOneItem" type="TextureRect" parent="InvSlotOne" unique_id=1563215191]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("3_7uqmy")
-
-[node name="InvSlotOneLabel" type="Label" parent="InvSlotOne" unique_id=780751969]
-layout_mode = 0
-offset_left = 38.4
-offset_top = 25.599998
-offset_right = 78.4
-offset_bottom = 48.6
-scale = Vector2(0.7, 0.7)
-
-[node name="InvSlotTwo" type="TextureRect" parent="." unique_id=1885365168]
-layout_mode = 0
-offset_left = 41.0
-offset_right = 105.0
+offset_left = 80.0
+offset_right = 144.0
 offset_bottom = 64.0
-texture = ExtResource("2_njucy")
 
-[node name="InvSlotTwoSelect" type="TextureRect" parent="InvSlotTwo" unique_id=1465628524]
+[node name="InvSlot2" parent="." unique_id=39804512 instance=ExtResource("2_7uqmy")]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("3_7uqmy")
-
-[node name="InvSlotTwoItem" type="TextureRect" parent="InvSlotTwo" unique_id=1271363001]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("3_7uqmy")
-
-[node name="InvSlotTwoLabel" type="Label" parent="InvSlotTwo" unique_id=839697960]
-layout_mode = 0
-offset_left = 37.800003
-offset_top = 25.6
-offset_right = 77.8
-offset_bottom = 48.600002
-scale = Vector2(0.7, 0.7)
-
-[node name="InvSlotThird" type="TextureRect" parent="." unique_id=1310737727]
-layout_mode = 0
-offset_left = 82.0
-offset_right = 146.0
+offset_left = 40.0
+offset_right = 104.0
 offset_bottom = 64.0
-texture = ExtResource("2_njucy")
 
-[node name="InvSlotThreeSelect" type="TextureRect" parent="InvSlotThird" unique_id=1388314686]
+[node name="InvSlot" parent="." unique_id=75728347 instance=ExtResource("2_7uqmy")]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("3_7uqmy")
-
-[node name="InvSlotThreeItem" type="TextureRect" parent="InvSlotThird" unique_id=334804350]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("3_7uqmy")
-
-[node name="InvSlotThreeLabel" type="Label" parent="InvSlotThird" unique_id=1556378892]
-layout_mode = 0
-offset_left = 37.999996
-offset_top = 25.599998
-offset_right = 78.0
-offset_bottom = 48.6
-scale = Vector2(0.7, 0.7)

@@ -56,9 +56,7 @@ func spawnInvAndCraft() -> void:
 		add_child(newInv)
 		add_child(newCraft)
 		add_child(newHealth)
-		
-		newInv.setPlayer(currPlayer)
-		print(newInv.player)
+		currPlayer.inv = newInv.assignPlayer(currPlayer)
 		newCraft.setPlayer(currPlayer)
 		currPlayer.healthScript = newHealth
 		newHealth.setColor(currPlayer.color)

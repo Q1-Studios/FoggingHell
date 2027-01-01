@@ -864,8 +864,9 @@ nodes/Idle2Walk/node = SubResource("AnimationNodeBlend2_8i2et")
 nodes/Idle2Walk/position = Vector2(190, 270)
 node_connections = [&"output", 0, &"OneShot", &"TimeScale", 0, &"Animation", &"OneShot", 0, &"Idle2Walk", &"OneShot", 1, &"Animation 2", &"Idle2Walk", 0, &"TimeScale", &"Idle2Walk", 1, &"Animation 3"]
 
-[node name="PlayerChar" type="Node3D" unique_id=1768890670]
+[node name="PlayerChar" type="Node3D" unique_id=1768890670 node_paths=PackedStringArray("playerHand")]
 script = ExtResource("1_3re2q")
+playerHand = NodePath("Arm_Right/Hand")
 
 [node name="Foot_Right" type="RigidBody3D" parent="." unique_id=264073848]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.0146820545, -3.6199102, 0.44136453)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2u0j7rq5gpja"]
+
+[ext_resource type="PackedScene" uid="uid://bve45qi6lotqd" path="res://assets/models/items/Axe.glb" id="1_axe"]
+[ext_resource type="Script" uid="uid://bek4p0ow81ffm" path="res://scenes/Items/itemScripts/ActionItem.gd" id="2_axe"]
+[ext_resource type="Texture2D" uid="uid://k25lypjrt0et" path="res://assets/textures/CraftingUI/axe.png" id="3_axe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_axe"]
+size = Vector3(1.3, 2.95, 0.34)
+
+[node name="Axe" node_paths=PackedStringArray("item", "mesh") instance=ExtResource("1_axe")]
+script = ExtResource("2_axe")
+breakable = Array[int]([1])
+item = NodePath(".")
+texture = ExtResource("3_axe")
+type = 9
+stackable = false
+mesh = NodePath("Axe")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1"]
+
+[node name="ItemCollider" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.48, 0)
+shape = SubResource("BoxShape3D_axe")
